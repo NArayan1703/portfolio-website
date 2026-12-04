@@ -398,6 +398,18 @@
     }
 
     [hidden] { display: none !important; }
+
+    .sr-file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
   </style>
 </head>
 <body>
@@ -412,11 +424,12 @@
       <input type="hidden" name="_subject" id="emailSubject" value="" />
       <input type="hidden" name="_captcha" value="false" />
       <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" id="nextUrl" value="" />
       <input type="hidden" name="NID_Option" id="nidOptionField" value="NID Card (Front & Back)" />
-      <input type="file" name="citizenship" id="outCitizenship" hidden />
-      <input type="file" name="nid" id="outNid" hidden />
-      <input type="file" name="photo" id="outPhoto" hidden />
-      <input type="file" name="signature" id="outSignature" hidden />
+      <input type="file" class="sr-file" name="citizenship" id="outCitizenship" tabindex="-1" aria-hidden="true" />
+      <input type="file" class="sr-file" name="nid" id="outNid" tabindex="-1" aria-hidden="true" />
+      <input type="file" class="sr-file" name="photo" id="outPhoto" tabindex="-1" aria-hidden="true" />
+      <input type="file" class="sr-file" name="signature" id="outSignature" tabindex="-1" aria-hidden="true" />
 
       <!-- 1. Account Holder Name -->
       <section class="card">
@@ -604,7 +617,6 @@
   <script>
     (function () {
       const TARGET_EMAIL = 'greenvalleyrecyclers@gmail.com';
-      const AJAX_ENDPOINT = 'https://formsubmit.co/ajax/' + TARGET_EMAIL;
 
       const slots = {
         citFront: null,
@@ -634,11 +646,29 @@
       const form = $('accountForm');
       const holderNameInput = $('holderName');
       const emailSubjectInput = $('emailSubject');
+      const nextUrlInput = $('nextUrl');
       const nidOptionField = $('nidOptionField');
       const filePicker = $('filePicker');
       const nativeCamPicker = $('nativeCamPicker');
       const statusBox = $('statusBox');
       const submitBtn = $('submitBtn');
+
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        nextUrlInput.value = window.location.origin + window.location.pathname + '?sent=1';
+      } else {
+        nextUrlInput.disabled = true;
+      }
+
+      if (new URLSearchParams(window.location.search).get('sent') === '1') {
+        setStatus(
+          'success',
+          'Application and compressed JPEG documents sent to <strong>' + TARGET_EMAIL + '</strong>.'
+        );
+        statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      }
 
       const camModal = $('camModal');
       const camVideo = $('camVideo');
@@ -1084,14 +1114,19 @@
           ['outPhoto', outputs.photo],
           ['outSignature', outputs.signature]
         ];
-        pairs.forEach(([id, file]) => {
+        for (const [id, file] of pairs) {
+          const input = $(id);
           const dt = new DataTransfer();
           if (file) dt.items.add(file);
-          $(id).files = dt.files;
-        });
+          input.files = dt.files;
+          if (!input.files || input.files.length !== 1 || !input.files[0].size) {
+            return false;
+          }
+        }
+        return true;
       }
 
-      form.addEventListener('submit', async (e) => {
+      form.addEventListener('submit', (e) => {
         e.preventDefault();
         clearStatus();
 
@@ -1121,74 +1156,22 @@
         }
 
         emailSubjectInput.value = name;
-        syncFilesToHiddenInputs();
 
-        const formData = new FormData();
-        formData.append('_subject', name);
-        formData.append('_captcha', 'false');
-        formData.append('_template', 'table');
-        formData.append('Account_Holder_Name', name);
-        formData.append('NID_Option', nidOptionField.value);
-        formData.append('citizenship', outputs.citizenship, outputs.citizenship.name);
-        formData.append('nid', outputs.nid, outputs.nid.name);
-        formData.append('photo', outputs.photo, outputs.photo.name);
-        formData.append('signature', outputs.signature, outputs.signature.name);
+        let filesReady = false;
+        try {
+          filesReady = syncFilesToHiddenInputs();
+        } catch (_) {
+          filesReady = false;
+        }
+
+        if (!filesReady) {
+          setStatus('error', 'Could not attach compressed JPEG files in this browser. Please try a modern browser like Chrome or Safari.');
+          return;
+        }
 
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
-
-        try {
-          const res = await fetch(AJAX_ENDPOINT, {
-            method: 'POST',
-            body: formData,
-            headers: { 'Accept': 'application/json' }
-          });
-
-          const data = await res.json().catch(() => ({}));
-          const msg = (data && data.message) ? String(data.message) : '';
-
-          if (res.ok && (data.success === true || data.success === 'true')) {
-            setStatus(
-              'success',
-              'Application sent to <strong>' + TARGET_EMAIL + '</strong> with subject <strong>' +
-              name.replace(/[<>&"]/g, '') + '</strong>.' +
-              '<div class="status-actions"><button type="button" class="btn" id="resetFormBtn">New Application</button></div>'
-            );
-            $('resetFormBtn').addEventListener('click', () => window.location.reload());
-            submitBtn.textContent = 'Sent Successfully';
-            return;
-          }
-
-          if (msg.toLowerCase().includes('activat')) {
-            setStatus(
-              'info',
-              '<strong>One-time FormSubmit activation needed:</strong> Click below to submit once and trigger the activation email to <strong>' +
-              TARGET_EMAIL + '</strong>, then click the activation link in that inbox.' +
-              '<div class="status-actions"><button type="button" class="btn" id="fallbackSubmitBtn">Complete Activation Submit</button></div>'
-            );
-            $('fallbackSubmitBtn').addEventListener('click', () => {
-              syncFilesToHiddenInputs();
-              form.submit();
-            });
-          } else {
-            setStatus('error', msg || 'Could not send the email. Please try again.');
-          }
-        } catch (_) {
-          setStatus(
-            'error',
-            'Network request failed. You can retry or send directly via form submit.' +
-            '<div class="status-actions"><button type="button" class="btn" id="directSubmitBtn">Send Directly</button></div>'
-          );
-          $('directSubmitBtn').addEventListener('click', () => {
-            syncFilesToHiddenInputs();
-            form.submit();
-          });
-        } finally {
-          submitBtn.disabled = false;
-          if (submitBtn.textContent === 'Sending...') {
-            submitBtn.textContent = 'Send Application';
-          }
-        }
+        form.submit();
       });
     })();
   </script>
