@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <title>Green Valley — Account Opening</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #142219;
+      --muted: #5b6d62;
+      --border: #dce5df;
+      --green: #166534;
+      --green-hover: #14532d;
+      --green-soft: #eaf4ee;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 14px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(16, 32, 22, 0.04);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .limit-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .limit-tag.ready {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: #b7dfc5;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .segmented button.active {
+      background: #fff;
+      color: var(--green);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .slots-grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 560px) {
+      .slots-grid { grid-template-columns: 1fr; }
+    }
+
+    .slot {
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fbfcfb;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .slot-preview {
+      width: 100%;
+      height: 150px;
+      border-radius: 8px;
+      background: #eef2ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 13px;
+      position: relative;
+    }
+
+    .slot-preview img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 90px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover { background: var(--bg); border-color: #c6d3cb; }
+
+    .btn-icon {
+      flex: 0 0 auto;
+      min-width: auto;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .merged-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .merged-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .merged-preview {
+      width: 100%;
+      max-height: 280px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    .merged-preview img {
+      max-width: 100%;
+      max-height: 264px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--green);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .submit-btn:hover:not(:disabled) { background: var(--green-hover); }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .status-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .status-box.show { display: block; }
+    .status-box.error { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .status-box.success { background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
+    .status-box.info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+
+    .status-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Camera modal */
+    .cam-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 16, 12, 0.88);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .cam-modal.open { display: flex; }
+
+    .cam-card {
+      width: 100%;
+      max-width: 520px;
+      background: #111914;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .cam-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cam-video-wrap {
+      position: relative;
+      width: 100%;
+      background: #000;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cam-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cam-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+    }
+
+    .cam-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cam-btn.capture {
+      flex: 1;
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+    }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-badge">Green Valley Recyclers</div>
+      <h1>Account Opening</h1>
+      <p class="subtitle">Upload or capture documents below. Files are automatically aligned and compressed.</p>
+    </header>
+
+    <form id="accountForm" action="https://formsubmit.co/greenvalleyrecyclers@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="_subject" id="emailSubject" value="" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="NID_Option" id="nidOptionField" value="NID Card (Front & Back)" />
+      <input type="file" name="citizenship" id="outCitizenship" hidden />
+      <input type="file" name="nid" id="outNid" hidden />
+      <input type="file" name="photo" id="outPhoto" hidden />
+      <input type="file" name="signature" id="outSignature" hidden />
+
+      <!-- 1. Account Holder Name -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">1. Name of Account Holder</span>
+        </div>
+        <label class="field-label" for="holderName">Full Name</label>
+        <input type="text" id="holderName" name="Account_Holder_Name" placeholder="Enter account holder's full name" autocomplete="name" required />
+      </section>
+
+      <!-- 2. Citizenship -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">2. Citizenship (Front &amp; Back)</span>
+          <span class="limit-tag" id="citStatus">JPEG &lt; 100 KB</span>
+        </div>
+        <div class="slots-grid">
+          <div class="slot" data-slot="citFront">
+            <div class="slot-head">
+              <span>Front Side (Top)</span>
+              <button type="button" class="btn btn-icon" data-rotate="citFront" hidden>Rotate 90°</button>
+            </div>
+            <div class="slot-preview" id="prev-citFront">No image selected</div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-browse="citFront">Browse</button>
+              <button type="button" class="btn" data-camera="citFront">Camera</button>
+            </div>
+          </div>
+
+          <div class="slot" data-slot="citBack">
+            <div class="slot-head">
+              <span>Back Side (Bottom)</span>
+              <button type="button" class="btn btn-icon" data-rotate="citBack" hidden>Rotate 90°</button>
+            </div>
+            <div class="slot-preview" id="prev-citBack">No image selected</div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-browse="citBack">Browse</button>
+              <button type="button" class="btn" data-camera="citBack">Camera</button>
+            </div>
+          </div>
+        </div>
+        <div class="merged-box" id="citMergedBox" hidden>
+          <div class="merged-label">
+            <span>Combined JPEG Preview (Front top, Back bottom)</span>
+            <span id="citMergedSize"></span>
+          </div>
+          <div class="merged-preview">
+            <img id="citMergedImg" alt="Combined citizenship preview" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. NID -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">3. National ID (NID)</span>
+          <span class="limit-tag" id="nidStatus">JPEG &lt; 100 KB</span>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="NID Type">
+          <button type="button" id="tabNidCard" class="active" role="tab" aria-selected="true">NID Card</button>
+          <button type="button" id="tabNidApp" role="tab" aria-selected="false">NID Application</button>
+        </div>
+
+        <div class="slots-grid" id="nidCardSlots">
+          <div class="slot" data-slot="nidFront">
+            <div class="slot-head">
+              <span>Front Side (Top)</span>
+              <button type="button" class="btn btn-icon" data-rotate="nidFront" hidden>Rotate 90°</button>
+            </div>
+            <div class="slot-preview" id="prev-nidFront">No image selected</div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-browse="nidFront">Browse</button>
+              <button type="button" class="btn" data-camera="nidFront">Camera</button>
+            </div>
+          </div>
+
+          <div class="slot" data-slot="nidBack">
+            <div class="slot-head">
+              <span>Back Side (Bottom)</span>
+              <button type="button" class="btn btn-icon" data-rotate="nidBack" hidden>Rotate 90°</button>
+            </div>
+            <div class="slot-preview" id="prev-nidBack">No image selected</div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-browse="nidBack">Browse</button>
+              <button type="button" class="btn" data-camera="nidBack">Camera</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="slots-grid single" id="nidAppSlots" hidden>
+          <div class="slot" data-slot="nidApp">
+            <div class="slot-head">
+              <span>NID Application (Single Page)</span>
+              <button type="button" class="btn btn-icon" data-rotate="nidApp" hidden>Rotate 90°</button>
+            </div>
+            <div class="slot-preview" id="prev-nidApp">No image selected</div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-browse="nidApp">Browse</button>
+              <button type="button" class="btn" data-camera="nidApp">Camera</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="merged-box" id="nidMergedBox" hidden>
+          <div class="merged-label">
+            <span id="nidMergedLabel">Combined JPEG Preview (Front top, Back bottom)</span>
+            <span id="nidMergedSize"></span>
+          </div>
+          <div class="merged-preview">
+            <img id="nidMergedImg" alt="Compressed NID preview" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Photo -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">4. Account Holder Photo</span>
+          <span class="limit-tag" id="photoStatus">JPEG &lt; 50 KB</span>
+        </div>
+        <div class="slots-grid single">
+          <div class="slot" data-slot="photo">
+            <div class="slot-head">
+              <span>Passport / Account Holder Photo</span>
+              <button type="button" class="btn btn-icon" data-rotate="photo" hidden>Rotate 90°</button>
+            </div>
+            <div class="slot-preview" id="prev-photo">No photo selected</div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-browse="photo">Browse</button>
+              <button type="button" class="btn" data-camera="photo">Camera</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Signature -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">5. Signature</span>
+          <span class="limit-tag" id="sigStatus">JPEG &lt; 50 KB</span>
+        </div>
+        <div class="slots-grid single">
+          <div class="slot" data-slot="signature">
+            <div class="slot-head">
+              <span>Account Holder Signature</span>
+              <button type="button" class="btn btn-icon" data-rotate="signature" hidden>Rotate 90°</button>
+            </div>
+            <div class="slot-preview" id="prev-signature">No signature selected</div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-browse="signature">Browse</button>
+              <button type="button" class="btn" data-camera="signature">Camera</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Send Application</button>
+
+      <div class="status-box" id="statusBox" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <!-- Hidden file pickers -->
+  <input type="file" id="filePicker" accept="image/*" hidden />
+  <input type="file" id="nativeCamPicker" accept="image/*" capture="environment" hidden />
+
+  <!-- Live Camera Modal -->
+  <div class="cam-modal" id="camModal" aria-hidden="true">
+    <div class="cam-card">
+      <div class="cam-top">
+        <span id="camTitle">Take Photo</span>
+        <button type="button" class="cam-btn" id="camCloseBtn">Close</button>
+      </div>
+      <div class="cam-video-wrap">
+        <video id="camVideo" autoplay playsinline muted></video>
+      </div>
+      <div class="cam-controls">
+        <button type="button" class="cam-btn" id="camSwitchBtn">Switch Camera</button>
+        <button type="button" class="cam-btn capture" id="camCaptureBtn">Capture</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TARGET_EMAIL = 'greenvalleyrecyclers@gmail.com';
+      const AJAX_ENDPOINT = 'https://formsubmit.co/ajax/' + TARGET_EMAIL;
+
+      const slots = {
+        citFront: null,
+        citBack: null,
+        nidFront: null,
+        nidBack: null,
+        nidApp: null,
+        photo: null,
+        signature: null
+      };
+
+      const outputs = {
+        citizenship: null,
+        nid: null,
+        photo: null,
+        signature: null
+      };
+
+      const previewUrls = {};
+      let nidMode = 'card'; // 'card' | 'application'
+      let activeSlot = null;
+      let camStream = null;
+      let camFacing = 'environment';
+
+      const $ = (id) => document.getElementById(id);
+
+      const form = $('accountForm');
+      const holderNameInput = $('holderName');
+      const emailSubjectInput = $('emailSubject');
+      const nidOptionField = $('nidOptionField');
+      const filePicker = $('filePicker');
+      const nativeCamPicker = $('nativeCamPicker');
+      const statusBox = $('statusBox');
+      const submitBtn = $('submitBtn');
+
+      const camModal = $('camModal');
+      const camVideo = $('camVideo');
+      const camTitle = $('camTitle');
+
+      const slotLabels = {
+        citFront: 'Citizenship Front',
+        citBack: 'Citizenship Back',
+        nidFront: 'NID Front',
+        nidBack: 'NID Back',
+        nidApp: 'NID Application',
+        photo: 'Account Holder Photo',
+        signature: 'Signature'
+      };
+
+      function formatKB(bytes) {
+        return (bytes / 1024).toFixed(1) + ' KB';
+      }
+
+      function setStatus(type, html) {
+        statusBox.className = 'status-box show ' + type;
+        statusBox.innerHTML = html;
+      }
+
+      function clearStatus() {
+        statusBox.className = 'status-box';
+        statusBox.innerHTML = '';
+      }
+
+      async function loadBitmap(source) {
+        if (typeof createImageBitmap === 'function') {
+          try {
+            return await createImageBitmap(source);
+          } catch (_) {
+            // Fall through to Image element fallback
+          }
+        }
+        return await new Promise((resolve, reject) => {
+          const img = new Image();
+          const url = URL.createObjectURL(source);
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            resolve(img);
+          };
+          img.onerror = (err) => {
+            URL.revokeObjectURL(url);
+            reject(err);
+          };
+          img.src = url;
+        });
+      }
+
+      function drawRotatedCanvas(bitmap, rotation, maxDim) {
+        const srcW = bitmap.width;
+        const srcH = bitmap.height;
+        const scale = Math.min(1, maxDim / Math.max(srcW, srcH));
+        const w = Math.max(1, Math.round(srcW * scale));
+        const h = Math.max(1, Math.round(srcH * scale));
+        const swap = rotation === 90 || rotation === 270;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = swap ? h : w;
+        canvas.height = swap ? w : h;
+
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.save();
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate((rotation * Math.PI) / 180);
+        ctx.drawImage(bitmap, -w / 2, -h / 2, w, h);
+        ctx.restore();
+        return canvas;
+      }
+
+      function canvasToBlob(canvas, quality) {
+        return new Promise((resolve) => {
+          canvas.toBlob((blob) => resolve(blob), 'image/jpeg', quality);
+        });
+      }
+
+      function resizeCanvas(srcCanvas, targetWidth) {
+        if (srcCanvas.width <= targetWidth) return srcCanvas;
+        const ratio = targetWidth / srcCanvas.width;
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(srcCanvas.width * ratio));
+        c.height = Math.max(1, Math.round(srcCanvas.height * ratio));
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(srcCanvas, 0, 0, c.width, c.height);
+        return c;
+      }
+
+      function mergeVertically(topCanvas, bottomCanvas, targetWidth) {
+        const w = Math.min(targetWidth, Math.max(topCanvas.width, bottomCanvas.width));
+        const h1 = Math.max(1, Math.round(topCanvas.height * (w / topCanvas.width)));
+        const h2 = Math.max(1, Math.round(bottomCanvas.height * (w / bottomCanvas.width)));
+        const gap = Math.max(8, Math.round(w * 0.015));
+
+        const out = document.createElement('canvas');
+        out.width = w;
+        out.height = h1 + gap + h2;
+
+        const ctx = out.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.drawImage(topCanvas, 0, 0, w, h1);
+        ctx.drawImage(bottomCanvas, 0, h1 + gap, w, h2);
+        return out;
+      }
+
+      async function compressUnderLimit(buildCanvasFn, maxBytes, startWidth) {
+        let width = startWidth;
+        let lastBlob = null;
+
+        for (let step = 0; step < 10; step++) {
+          const canvas = buildCanvasFn(width);
+          let low = 0.25;
+          let high = 0.92;
+          let bestForWidth = null;
+
+          // Binary search quality for highest readable JPEG under maxBytes
+          for (let iter = 0; iter < 6; iter++) {
+            const mid = (low + high) / 2;
+            const blob = await canvasToBlob(canvas, mid);
+            lastBlob = blob;
+            if (blob && blob.size <= maxBytes) {
+              bestForWidth = blob;
+              low = mid;
+            } else {
+              high = mid;
+            }
+          }
+
+          if (bestForWidth) return bestForWidth;
+          width = Math.max(160, Math.round(width * 0.75));
+        }
+
+        return lastBlob;
+      }
+
+      function setPreviewImage(containerEl, blobOrCanvas, key) {
+        if (previewUrls[key]) {
+          URL.revokeObjectURL(previewUrls[key]);
+          delete previewUrls[key];
+        }
+        containerEl.innerHTML = '';
+        const img = document.createElement('img');
+        if (blobOrCanvas instanceof Blob) {
+          const url = URL.createObjectURL(blobOrCanvas);
+          previewUrls[key] = url;
+          img.src = url;
+        } else {
+          img.src = blobOrCanvas.toDataURL('image/jpeg', 0.8);
+        }
+        containerEl.appendChild(img);
+      }
+
+      async function storeSlotImage(slotName, fileOrBlob) {
+        const prev = slots[slotName];
+        if (prev && prev.bitmap && typeof prev.bitmap.close === 'function') {
+          prev.bitmap.close();
+        }
+        const bitmap = await loadBitmap(fileOrBlob);
+        slots[slotName] = { bitmap, rotation: 0 };
+        renderSlotPreview(slotName);
+        await rebuildGroupForSlot(slotName);
+      }
+
+      function renderSlotPreview(slotName) {
+        const entry = slots[slotName];
+        const prevEl = $('prev-' + slotName);
+        const rotBtn = document.querySelector('[data-rotate="' + slotName + '"]');
+        if (!entry) {
+          prevEl.textContent = 'No image selected';
+          if (rotBtn) rotBtn.hidden = true;
+          return;
+        }
+        if (rotBtn) rotBtn.hidden = false;
+        const previewCanvas = drawRotatedCanvas(entry.bitmap, entry.rotation, 600);
+        setPreviewImage(prevEl, previewCanvas, 'slot_' + slotName);
+      }
+
+      async function rebuildGroupForSlot(slotName) {
+        if (slotName === 'citFront' || slotName === 'citBack') {
+          await rebuildCitizenship();
+        } else if (slotName === 'nidFront' || slotName === 'nidBack' || slotName === 'nidApp') {
+          await rebuildNid();
+        } else if (slotName === 'photo') {
+          await rebuildSingle('photo', 'photoStatus', 49 * 1024, 700, 'photo.jpg', 'JPEG < 50 KB');
+        } else if (slotName === 'signature') {
+          await rebuildSingle('signature', 'sigStatus', 49 * 1024, 700, 'signature.jpg', 'JPEG < 50 KB');
+        }
+      }
+
+      async function rebuildCitizenship() {
+        const statusEl = $('citStatus');
+        const box = $('citMergedBox');
+        if (!slots.citFront || !slots.citBack) {
+          outputs.citizenship = null;
+          box.hidden = true;
+          statusEl.classList.remove('ready');
+          statusEl.textContent = 'JPEG < 100 KB';
+          return;
+        }
+
+        const top = drawRotatedCanvas(slots.citFront.bitmap, slots.citFront.rotation, 1400);
+        const bottom = drawRotatedCanvas(slots.citBack.bitmap, slots.citBack.rotation, 1400);
+        const blob = await compressUnderLimit(
+          (w) => mergeVertically(top, bottom, w),
+          98 * 1024,
+          1200
+        );
+
+        outputs.citizenship = new File([blob], 'citizenship.jpg', { type: 'image/jpeg' });
+        if (previewUrls.citMerged) URL.revokeObjectURL(previewUrls.citMerged);
+        previewUrls.citMerged = URL.createObjectURL(blob);
+        $('citMergedImg').src = previewUrls.citMerged;
+        $('citMergedSize').textContent = formatKB(blob.size);
+        box.hidden = false;
+        statusEl.classList.add('ready');
+        statusEl.textContent = formatKB(blob.size) + ' • Ready';
+      }
+
+      async function rebuildNid() {
+        const statusEl = $('nidStatus');
+        const box = $('nidMergedBox');
+
+        if (nidMode === 'card') {
+          if (!slots.nidFront || !slots.nidBack) {
+            outputs.nid = null;
+            box.hidden = true;
+            statusEl.classList.remove('ready');
+            statusEl.textContent = 'JPEG < 100 KB';
+            return;
+          }
+          const top = drawRotatedCanvas(slots.nidFront.bitmap, slots.nidFront.rotation, 1400);
+          const bottom = drawRotatedCanvas(slots.nidBack.bitmap, slots.nidBack.rotation, 1400);
+          const blob = await compressUnderLimit(
+            (w) => mergeVertically(top, bottom, w),
+            98 * 1024,
+            1200
+          );
+          outputs.nid = new File([blob], 'nid-card.jpg', { type: 'image/jpeg' });
+          $('nidMergedLabel').textContent = 'Combined JPEG Preview (Front top, Back bottom)';
+          if (previewUrls.nidMerged) URL.revokeObjectURL(previewUrls.nidMerged);
+          previewUrls.nidMerged = URL.createObjectURL(blob);
+          $('nidMergedImg').src = previewUrls.nidMerged;
+          $('nidMergedSize').textContent = formatKB(blob.size);
+          box.hidden = false;
+          statusEl.classList.add('ready');
+          statusEl.textContent = formatKB(blob.size) + ' • Ready';
+        } else {
+          if (!slots.nidApp) {
+            outputs.nid = null;
+            box.hidden = true;
+            statusEl.classList.remove('ready');
+            statusEl.textContent = 'JPEG < 100 KB';
+            return;
+          }
+          const base = drawRotatedCanvas(slots.nidApp.bitmap, slots.nidApp.rotation, 1400);
+          const blob = await compressUnderLimit(
+            (w) => resizeCanvas(base, w),
+            98 * 1024,
+            1200
+          );
+          outputs.nid = new File([blob], 'nid-application.jpg', { type: 'image/jpeg' });
+          $('nidMergedLabel').textContent = 'Compressed NID Application Preview';
+          if (previewUrls.nidMerged) URL.revokeObjectURL(previewUrls.nidMerged);
+          previewUrls.nidMerged = URL.createObjectURL(blob);
+          $('nidMergedImg').src = previewUrls.nidMerged;
+          $('nidMergedSize').textContent = formatKB(blob.size);
+          box.hidden = false;
+          statusEl.classList.add('ready');
+          statusEl.textContent = formatKB(blob.size) + ' • Ready';
+        }
+      }
+
+      async function rebuildSingle(key, statusId, maxBytes, startWidth, filename, defaultText) {
+        const statusEl = $(statusId);
+        if (!slots[key]) {
+          outputs[key] = null;
+          statusEl.classList.remove('ready');
+          statusEl.textContent = defaultText;
+          return;
+        }
+        const base = drawRotatedCanvas(slots[key].bitmap, slots[key].rotation, 1000);
+        const blob = await compressUnderLimit(
+          (w) => resizeCanvas(base, w),
+          maxBytes,
+          startWidth
+        );
+        outputs[key] = new File([blob], filename, { type: 'image/jpeg' });
+        setPreviewImage($('prev-' + key), blob, 'out_' + key);
+        statusEl.classList.add('ready');
+        statusEl.textContent = formatKB(blob.size) + ' • Ready';
+      }
+
+      // NID tabs
+      $('tabNidCard').addEventListener('click', () => {
+        nidMode = 'card';
+        $('tabNidCard').classList.add('active');
+        $('tabNidCard').setAttribute('aria-selected', 'true');
+        $('tabNidApp').classList.remove('active');
+        $('tabNidApp').setAttribute('aria-selected', 'false');
+        $('nidCardSlots').hidden = false;
+        $('nidAppSlots').hidden = true;
+        nidOptionField.value = 'NID Card (Front & Back)';
+        rebuildNid();
+      });
+
+      $('tabNidApp').addEventListener('click', () => {
+        nidMode = 'application';
+        $('tabNidApp').classList.add('active');
+        $('tabNidApp').setAttribute('aria-selected', 'true');
+        $('tabNidCard').classList.remove('active');
+        $('tabNidCard').setAttribute('aria-selected', 'false');
+        $('nidCardSlots').hidden = true;
+        $('nidAppSlots').hidden = false;
+        nidOptionField.value = 'NID Application (Single Page)';
+        rebuildNid();
+      });
+
+      // Browse, Camera, Rotate button handlers
+      document.addEventListener('click', async (e) => {
+        const browseBtn = e.target.closest('[data-browse]');
+        if (browseBtn) {
+          activeSlot = browseBtn.dataset.browse;
+          filePicker.value = '';
+          filePicker.click();
+          return;
+        }
+
+        const camBtn = e.target.closest('[data-camera]');
+        if (camBtn) {
+          activeSlot = camBtn.dataset.camera;
+          camFacing = activeSlot === 'photo' ? 'user' : 'environment';
+          await openCamera(activeSlot);
+          return;
+        }
+
+        const rotBtn = e.target.closest('[data-rotate]');
+        if (rotBtn) {
+          const s = rotBtn.dataset.rotate;
+          if (!slots[s]) return;
+          slots[s].rotation = (slots[s].rotation + 90) % 360;
+          renderSlotPreview(s);
+          await rebuildGroupForSlot(s);
+        }
+      });
+
+      async function handlePickedFile(input) {
+        const file = input.files && input.files[0];
+        if (!file || !activeSlot) return;
+        clearStatus();
+        try {
+          await storeSlotImage(activeSlot, file);
+        } catch (err) {
+          setStatus('error', 'Could not read that image. Please try another file.');
+        }
+      }
+
+      filePicker.addEventListener('change', () => handlePickedFile(filePicker));
+      nativeCamPicker.addEventListener('change', () => handlePickedFile(nativeCamPicker));
+
+      function stopCamera() {
+        if (camStream) {
+          camStream.getTracks().forEach((t) => t.stop());
+          camStream = null;
+        }
+        camVideo.srcObject = null;
+      }
+
+      async function startStream() {
+        stopCamera();
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: camFacing }, width: { ideal: 1600 }, height: { ideal: 1200 } },
+          audio: false
+        });
+        camVideo.srcObject = camStream;
+      }
+
+      async function openCamera(slotName) {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          nativeCamPicker.setAttribute('capture', slotName === 'photo' ? 'user' : 'environment');
+          nativeCamPicker.value = '';
+          nativeCamPicker.click();
+          return;
+        }
+
+        camTitle.textContent = 'Capture: ' + (slotLabels[slotName] || 'Document');
+        camModal.classList.add('open');
+        camModal.setAttribute('aria-hidden', 'false');
+
+        try {
+          await startStream();
+        } catch (_) {
+          closeCamera();
+          nativeCamPicker.setAttribute('capture', slotName === 'photo' ? 'user' : 'environment');
+          nativeCamPicker.value = '';
+          nativeCamPicker.click();
+        }
+      }
+
+      function closeCamera() {
+        stopCamera();
+        camModal.classList.remove('open');
+        camModal.setAttribute('aria-hidden', 'true');
+      }
+
+      $('camCloseBtn').addEventListener('click', closeCamera);
+
+      $('camSwitchBtn').addEventListener('click', async () => {
+        camFacing = camFacing === 'environment' ? 'user' : 'environment';
+        try {
+          await startStream();
+        } catch (_) {
+          // Keep existing stream if device only has one camera
+        }
+      });
+
+      $('camCaptureBtn').addEventListener('click', async () => {
+        if (!camVideo.videoWidth || !activeSlot) return;
+        const c = document.createElement('canvas');
+        c.width = camVideo.videoWidth;
+        c.height = camVideo.videoHeight;
+        c.getContext('2d').drawImage(camVideo, 0, 0, c.width, c.height);
+        const targetSlot = activeSlot;
+        closeCamera();
+        const blob = await canvasToBlob(c, 0.92);
+        if (blob) {
+          clearStatus();
+          await storeSlotImage(targetSlot, blob);
+        }
+      });
+
+      function syncFilesToHiddenInputs() {
+        const pairs = [
+          ['outCitizenship', outputs.citizenship],
+          ['outNid', outputs.nid],
+          ['outPhoto', outputs.photo],
+          ['outSignature', outputs.signature]
+        ];
+        pairs.forEach(([id, file]) => {
+          const dt = new DataTransfer();
+          if (file) dt.items.add(file);
+          $(id).files = dt.files;
+        });
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearStatus();
+
+        const name = holderNameInput.value.trim();
+        if (!name) {
+          setStatus('error', 'Please enter the Account Holder Name.');
+          holderNameInput.focus();
+          return;
+        }
+        if (!outputs.citizenship) {
+          setStatus('error', 'Please add both Front and Back sides of Citizenship.');
+          return;
+        }
+        if (!outputs.nid) {
+          setStatus('error', nidMode === 'card'
+            ? 'Please add both Front and Back sides of the NID Card.'
+            : 'Please add the NID Application page.');
+          return;
+        }
+        if (!outputs.photo) {
+          setStatus('error', 'Please add the Account Holder Photo.');
+          return;
+        }
+        if (!outputs.signature) {
+          setStatus('error', 'Please add the Signature.');
+          return;
+        }
+
+        emailSubjectInput.value = name;
+        syncFilesToHiddenInputs();
+
+        const formData = new FormData();
+        formData.append('_subject', name);
+        formData.append('_captcha', 'false');
+        formData.append('_template', 'table');
+        formData.append('Account_Holder_Name', name);
+        formData.append('NID_Option', nidOptionField.value);
+        formData.append('citizenship', outputs.citizenship, outputs.citizenship.name);
+        formData.append('nid', outputs.nid, outputs.nid.name);
+        formData.append('photo', outputs.photo, outputs.photo.name);
+        formData.append('signature', outputs.signature, outputs.signature.name);
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        try {
+          const res = await fetch(AJAX_ENDPOINT, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+          });
+
+          const data = await res.json().catch(() => ({}));
+          const msg = (data && data.message) ? String(data.message) : '';
+
+          if (res.ok && (data.success === true || data.success === 'true')) {
+            setStatus(
+              'success',
+              'Application sent to <strong>' + TARGET_EMAIL + '</strong> with subject <strong>' +
+              name.replace(/[<>&"]/g, '') + '</strong>.' +
+              '<div class="status-actions"><button type="button" class="btn" id="resetFormBtn">New Application</button></div>'
+            );
+            $('resetFormBtn').addEventListener('click', () => window.location.reload());
+            submitBtn.textContent = 'Sent Successfully';
+            return;
+          }
+
+          if (msg.toLowerCase().includes('activat')) {
+            setStatus(
+              'info',
+              '<strong>One-time FormSubmit activation needed:</strong> Click below to submit once and trigger the activation email to <strong>' +
+              TARGET_EMAIL + '</strong>, then click the activation link in that inbox.' +
+              '<div class="status-actions"><button type="button" class="btn" id="fallbackSubmitBtn">Complete Activation Submit</button></div>'
+            );
+            $('fallbackSubmitBtn').addEventListener('click', () => {
+              syncFilesToHiddenInputs();
+              form.submit();
+            });
+          } else {
+            setStatus('error', msg || 'Could not send the email. Please try again.');
+          }
+        } catch (_) {
+          setStatus(
+            'error',
+            'Network request failed. You can retry or send directly via form submit.' +
+            '<div class="status-actions"><button type="button" class="btn" id="directSubmitBtn">Send Directly</button></div>'
+          );
+          $('directSubmitBtn').addEventListener('click', () => {
+            syncFilesToHiddenInputs();
+            form.submit();
+          });
+        } finally {
+          submitBtn.disabled = false;
+          if (submitBtn.textContent === 'Sending...') {
+            submitBtn.textContent = 'Send Application';
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
