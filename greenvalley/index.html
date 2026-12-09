@@ -343,6 +343,7 @@
     .status-box.show { display: block; }
     .status-box.error { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
     .status-box.success { background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
+    .status-box.info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
 
     /* Camera modal */
     .cam-modal {
@@ -580,18 +581,6 @@
     }
 
     [hidden] { display: none !important; }
-
-    .sr-file {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
   </style>
 </head>
 <body>
@@ -602,17 +591,7 @@
       <p class="subtitle">Upload or capture documents below. Cards auto-detect and you can crop or adjust contrast &amp; sharpness.</p>
     </header>
 
-    <form id="accountForm" action="https://formsubmit.co/greenvalleyrecyclers@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
-      <input type="hidden" name="_subject" id="emailSubject" value="" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_next" id="nextUrl" value="" />
-      <input type="hidden" name="NID_Option" id="nidOptionField" value="NID Card (Front & Back)" />
-      <input type="file" class="sr-file" name="citizenship" id="outCitizenship" tabindex="-1" aria-hidden="true" />
-      <input type="file" class="sr-file" name="nid" id="outNid" tabindex="-1" aria-hidden="true" />
-      <input type="file" class="sr-file" name="photo" id="outPhoto" tabindex="-1" aria-hidden="true" />
-      <input type="file" class="sr-file" name="signature" id="outSignature" tabindex="-1" aria-hidden="true" />
-      <div id="extraHiddenInputs"></div>
+    <form id="accountForm" novalidate>
 
       <!-- 1. Account Holder Name -->
       <section class="card">
@@ -812,7 +791,11 @@
         </div>
       </section>
 
-      <button type="submit" class="submit-btn" id="submitBtn">Send Application</button>
+      <button type="submit" class="submit-btn" id="submitBtn">Download JPEGs &amp; Open Email Draft</button>
+      <div class="btn-row" style="margin-top: 10px;">
+        <button type="button" class="btn" id="downloadAllBtn">Download All JPEGs</button>
+        <button type="button" class="btn" id="openEmailBtn">Open Email Draft</button>
+      </div>
 
       <div class="status-box" id="statusBox" role="status" aria-live="polite"></div>
     </form>
@@ -919,29 +902,14 @@
 
       const form = $('accountForm');
       const holderNameInput = $('holderName');
-      const emailSubjectInput = $('emailSubject');
-      const nextUrlInput = $('nextUrl');
-      const nidOptionField = $('nidOptionField');
       const filePicker = $('filePicker');
       const nativeCamPicker = $('nativeCamPicker');
       const statusBox = $('statusBox');
       const submitBtn = $('submitBtn');
+      const canWebShareFiles = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
 
-      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-        nextUrlInput.value = window.location.origin + window.location.pathname + '?sent=1';
-      } else {
-        nextUrlInput.disabled = true;
-      }
-
-      if (new URLSearchParams(window.location.search).get('sent') === '1') {
-        setStatus(
-          'success',
-          'Application and compressed JPEG documents sent to <strong>' + TARGET_EMAIL + '</strong>.'
-        );
-        statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState({}, document.title, window.location.pathname);
-        }
+      if (canWebShareFiles) {
+        submitBtn.textContent = 'Share to Gmail / Mail';
       }
 
       const camModal = $('camModal');
@@ -1901,7 +1869,6 @@
         $('tabNidApp').setAttribute('aria-selected', 'false');
         $('nidCardSlots').hidden = false;
         $('nidAppSlots').hidden = true;
-        nidOptionField.value = 'NID Card (Front & Back)';
         rebuildNid();
       });
 
@@ -1913,7 +1880,6 @@
         $('tabNidCard').setAttribute('aria-selected', 'false');
         $('nidCardSlots').hidden = true;
         $('nidAppSlots').hidden = false;
-        nidOptionField.value = 'NID Application (Single Page)';
         rebuildNid();
       });
 
@@ -2324,92 +2290,147 @@
         }
       });
 
-      /* ---------- Form Submit ---------- */
-      function syncFilesToHiddenInputs() {
-        const pairs = [
-          ['outCitizenship', outputs.citizenship],
-          ['outNid', outputs.nid],
-          ['outPhoto', outputs.photo],
-          ['outSignature', outputs.signature]
-        ];
-        for (const [id, file] of pairs) {
-          const input = $(id);
-          const dt = new DataTransfer();
-          if (file) {
-            dt.items.add(file);
-            input.disabled = false;
-            input.files = dt.files;
-            if (!input.files || input.files.length !== 1 || !input.files[0].size) {
-              return false;
-            }
-          } else {
-            input.files = dt.files;
-            input.disabled = true;
-          }
-        }
-        nidOptionField.disabled = !outputs.nid;
-
-        const extraContainer = $('extraHiddenInputs');
-        extraContainer.innerHTML = '';
-        let extraIdx = 1;
-        for (const id of extraOrder) {
-          const file = extraOutputs[id];
-          if (!file) continue;
-          const inp = document.createElement('input');
-          inp.type = 'file';
-          inp.className = 'sr-file';
-          inp.name = 'extra_document_' + extraIdx;
-          inp.tabIndex = -1;
-          inp.setAttribute('aria-hidden', 'true');
-          const dt = new DataTransfer();
-          dt.items.add(file);
-          inp.files = dt.files;
-          if (!inp.files || inp.files.length !== 1 || !inp.files[0].size) {
-            return false;
-          }
-          extraContainer.appendChild(inp);
-
-          const lbl = (extraLabels[id] || '').trim();
-          if (lbl) {
-            const lblInp = document.createElement('input');
-            lblInp.type = 'hidden';
-            lblInp.name = 'Extra_Document_' + extraIdx + '_Name';
-            lblInp.value = lbl;
-            extraContainer.appendChild(lblInp);
-          }
-          extraIdx++;
-        }
-        return true;
+      /* ---------- Client-Side Share Sheet / Download + Email Draft ---------- */
+      function slugifyName(name) {
+        return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       }
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        clearStatus();
+      function collectPreparedFiles(holderName) {
+        const prefix = slugifyName(holderName);
+        const addPrefix = (fname) => prefix ? (prefix + '-' + fname) : fname;
+        const list = [];
 
+        if (outputs.citizenship) {
+          list.push(new File([outputs.citizenship], addPrefix(outputs.citizenship.name), { type: 'image/jpeg' }));
+        }
+        if (outputs.nid) {
+          list.push(new File([outputs.nid], addPrefix(outputs.nid.name), { type: 'image/jpeg' }));
+        }
+        if (outputs.photo) {
+          list.push(new File([outputs.photo], addPrefix(outputs.photo.name), { type: 'image/jpeg' }));
+        }
+        if (outputs.signature) {
+          list.push(new File([outputs.signature], addPrefix(outputs.signature.name), { type: 'image/jpeg' }));
+        }
+        for (const id of extraOrder) {
+          const f = extraOutputs[id];
+          if (f) {
+            list.push(new File([f], addPrefix(f.name), { type: 'image/jpeg' }));
+          }
+        }
+        return list;
+      }
+
+      function buildSummaryText(holderName, files) {
+        const lines = ['Account Holder Name: ' + holderName];
+        if (outputs.nid) {
+          lines.push('NID Type: ' + (nidMode === 'card' ? 'NID Card' : 'NID Application'));
+        }
+        if (files.length > 0) {
+          lines.push('', 'Attached Documents (' + files.length + '):');
+          for (const f of files) {
+            lines.push('- ' + f.name + ' (' + formatKB(f.size) + ')');
+          }
+        }
+        return lines.join('\n');
+      }
+
+      function downloadFiles(files) {
+        files.forEach((file, idx) => {
+          setTimeout(() => {
+            const url = URL.createObjectURL(file);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = file.name;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+          }, idx * 180);
+        });
+      }
+
+      function openMailtoDraft(holderName, files) {
+        const subject = 'Account Opening - ' + holderName;
+        const body = buildSummaryText(holderName, files);
+        const mailto = 'mailto:' + TARGET_EMAIL +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(body);
+        window.location.href = mailto;
+      }
+
+      function requireHolderName() {
         const name = holderNameInput.value.trim();
         if (!name) {
           setStatus('error', 'Please enter the Account Holder Name.');
           holderNameInput.focus();
+          return null;
+        }
+        return name;
+      }
+
+      $('downloadAllBtn').addEventListener('click', () => {
+        clearStatus();
+        const name = holderNameInput.value.trim();
+        const files = collectPreparedFiles(name || 'document');
+        if (files.length === 0) {
+          setStatus('info', 'No compressed JPEG documents ready yet. Add at least one image above.');
           return;
         }
+        downloadFiles(files);
+        setStatus('success', 'Downloading <strong>' + files.length + '</strong> compressed JPEG file(s).');
+      });
 
-        emailSubjectInput.value = name;
+      $('openEmailBtn').addEventListener('click', () => {
+        clearStatus();
+        const name = requireHolderName();
+        if (!name) return;
+        const files = collectPreparedFiles(name);
+        openMailtoDraft(name, files);
+        setStatus(
+          'info',
+          files.length > 0
+            ? 'Opened email draft to <strong>' + TARGET_EMAIL + '</strong>. Attach your downloaded JPEGs and send.'
+            : 'Opened email draft to <strong>' + TARGET_EMAIL + '</strong>.'
+        );
+      });
 
-        let filesReady = false;
-        try {
-          filesReady = syncFilesToHiddenInputs();
-        } catch (_) {
-          filesReady = false;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearStatus();
+
+        const name = requireHolderName();
+        if (!name) return;
+
+        const files = collectPreparedFiles(name);
+        const title = 'Account Opening - ' + name;
+        const text = buildSummaryText(name, files);
+
+        if (files.length > 0 && canWebShareFiles && navigator.canShare({ files })) {
+          try {
+            await navigator.share({ title, text, files });
+            setStatus('success', 'Shared <strong>' + files.length + '</strong> compressed JPEG file(s) for <strong>' + name + '</strong>.');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') {
+              setStatus('info', 'Share cancelled. Tap <strong>Share to Gmail / Mail</strong> again or use <strong>Download All JPEGs</strong> + <strong>Open Email Draft</strong>.');
+              return;
+            }
+            // Fall through to desktop Download + Mailto fallback
+          }
         }
 
-        if (!filesReady) {
-          setStatus('error', 'Could not attach compressed JPEG files in this browser. Please try a modern browser like Chrome or Safari.');
-          return;
+        if (files.length > 0) {
+          downloadFiles(files);
+          setTimeout(() => openMailtoDraft(name, files), Math.min(900, files.length * 180 + 120));
+          setStatus(
+            'success',
+            'Downloaded <strong>' + files.length + '</strong> compressed JPEG file(s) and opened email draft to <strong>' + TARGET_EMAIL + '</strong>. Attach the downloaded files and send.'
+          );
+        } else {
+          openMailtoDraft(name, files);
+          setStatus('info', 'No images attached — opened email draft to <strong>' + TARGET_EMAIL + '</strong>.');
         }
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
-        form.submit();
       });
     })();
   </script>
