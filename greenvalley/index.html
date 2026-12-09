@@ -557,6 +557,28 @@
       background: #fbfcfb;
     }
 
+    .extra-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .extra-list:empty {
+      display: none;
+    }
+
+    .extra-label-input {
+      flex: 1;
+      min-width: 140px;
+      padding: 6px 10px !important;
+      font-size: 13px !important;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+
     [hidden] { display: none !important; }
 
     .sr-file {
@@ -590,11 +612,13 @@
       <input type="file" class="sr-file" name="nid" id="outNid" tabindex="-1" aria-hidden="true" />
       <input type="file" class="sr-file" name="photo" id="outPhoto" tabindex="-1" aria-hidden="true" />
       <input type="file" class="sr-file" name="signature" id="outSignature" tabindex="-1" aria-hidden="true" />
+      <div id="extraHiddenInputs"></div>
 
       <!-- 1. Account Holder Name -->
       <section class="card">
         <div class="card-head">
           <span class="card-title">1. Name of Account Holder</span>
+          <span class="limit-tag ready">Required</span>
         </div>
         <label class="field-label" for="holderName">Full Name</label>
         <input type="text" id="holderName" name="Account_Holder_Name" placeholder="Enter account holder's full name" autocomplete="name" required />
@@ -603,7 +627,7 @@
       <!-- 2. Citizenship -->
       <section class="card">
         <div class="card-head">
-          <span class="card-title">2. Citizenship (Front &amp; Back)</span>
+          <span class="card-title">2. Citizenship (Optional)</span>
           <span class="limit-tag" id="citStatus">JPEG &lt; 100 KB</span>
         </div>
         <div class="slots-grid">
@@ -641,7 +665,7 @@
         </div>
         <div class="merged-box" id="citMergedBox" hidden>
           <div class="merged-label">
-            <span>Combined JPEG Preview (Front top, Back bottom)</span>
+            <span id="citMergedLabel">Combined JPEG Preview (Front top, Back bottom)</span>
             <span id="citMergedSize"></span>
           </div>
           <div class="merged-preview">
@@ -653,7 +677,7 @@
       <!-- 3. NID -->
       <section class="card">
         <div class="card-head">
-          <span class="card-title">3. National ID (NID)</span>
+          <span class="card-title">3. National ID (Optional)</span>
           <span class="limit-tag" id="nidStatus">JPEG &lt; 100 KB</span>
         </div>
 
@@ -728,7 +752,7 @@
       <!-- 4. Photo -->
       <section class="card">
         <div class="card-head">
-          <span class="card-title">4. Account Holder Photo</span>
+          <span class="card-title">4. Account Holder Photo (Optional)</span>
           <span class="limit-tag" id="photoStatus">JPEG &lt; 50 KB</span>
         </div>
         <div class="slots-grid single">
@@ -753,7 +777,7 @@
       <!-- 5. Signature -->
       <section class="card">
         <div class="card-head">
-          <span class="card-title">5. Signature</span>
+          <span class="card-title">5. Signature (Optional)</span>
           <span class="limit-tag" id="sigStatus">JPEG &lt; 50 KB</span>
         </div>
         <div class="slots-grid single">
@@ -775,6 +799,19 @@
         </div>
       </section>
 
+      <!-- 6. Extra Documents -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">6. Extra Documents (Optional)</span>
+          <span class="limit-tag" id="extraCountTag">0 Added • JPEG &lt; 100 KB</span>
+        </div>
+        <div class="extra-list" id="extraDocsList"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-edit" id="addExtraDocBtn">+ Add Document</button>
+          <button type="button" class="btn" id="addMultiExtraBtn">Browse Multiple</button>
+        </div>
+      </section>
+
       <button type="submit" class="submit-btn" id="submitBtn">Send Application</button>
 
       <div class="status-box" id="statusBox" role="status" aria-live="polite"></div>
@@ -784,6 +821,7 @@
   <!-- Hidden file pickers -->
   <input type="file" id="filePicker" accept="image/*" hidden />
   <input type="file" id="nativeCamPicker" accept="image/*" capture="environment" hidden />
+  <input type="file" id="multiExtraPicker" accept="image/*" multiple hidden />
 
   <!-- Live Camera Modal -->
   <div class="cam-modal" id="camModal" aria-hidden="true">
@@ -865,6 +903,11 @@
         photo: null,
         signature: null
       };
+
+      const extraOrder = [];
+      const extraOutputs = {};
+      const extraLabels = {};
+      let extraSeq = 0;
 
       const previewUrls = {};
       let nidMode = 'card';
@@ -1601,13 +1644,140 @@
           await rebuildSingle('photo', 'photoStatus', 49 * 1024, 700, 'photo.jpg', 'JPEG < 50 KB');
         } else if (slotName === 'signature') {
           await rebuildSingle('signature', 'sigStatus', 49 * 1024, 700, 'signature.jpg', 'JPEG < 50 KB');
+        } else if (slotName.startsWith('extra_')) {
+          await rebuildExtraDoc(slotName);
         }
       }
+
+      function updateExtraSummary() {
+        const tag = $('extraCountTag');
+        const total = extraOrder.length;
+        const ready = extraOrder.filter((id) => !!extraOutputs[id]).length;
+        tag.classList.toggle('ready', ready > 0);
+        tag.textContent = ready > 0
+          ? ready + ' Ready • JPEG < 100 KB'
+          : total + ' Added • JPEG < 100 KB';
+      }
+
+      async function rebuildExtraDoc(id) {
+        const statusEl = $('status-' + id);
+        if (!slots[id]) {
+          extraOutputs[id] = null;
+          if (statusEl) {
+            statusEl.classList.remove('ready');
+            statusEl.textContent = 'JPEG < 100 KB';
+          }
+          updateExtraSummary();
+          return;
+        }
+        const base = drawProcessedCanvas(slots[id], 1400);
+        const blob = await compressUnderLimit(
+          (w) => resizeCanvas(base, w),
+          98 * 1024,
+          1200
+        );
+        const rawLabel = (extraLabels[id] || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const fname = rawLabel ? ('extra-' + rawLabel + '.jpg') : ('extra-' + id.replace('_', '-') + '.jpg');
+        extraOutputs[id] = new File([blob], fname, { type: 'image/jpeg' });
+
+        setPreviewImage($('prev-' + id), blob, 'out_' + id, isEdited(slots[id].edit) ? 'Edited' : '');
+        if (statusEl) {
+          statusEl.classList.add('ready');
+          statusEl.textContent = formatKB(blob.size) + ' • Ready';
+        }
+        updateExtraSummary();
+      }
+
+      function createExtraDocSlot(initialLabel) {
+        extraSeq++;
+        const id = 'extra_' + extraSeq;
+        extraOrder.push(id);
+        slots[id] = null;
+        extraOutputs[id] = null;
+        extraLabels[id] = initialLabel || '';
+
+        const el = document.createElement('div');
+        el.className = 'slot';
+        el.dataset.slot = id;
+        el.innerHTML =
+          '<div class="slot-head" style="flex-wrap:wrap;">' +
+            '<input type="text" class="extra-label-input" id="label-' + id + '" placeholder="Document name (optional, e.g. PAN / License)" />' +
+            '<div class="slot-actions-inline">' +
+              '<span class="limit-tag" id="status-' + id + '">JPEG &lt; 100 KB</span>' +
+              '<span class="slot-actions-inline" id="acts-' + id + '" hidden>' +
+                '<button type="button" class="btn btn-icon btn-edit" data-edit="' + id + '">Edit</button>' +
+                '<button type="button" class="btn btn-icon" data-rotate="' + id + '">90°</button>' +
+              '</span>' +
+              '<button type="button" class="btn btn-icon btn-clear" data-remove-extra="' + id + '" title="Remove document">×</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="slot-preview" id="prev-' + id + '">No image selected</div>' +
+          '<div class="btn-row">' +
+            '<button type="button" class="btn" data-browse="' + id + '">Browse</button>' +
+            '<button type="button" class="btn" data-camera="' + id + '">Camera</button>' +
+          '</div>';
+
+        $('extraDocsList').appendChild(el);
+        const labelInput = $('label-' + id);
+        if (initialLabel) labelInput.value = initialLabel;
+        labelInput.addEventListener('input', () => {
+          extraLabels[id] = labelInput.value;
+          if (extraOutputs[id]) rebuildExtraDoc(id);
+        });
+
+        updateExtraSummary();
+        return id;
+      }
+
+      function removeExtraDocSlot(id) {
+        const prev = slots[id];
+        if (prev && prev.bitmap && typeof prev.bitmap.close === 'function') {
+          prev.bitmap.close();
+        }
+        delete slots[id];
+        delete extraOutputs[id];
+        delete extraLabels[id];
+        for (const k of ['slot_' + id, 'out_' + id]) {
+          if (previewUrls[k]) {
+            URL.revokeObjectURL(previewUrls[k]);
+            delete previewUrls[k];
+          }
+        }
+        const idx = extraOrder.indexOf(id);
+        if (idx >= 0) extraOrder.splice(idx, 1);
+        const node = document.querySelector('.slot[data-slot="' + id + '"]');
+        if (node) node.remove();
+        updateExtraSummary();
+      }
+
+      $('addExtraDocBtn').addEventListener('click', () => {
+        createExtraDocSlot('');
+      });
+
+      $('addMultiExtraBtn').addEventListener('click', () => {
+        $('multiExtraPicker').value = '';
+        $('multiExtraPicker').click();
+      });
+
+      $('multiExtraPicker').addEventListener('change', async () => {
+        const files = Array.from($('multiExtraPicker').files || []);
+        if (!files.length) return;
+        clearStatus();
+        for (const file of files) {
+          const baseName = file.name ? file.name.replace(/\.[^.]+$/, '') : '';
+          const id = createExtraDocSlot(baseName);
+          try {
+            await storeSlotImage(id, file);
+          } catch (_) {
+            setStatus('error', 'Could not read one of the selected files.');
+          }
+        }
+      });
 
       async function rebuildCitizenship() {
         const statusEl = $('citStatus');
         const box = $('citMergedBox');
-        if (!slots.citFront || !slots.citBack) {
+        if (!slots.citFront && !slots.citBack) {
           outputs.citizenship = null;
           box.hidden = true;
           statusEl.classList.remove('ready');
@@ -1615,13 +1785,17 @@
           return;
         }
 
-        const top = drawProcessedCanvas(slots.citFront, 1400);
-        const bottom = drawProcessedCanvas(slots.citBack, 1400);
-        const blob = await compressUnderLimit(
-          (w) => mergeVertically(top, bottom, w),
-          98 * 1024,
-          1200
-        );
+        let blob;
+        if (slots.citFront && slots.citBack) {
+          const top = drawProcessedCanvas(slots.citFront, 1400);
+          const bottom = drawProcessedCanvas(slots.citBack, 1400);
+          blob = await compressUnderLimit((w) => mergeVertically(top, bottom, w), 98 * 1024, 1200);
+          $('citMergedLabel').textContent = 'Combined JPEG Preview (Front top, Back bottom)';
+        } else {
+          const single = drawProcessedCanvas(slots.citFront || slots.citBack, 1400);
+          blob = await compressUnderLimit((w) => resizeCanvas(single, w), 98 * 1024, 1200);
+          $('citMergedLabel').textContent = 'Compressed Citizenship Preview (Single Side)';
+        }
 
         outputs.citizenship = new File([blob], 'citizenship.jpg', { type: 'image/jpeg' });
         if (previewUrls.citMerged) URL.revokeObjectURL(previewUrls.citMerged);
@@ -1638,22 +1812,25 @@
         const box = $('nidMergedBox');
 
         if (nidMode === 'card') {
-          if (!slots.nidFront || !slots.nidBack) {
+          if (!slots.nidFront && !slots.nidBack) {
             outputs.nid = null;
             box.hidden = true;
             statusEl.classList.remove('ready');
             statusEl.textContent = 'JPEG < 100 KB';
             return;
           }
-          const top = drawProcessedCanvas(slots.nidFront, 1400);
-          const bottom = drawProcessedCanvas(slots.nidBack, 1400);
-          const blob = await compressUnderLimit(
-            (w) => mergeVertically(top, bottom, w),
-            98 * 1024,
-            1200
-          );
+          let blob;
+          if (slots.nidFront && slots.nidBack) {
+            const top = drawProcessedCanvas(slots.nidFront, 1400);
+            const bottom = drawProcessedCanvas(slots.nidBack, 1400);
+            blob = await compressUnderLimit((w) => mergeVertically(top, bottom, w), 98 * 1024, 1200);
+            $('nidMergedLabel').textContent = 'Combined JPEG Preview (Front top, Back bottom)';
+          } else {
+            const single = drawProcessedCanvas(slots.nidFront || slots.nidBack, 1400);
+            blob = await compressUnderLimit((w) => resizeCanvas(single, w), 98 * 1024, 1200);
+            $('nidMergedLabel').textContent = 'Compressed NID Card Preview (Single Side)';
+          }
           outputs.nid = new File([blob], 'nid-card.jpg', { type: 'image/jpeg' });
-          $('nidMergedLabel').textContent = 'Combined JPEG Preview (Front top, Back bottom)';
           if (previewUrls.nidMerged) URL.revokeObjectURL(previewUrls.nidMerged);
           previewUrls.nidMerged = URL.createObjectURL(blob);
           $('nidMergedImg').src = previewUrls.nidMerged;
@@ -1781,6 +1958,12 @@
           return;
         }
 
+        const rmExtraBtn = e.target.closest('[data-remove-extra]');
+        if (rmExtraBtn) {
+          removeExtraDocSlot(rmExtraBtn.dataset.removeExtra);
+          return;
+        }
+
         const prevEl = e.target.closest('.slot-preview');
         if (prevEl) {
           const slotEl = prevEl.closest('[data-slot]');
@@ -1833,9 +2016,10 @@
         camGuide.className = 'cam-guide ' + (
           slotName === 'photo' ? 'photo' :
           slotName === 'signature' ? 'sig' :
-          slotName === 'nidApp' ? 'a4' : 'card'
+          (slotName === 'nidApp' || slotName.startsWith('extra_')) ? 'a4' : 'card'
         );
-        camTitle.textContent = 'Capture: ' + (slotLabels[slotName] || 'Document');
+        const label = slotLabels[slotName] || (slotName.startsWith('extra_') ? (extraLabels[slotName] || 'Extra Document') : 'Document');
+        camTitle.textContent = 'Capture: ' + label;
         camModal.classList.add('open');
         camModal.setAttribute('aria-hidden', 'false');
 
@@ -1891,7 +2075,7 @@
         if (!entry) return;
         edSlot = slotName;
         edDraft = cloneEdit(entry.edit);
-        $('edTitle').textContent = 'Edit — ' + (slotLabels[slotName] || 'Image');
+        $('edTitle').textContent = 'Edit — ' + (slotLabels[slotName] || (slotName.startsWith('extra_') ? (extraLabels[slotName] || 'Extra Document') : 'Image'));
         $('edAutoDetectBtn').hidden = !CARD_SLOTS.has(slotName);
         syncEditorUI();
         rebuildEditorStage();
@@ -2151,11 +2335,49 @@
         for (const [id, file] of pairs) {
           const input = $(id);
           const dt = new DataTransfer();
-          if (file) dt.items.add(file);
-          input.files = dt.files;
-          if (!input.files || input.files.length !== 1 || !input.files[0].size) {
+          if (file) {
+            dt.items.add(file);
+            input.disabled = false;
+            input.files = dt.files;
+            if (!input.files || input.files.length !== 1 || !input.files[0].size) {
+              return false;
+            }
+          } else {
+            input.files = dt.files;
+            input.disabled = true;
+          }
+        }
+        nidOptionField.disabled = !outputs.nid;
+
+        const extraContainer = $('extraHiddenInputs');
+        extraContainer.innerHTML = '';
+        let extraIdx = 1;
+        for (const id of extraOrder) {
+          const file = extraOutputs[id];
+          if (!file) continue;
+          const inp = document.createElement('input');
+          inp.type = 'file';
+          inp.className = 'sr-file';
+          inp.name = 'extra_document_' + extraIdx;
+          inp.tabIndex = -1;
+          inp.setAttribute('aria-hidden', 'true');
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          inp.files = dt.files;
+          if (!inp.files || inp.files.length !== 1 || !inp.files[0].size) {
             return false;
           }
+          extraContainer.appendChild(inp);
+
+          const lbl = (extraLabels[id] || '').trim();
+          if (lbl) {
+            const lblInp = document.createElement('input');
+            lblInp.type = 'hidden';
+            lblInp.name = 'Extra_Document_' + extraIdx + '_Name';
+            lblInp.value = lbl;
+            extraContainer.appendChild(lblInp);
+          }
+          extraIdx++;
         }
         return true;
       }
@@ -2168,24 +2390,6 @@
         if (!name) {
           setStatus('error', 'Please enter the Account Holder Name.');
           holderNameInput.focus();
-          return;
-        }
-        if (!outputs.citizenship) {
-          setStatus('error', 'Please add both Front and Back sides of Citizenship.');
-          return;
-        }
-        if (!outputs.nid) {
-          setStatus('error', nidMode === 'card'
-            ? 'Please add both Front and Back sides of the NID Card.'
-            : 'Please add the NID Application page.');
-          return;
-        }
-        if (!outputs.photo) {
-          setStatus('error', 'Please add the Account Holder Photo.');
-          return;
-        }
-        if (!outputs.signature) {
-          setStatus('error', 'Please add the Signature.');
           return;
         }
 
