@@ -842,6 +842,7 @@
           <button type="button" class="chip active" data-ed-mode="crop">Crop</button>
           <button type="button" class="chip" data-ed-mode="perspective">4-Corner Flatten</button>
           <button type="button" class="chip" id="edAutoDetectBtn">Auto-Detect Card</button>
+          <button type="button" class="chip active" id="edEnhanceBtn">Auto Enhance</button>
           <button type="button" class="chip" id="edRotateBtn">Rotate 90°</button>
         </div>
         <div class="ed-sliders">
@@ -956,6 +957,7 @@
             { x: 0.96, y: 0.96 },
             { x: 0.04, y: 0.96 }
           ],
+          autoEnhance: true,
           contrast: 0,
           sharpness: 0
         };
@@ -971,6 +973,7 @@
           ed.mode === 'perspective' ||
           ed.contrast !== 0 ||
           ed.sharpness !== 0 ||
+          ed.autoEnhance === false ||
           Math.abs(c.x) > 0.005 || Math.abs(c.y) > 0.005 ||
           Math.abs(c.w - 1) > 0.005 || Math.abs(c.h - 1) > 0.005;
       }
@@ -1398,20 +1401,80 @@
         return outCanvas;
       }
 
-      function applyContrastAndSharpness(canvas, contrast, sharpness) {
-        if (!contrast && !sharpness) return canvas;
+      function applyToneAndSharpness(canvas, ed, slotName) {
+        const auto = ed.autoEnhance !== false;
+        const isSig = slotName === 'signature';
+        const isPhoto = slotName === 'photo';
+        const contrast = (ed.contrast || 0) + (auto ? (isSig ? 28 : isPhoto ? 6 : 12) : 0);
+        const sharpness = clamp((ed.sharpness || 0) + (auto ? (isSig ? 30 : isPhoto ? 14 : 26) : 0), 0, 120);
+
+        if (!auto && contrast === 0 && sharpness === 0) return canvas;
+
         const w = canvas.width, h = canvas.height;
         const ctx = canvas.getContext('2d');
         const imgData = ctx.getImageData(0, 0, w, h);
         const data = imgData.data;
 
-        if (contrast !== 0) {
-          const cVal = clamp(contrast * 2.2, -200, 220);
-          const factor = (259 * (cVal + 255)) / (255 * (259 - cVal));
+        // Auto-level dynamic range stretch for documents & cards (2nd..98th percentile, clamped gently)
+        let lo = 0, hi = 255;
+        if (auto && !isPhoto && !isSig && w * h > 400) {
+          const hist = new Int32Array(256);
+          let total = 0;
+          for (let i = 0; i < data.length; i += 16) {
+            const lum = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+            hist[lum]++;
+            total++;
+          }
+          const loTarget = total * 0.02, hiTarget = total * 0.985;
+          let acc = 0;
+          for (let v = 0; v < 256; v++) {
+            acc += hist[v];
+            if (acc >= loTarget) { lo = Math.min(48, v); break; }
+          }
+          acc = 0;
+          for (let v = 0; v < 256; v++) {
+            acc += hist[v];
+            if (acc >= hiTarget) { hi = Math.max(205, v); break; }
+          }
+        }
+        const rangeScale = (hi > lo + 30) ? (255 / (hi - lo)) : 1;
+
+        const cVal = clamp(contrast * 2.2, -200, 220);
+        const cFactor = (259 * (cVal + 255)) / (255 * (259 - cVal));
+
+        if (auto || contrast !== 0) {
           for (let i = 0; i < data.length; i += 4) {
-            data[i]     = clamp(factor * (data[i] - 128) + 128, 0, 255);
-            data[i + 1] = clamp(factor * (data[i + 1] - 128) + 128, 0, 255);
-            data[i + 2] = clamp(factor * (data[i + 2] - 128) + 128, 0, 255);
+            let r = data[i], g = data[i + 1], b = data[i + 2];
+
+            if (rangeScale !== 1) {
+              r = (r - lo) * rangeScale;
+              g = (g - lo) * rangeScale;
+              b = (b - lo) * rangeScale;
+            }
+
+            if (auto && isSig) {
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              r = g = b = lum;
+            }
+
+            if (contrast !== 0) {
+              r = cFactor * (r - 128) + 128;
+              g = cFactor * (g - 128) + 128;
+              b = cFactor * (b - 128) + 128;
+            }
+
+            if (auto && isSig) {
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              if (lum > 175) {
+                r = g = b = 255;
+              } else if (lum < 105) {
+                r = g = b = Math.max(0, lum * 0.72);
+              }
+            }
+
+            data[i]     = clamp(r, 0, 255);
+            data[i + 1] = clamp(g, 0, 255);
+            data[i + 2] = clamp(b, 0, 255);
           }
         }
 
@@ -1426,7 +1489,7 @@
               for (let c = 0; c < 3; c++) {
                 const center = copy[idx + c];
                 const blur = (copy[up + c] + copy[dn + c] + copy[lf + c] + copy[rt + c]) * 0.25;
-                data[idx + c] = clamp(center + (center - blur) * amount * 2.2, 0, 255);
+                data[idx + c] = clamp(center + (center - blur) * amount * 2.1, 0, 255);
               }
             }
           }
@@ -1436,7 +1499,7 @@
         return canvas;
       }
 
-      function drawProcessedCanvas(entry, maxDim) {
+      function drawProcessedCanvas(entry, maxDim, slotName) {
         const ed = entry.edit;
         const base = drawRotatedCanvas(entry.bitmap, ed.rotation, maxDim);
         let out;
@@ -1460,7 +1523,7 @@
             octx.drawImage(base, sx, sy, sw, sh, 0, 0, sw, sh);
           }
         }
-        return applyContrastAndSharpness(out, ed.contrast, ed.sharpness);
+        return applyToneAndSharpness(out, ed, slotName);
       }
 
       function canvasToBlob(canvas, quality) {
@@ -1471,21 +1534,41 @@
 
       function resizeCanvas(srcCanvas, targetWidth) {
         if (srcCanvas.width <= targetWidth) return srcCanvas;
-        const ratio = targetWidth / srcCanvas.width;
+        let cur = srcCanvas;
+        // Progressive downsampling preserves crisp text & details without aliasing
+        while (cur.width * 0.55 > targetWidth) {
+          const nextW = Math.round(cur.width * 0.55);
+          const nextH = Math.max(1, Math.round(cur.height * (nextW / cur.width)));
+          const step = document.createElement('canvas');
+          step.width = nextW;
+          step.height = nextH;
+          const sctx = step.getContext('2d');
+          sctx.fillStyle = '#ffffff';
+          sctx.fillRect(0, 0, nextW, nextH);
+          sctx.imageSmoothingEnabled = true;
+          sctx.imageSmoothingQuality = 'high';
+          sctx.drawImage(cur, 0, 0, nextW, nextH);
+          cur = step;
+        }
+        const ratio = targetWidth / cur.width;
         const c = document.createElement('canvas');
-        c.width = Math.max(1, Math.round(srcCanvas.width * ratio));
-        c.height = Math.max(1, Math.round(srcCanvas.height * ratio));
+        c.width = Math.max(1, Math.round(cur.width * ratio));
+        c.height = Math.max(1, Math.round(cur.height * ratio));
         const ctx = c.getContext('2d');
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, c.width, c.height);
-        ctx.drawImage(srcCanvas, 0, 0, c.width, c.height);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(cur, 0, 0, c.width, c.height);
         return c;
       }
 
       function mergeVertically(topCanvas, bottomCanvas, targetWidth) {
         const w = Math.min(targetWidth, Math.max(topCanvas.width, bottomCanvas.width));
-        const h1 = Math.max(1, Math.round(topCanvas.height * (w / topCanvas.width)));
-        const h2 = Math.max(1, Math.round(bottomCanvas.height * (w / bottomCanvas.width)));
+        const tScaled = resizeCanvas(topCanvas, w);
+        const bScaled = resizeCanvas(bottomCanvas, w);
+        const h1 = tScaled.height;
+        const h2 = bScaled.height;
         const gap = Math.max(8, Math.round(w * 0.015));
 
         const out = document.createElement('canvas');
@@ -1495,19 +1578,22 @@
         const ctx = out.getContext('2d');
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, out.width, out.height);
-        ctx.drawImage(topCanvas, 0, 0, w, h1);
-        ctx.drawImage(bottomCanvas, 0, h1 + gap, w, h2);
+        ctx.drawImage(tScaled, 0, 0);
+        ctx.drawImage(bScaled, 0, h1 + gap);
         return out;
       }
 
-      async function compressUnderLimit(buildCanvasFn, maxBytes, startWidth) {
+      async function compressUnderLimit(buildCanvasFn, maxBytes, startWidth, minWidth, minQuality) {
+        const floorW = minWidth || 320;
+        const qFloor = minQuality || 0.68;
         let width = startWidth;
         let lastBlob = null;
 
-        for (let step = 0; step < 10; step++) {
+        // Pass 1: Keep JPEG quality >= qFloor (0.68..0.94) and adjust dimensions cleanly
+        while (width >= floorW) {
           const canvas = buildCanvasFn(width);
-          let low = 0.25;
-          let high = 0.92;
+          let low = qFloor;
+          let high = 0.94;
           let bestForWidth = null;
 
           for (let iter = 0; iter < 6; iter++) {
@@ -1523,10 +1609,28 @@
           }
 
           if (bestForWidth) return bestForWidth;
-          width = Math.max(160, Math.round(width * 0.75));
+          const nextW = Math.round(width * 0.84);
+          if (nextW >= width) break;
+          width = nextW;
         }
 
-        return lastBlob;
+        // Pass 2: Emergency fallback at floorW if image is extremely dense
+        const fallbackCanvas = buildCanvasFn(floorW);
+        let low = 0.42;
+        let high = qFloor;
+        let bestFallback = null;
+        for (let iter = 0; iter < 6; iter++) {
+          const mid = (low + high) / 2;
+          const blob = await canvasToBlob(fallbackCanvas, mid);
+          lastBlob = blob;
+          if (blob && blob.size <= maxBytes) {
+            bestFallback = blob;
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+        return bestFallback || lastBlob;
       }
 
       /* ---------- Slot Preview & Rebuilding ---------- */
@@ -1598,7 +1702,7 @@
           return;
         }
         if (actsEl) actsEl.hidden = false;
-        const previewCanvas = drawProcessedCanvas(entry, 600);
+        const previewCanvas = drawProcessedCanvas(entry, 640, slotName);
         const tagText = entry.autoDetected ? 'Auto Card' : (isEdited(entry.edit) ? 'Edited' : '');
         setPreviewImage(prevEl, previewCanvas, 'slot_' + slotName, tagText);
       }
@@ -1609,9 +1713,9 @@
         } else if (slotName === 'nidFront' || slotName === 'nidBack' || slotName === 'nidApp') {
           await rebuildNid();
         } else if (slotName === 'photo') {
-          await rebuildSingle('photo', 'photoStatus', 49 * 1024, 700, 'photo.jpg', 'JPEG < 50 KB');
+          await rebuildSingle('photo', 'photoStatus', 49 * 1024, 620, 280, 'photo.jpg', 'JPEG < 50 KB');
         } else if (slotName === 'signature') {
-          await rebuildSingle('signature', 'sigStatus', 49 * 1024, 700, 'signature.jpg', 'JPEG < 50 KB');
+          await rebuildSingle('signature', 'sigStatus', 49 * 1024, 760, 320, 'signature.jpg', 'JPEG < 50 KB');
         } else if (slotName.startsWith('extra_')) {
           await rebuildExtraDoc(slotName);
         }
@@ -1638,11 +1742,13 @@
           updateExtraSummary();
           return;
         }
-        const base = drawProcessedCanvas(slots[id], 1400);
+        const base = drawProcessedCanvas(slots[id], 1500, id);
         const blob = await compressUnderLimit(
           (w) => resizeCanvas(base, w),
           98 * 1024,
-          1200
+          1080,
+          440,
+          0.68
         );
         const rawLabel = (extraLabels[id] || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
         const fname = rawLabel ? ('extra-' + rawLabel + '.jpg') : ('extra-' + id.replace('_', '-') + '.jpg');
@@ -1755,13 +1861,14 @@
 
         let blob;
         if (slots.citFront && slots.citBack) {
-          const top = drawProcessedCanvas(slots.citFront, 1400);
-          const bottom = drawProcessedCanvas(slots.citBack, 1400);
-          blob = await compressUnderLimit((w) => mergeVertically(top, bottom, w), 98 * 1024, 1200);
+          const top = drawProcessedCanvas(slots.citFront, 1500, 'citFront');
+          const bottom = drawProcessedCanvas(slots.citBack, 1500, 'citBack');
+          blob = await compressUnderLimit((w) => mergeVertically(top, bottom, w), 98 * 1024, 1050, 440, 0.68);
           $('citMergedLabel').textContent = 'Combined JPEG Preview (Front top, Back bottom)';
         } else {
-          const single = drawProcessedCanvas(slots.citFront || slots.citBack, 1400);
-          blob = await compressUnderLimit((w) => resizeCanvas(single, w), 98 * 1024, 1200);
+          const k = slots.citFront ? 'citFront' : 'citBack';
+          const single = drawProcessedCanvas(slots[k], 1500, k);
+          blob = await compressUnderLimit((w) => resizeCanvas(single, w), 98 * 1024, 1080, 440, 0.68);
           $('citMergedLabel').textContent = 'Compressed Citizenship Preview (Single Side)';
         }
 
@@ -1789,13 +1896,14 @@
           }
           let blob;
           if (slots.nidFront && slots.nidBack) {
-            const top = drawProcessedCanvas(slots.nidFront, 1400);
-            const bottom = drawProcessedCanvas(slots.nidBack, 1400);
-            blob = await compressUnderLimit((w) => mergeVertically(top, bottom, w), 98 * 1024, 1200);
+            const top = drawProcessedCanvas(slots.nidFront, 1500, 'nidFront');
+            const bottom = drawProcessedCanvas(slots.nidBack, 1500, 'nidBack');
+            blob = await compressUnderLimit((w) => mergeVertically(top, bottom, w), 98 * 1024, 1050, 440, 0.68);
             $('nidMergedLabel').textContent = 'Combined JPEG Preview (Front top, Back bottom)';
           } else {
-            const single = drawProcessedCanvas(slots.nidFront || slots.nidBack, 1400);
-            blob = await compressUnderLimit((w) => resizeCanvas(single, w), 98 * 1024, 1200);
+            const k = slots.nidFront ? 'nidFront' : 'nidBack';
+            const single = drawProcessedCanvas(slots[k], 1500, k);
+            blob = await compressUnderLimit((w) => resizeCanvas(single, w), 98 * 1024, 1080, 440, 0.68);
             $('nidMergedLabel').textContent = 'Compressed NID Card Preview (Single Side)';
           }
           outputs.nid = new File([blob], 'nid-card.jpg', { type: 'image/jpeg' });
@@ -1814,11 +1922,13 @@
             statusEl.textContent = 'JPEG < 100 KB';
             return;
           }
-          const base = drawProcessedCanvas(slots.nidApp, 1400);
+          const base = drawProcessedCanvas(slots.nidApp, 1500, 'nidApp');
           const blob = await compressUnderLimit(
             (w) => resizeCanvas(base, w),
             98 * 1024,
-            1200
+            1080,
+            440,
+            0.68
           );
           outputs.nid = new File([blob], 'nid-application.jpg', { type: 'image/jpeg' });
           $('nidMergedLabel').textContent = 'Compressed NID Application Preview';
@@ -1832,7 +1942,7 @@
         }
       }
 
-      async function rebuildSingle(key, statusId, maxBytes, startWidth, filename, defaultText) {
+      async function rebuildSingle(key, statusId, maxBytes, startWidth, minWidth, filename, defaultText) {
         const statusEl = $(statusId);
         if (!slots[key]) {
           outputs[key] = null;
@@ -1840,11 +1950,13 @@
           statusEl.textContent = defaultText;
           return;
         }
-        const base = drawProcessedCanvas(slots[key], 1000);
+        const base = drawProcessedCanvas(slots[key], 1100, key);
         const blob = await compressUnderLimit(
           (w) => resizeCanvas(base, w),
           maxBytes,
-          startWidth
+          startWidth,
+          minWidth,
+          0.70
         );
         outputs[key] = new File([blob], filename, { type: 'image/jpeg' });
         const entry = slots[key];
@@ -2063,6 +2175,7 @@
         document.querySelectorAll('[data-ed-mode]').forEach((b) => {
           b.classList.toggle('active', b.dataset.edMode === edDraft.mode);
         });
+        $('edEnhanceBtn').classList.toggle('active', edDraft.autoEnhance !== false);
         $('edContrast').value = edDraft.contrast;
         $('edContrastVal').textContent = edDraft.contrast;
         $('edSharpness').value = edDraft.sharpness;
@@ -2075,7 +2188,7 @@
       function rebuildEditorStage() {
         if (!edSlot || !slots[edSlot] || !edDraft) return;
         const base = drawRotatedCanvas(slots[edSlot].bitmap, edDraft.rotation, 800);
-        edBaseCanvas = applyContrastAndSharpness(base, edDraft.contrast, edDraft.sharpness);
+        edBaseCanvas = applyToneAndSharpness(base, edDraft, edSlot);
         drawEditorOverlay();
       }
 
@@ -2225,6 +2338,13 @@
           syncEditorUI();
           drawEditorOverlay();
         });
+      });
+
+      $('edEnhanceBtn').addEventListener('click', () => {
+        if (!edDraft) return;
+        edDraft.autoEnhance = edDraft.autoEnhance === false;
+        syncEditorUI();
+        rebuildEditorStage();
       });
 
       $('edRotateBtn').addEventListener('click', () => {
