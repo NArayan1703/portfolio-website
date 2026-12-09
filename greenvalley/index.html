@@ -5,75 +5,216 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-  <title>Green Valley — Account Opening</title>
+  <title>Green Valley — Account Opening &amp; Document Suite</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #f4f7f5;
+      --bg: #f1f6f3;
+      --bg-elevated: #f8fbf9;
       --card: #ffffff;
-      --text: #142219;
-      --muted: #5b6d62;
-      --border: #dce5df;
+      --text: #122117;
+      --muted: #566b5d;
+      --border: #d7e2db;
+      --border-strong: #bccdc2;
       --green: #166534;
+      --green-mid: #15803d;
       --green-hover: #14532d;
-      --green-soft: #eaf4ee;
+      --green-soft: #e9f5ee;
+      --green-tint: #f2faf5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
       --danger: #b91c1c;
       --danger-soft: #fef2f2;
-      --radius: 14px;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(14, 34, 21, 0.05);
+      --shadow-md: 0 8px 24px rgba(14, 34, 21, 0.08);
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(22, 101, 52, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(21, 128, 61, 0.05), transparent 34%),
+        var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 20px 14px 48px;
+      padding: 18px 14px 56px;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 680px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
+    /* Header */
     header {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
+    }
+
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 8px;
     }
 
     .brand-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--green-soft);
       color: var(--green);
-      font-size: 12px;
+      border: 1px solid #c5e3d0;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 8px;
+    }
+
+    .portal-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     h1 {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
     }
 
     .subtitle {
       color: var(--muted);
       font-size: 14px;
-      margin-top: 4px;
+      margin-top: 5px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
+    /* Sticky Progress Bar */
+    .progress-bar-card {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #e5ede8;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), #22c55e);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .step-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .step-pill:hover {
+      border-color: var(--green);
+      color: var(--text);
+    }
+
+    .step-pill.done {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: #b5dec4;
+    }
+
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c2d1c7;
+    }
+
+    .step-pill.done .step-dot {
+      background: #16a34a;
+    }
+
+    /* Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
       margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(16, 32, 22, 0.04);
+      box-shadow: var(--shadow-sm);
     }
 
     .card-head {
@@ -81,23 +222,51 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .card-title {
       font-size: 16px;
       font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 1px;
     }
 
     .limit-tag {
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-      background: var(--bg);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .limit-tag.ready {
@@ -106,39 +275,150 @@
       border-color: #b7dfc5;
     }
 
+    /* Form Fields */
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 14px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 600px) {
+      .fields-grid { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
+
     label.field-label {
-      display: block;
-      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--text);
     }
 
-    input[type="text"] {
+    .req-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .opt-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
       width: 100%;
-      padding: 12px 14px;
-      font-size: 16px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      font-family: inherit;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       background: #fff;
       color: var(--text);
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    input[type="text"]:focus {
+    textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
       border-color: var(--green);
       box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
     }
 
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .inline-check input {
+      accent-color: var(--green);
+      width: 15px;
+      height: 15px;
+    }
+
+    .collapse-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .collapse-btn:hover { background: var(--green-soft); border-color: #b7dfc5; color: var(--green); }
+
+    /* Account Type Pills */
+    .pill-select {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .pill-select { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .pill-opt {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--muted);
+      padding: 9px 8px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-opt:hover { border-color: var(--border-strong); color: var(--text); }
+    .pill-opt.active {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+      box-shadow: 0 0 0 1px rgba(22, 101, 52, 0.15);
+    }
+
+    /* Segmented Tabs */
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 14px;
       background: var(--bg);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
     }
 
@@ -146,20 +426,35 @@
       border: none;
       background: transparent;
       padding: 9px 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--muted);
-      border-radius: 7px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
     }
 
     .segmented button.active {
       background: #fff;
       color: var(--green);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
+    /* Document Tips Banner */
+    .tip-strip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--green-tint);
+      border: 1px solid #d4eadc;
+      color: #1e462c;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    /* Slots */
     .slots-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -170,41 +465,70 @@
       grid-template-columns: 1fr;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 580px) {
       .slots-grid { grid-template-columns: 1fr; }
     }
 
     .slot {
-      border: 1.5px dashed var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: #fbfcfb;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 13px;
+      padding: 13px;
+      background: #fbfdfb;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    .slot.has-image {
+      border-style: solid;
+      border-color: #c2dccb;
+      background: #ffffff;
+    }
+
+    .slot.drag-over {
+      border-color: var(--green);
+      background: var(--green-soft);
+      box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.14);
     }
 
     .slot-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
+    }
+
+    .slot-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 2px 7px;
+      border-radius: 6px;
     }
 
     .slot-preview {
       width: 100%;
-      height: 150px;
-      border-radius: 8px;
-      background: #eef2ef;
+      height: 175px;
+      border-radius: 9px;
+      background: #edf3ef;
+      border: 1px solid #e1ebe4;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       overflow: hidden;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
       position: relative;
+      text-align: center;
+      padding: 8px;
+      cursor: pointer;
     }
 
     .slot-preview img {
@@ -212,75 +536,285 @@
       max-height: 100%;
       object-fit: contain;
       display: block;
+      border-radius: 4px;
+    }
+
+    .slot-empty-hint {
+      font-size: 11.5px;
+      color: #74887b;
+    }
+
+    .slot-badge-edited {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: rgba(20, 34, 25, 0.78);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      pointer-events: none;
     }
 
     .btn-row {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .btn {
       flex: 1;
-      min-width: 90px;
+      min-width: 82px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 9px 12px;
-      font-size: 13px;
+      gap: 5px;
+      padding: 8px 10px;
+      font-size: 12.5px;
       font-weight: 600;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
 
-    .btn:hover { background: var(--bg); border-color: #c6d3cb; }
+    .btn:hover { background: var(--bg); border-color: #b7c9be; }
 
-    .btn-icon {
+    .btn-primary-soft {
+      background: var(--green-soft);
+      border-color: #bfe0cb;
+      color: var(--green);
+    }
+    .btn-primary-soft:hover {
+      background: #dcf0e3;
+      border-color: var(--green);
+    }
+
+    .btn-danger-soft {
+      color: var(--danger);
+      border-color: #f3d0d0;
+      background: #fffafa;
       flex: 0 0 auto;
       min-width: auto;
       padding: 8px 10px;
+    }
+    .btn-danger-soft:hover { background: var(--danger-soft); border-color: #fca5a5; }
+
+    .btn-compact {
+      flex: 0 0 auto;
+      min-width: auto;
+      padding: 7px 10px;
       font-size: 12px;
     }
 
+    /* Merged / Output Inspector Box */
     .merged-box {
       margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
     }
 
-    .merged-label {
+    .merged-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .merged-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .merged-submeta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .layout-pills {
+      display: inline-flex;
+      gap: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 8px;
+    }
+
+    .layout-pills button {
+      border: none;
+      background: transparent;
+      padding: 4px 9px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .layout-pills button.active {
+      background: var(--green-soft);
+      color: var(--green);
     }
 
     .merged-preview {
       width: 100%;
-      max-height: 280px;
-      border-radius: 8px;
+      max-height: 310px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      background: #f9fafb;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 6px;
+      padding: 8px;
+      cursor: zoom-in;
     }
 
     .merged-preview img {
       max-width: 100%;
-      max-height: 264px;
+      max-height: 290px;
       object-fit: contain;
       display: block;
+    }
+
+    .size-meter {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meter-bar-wrap {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .meter-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .meter-track {
+      height: 6px;
+      background: #dfe9e2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: #16a34a;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    /* Review & Submit Card */
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .review-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .review-item.ready {
+      background: #fff;
+      border-color: #b7dfc5;
+    }
+
+    .review-thumb {
+      height: 68px;
+      border-radius: 6px;
+      background: #eaf0ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .review-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .review-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .review-stat {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .review-item.ready .review-stat { color: var(--green); font-weight: 600; }
+
+    .review-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+
+    .declaration-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--green-tint);
+      border: 1px solid #cce6d5;
+      font-size: 12.5px;
+      color: var(--text);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .declaration-box input {
+      margin-top: 2px;
+      accent-color: var(--green);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
     .submit-btn {
@@ -289,21 +823,26 @@
       font-size: 16px;
       font-weight: 700;
       color: #fff;
-      background: var(--green);
+      background: linear-gradient(180deg, #167a3d 0%, var(--green) 100%);
       border: none;
       border-radius: 12px;
       cursor: pointer;
-      transition: background 0.15s, opacity 0.15s;
+      transition: transform 0.1s, opacity 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 12px rgba(22, 101, 52, 0.22);
     }
 
-    .submit-btn:hover:not(:disabled) { background: var(--green-hover); }
+    .submit-btn:hover:not(:disabled) {
+      background: var(--green-hover);
+      box-shadow: 0 6px 16px rgba(22, 101, 52, 0.28);
+    }
+    .submit-btn:active:not(:disabled) { transform: translateY(1px); }
     .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .status-box {
       margin-top: 14px;
       padding: 14px 16px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       display: none;
     }
 
@@ -312,45 +851,40 @@
     .status-box.success { background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
     .status-box.info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
 
-    .status-actions {
-      margin-top: 10px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* Camera modal */
-    .cam-modal {
+    /* Shared Modal Backdrop */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 16, 12, 0.88);
+      background: rgba(9, 17, 12, 0.86);
       z-index: 1000;
       display: none;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
-    .cam-modal.open { display: flex; }
+    .modal-backdrop.open { display: flex; }
 
+    /* Camera Modal */
     .cam-card {
       width: 100%;
-      max-width: 520px;
-      background: #111914;
+      max-width: 580px;
+      background: #101913;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #fff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
     .cam-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 12px 16px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
@@ -362,6 +896,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     .cam-video-wrap video {
@@ -370,31 +905,393 @@
       object-fit: cover;
     }
 
-    .cam-controls {
+    .cam-video-wrap video.mirrored {
+      transform: scaleX(-1);
+    }
+
+    /* Guide Frame Overlay inside Camera */
+    .cam-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .cam-guide {
+      position: relative;
+      border: 2px solid rgba(74, 222, 128, 0.9);
+      border-radius: 12px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.44);
+      max-width: 90%;
+      max-height: 85%;
+    }
+
+    .cam-guide.guide-card {
+      width: 86%;
+      aspect-ratio: 1.586 / 1;
+    }
+
+    .cam-guide.guide-a4 {
+      height: 84%;
+      aspect-ratio: 1 / 1.414;
+    }
+
+    .cam-guide.guide-photo {
+      height: 78%;
+      aspect-ratio: 35 / 45;
+    }
+
+    .cam-guide.guide-signature {
+      width: 88%;
+      aspect-ratio: 3 / 1;
+    }
+
+    .cam-guide-hint {
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #dcfce7;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .cam-options-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 14px 16px;
+      flex-wrap: wrap;
+      padding: 9px 16px;
+      background: #16221a;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: #d1fae5;
+    }
+
+    .cam-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .cam-check input { accent-color: #22c55e; }
+
+    .cam-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      flex-wrap: wrap;
     }
 
     .cam-btn {
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
+    .cam-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .cam-btn.active { background: rgba(34, 197, 94, 0.24); border-color: #4ade80; color: #bbf7d0; }
+
     .cam-btn.capture {
       flex: 1;
+      min-width: 120px;
       background: #22c55e;
       border-color: #22c55e;
       color: #052e16;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    /* Advanced Card & Document Studio Modal */
+    .editor-card {
+      width: 100%;
+      max-width: 920px;
+      max-height: 94vh;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .editor-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .editor-body {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    @media (max-width: 760px) {
+      .editor-body { grid-template-columns: 1fr; }
+    }
+
+    .editor-stage {
+      background: #141d17;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      min-height: 300px;
+      position: relative;
+      user-select: none;
+    }
+
+    .editor-canvas-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      max-height: 440px;
+    }
+
+    #editorCanvas {
+      max-width: 100%;
+      max-height: 430px;
+      border-radius: 6px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      background: #0c120e;
+    }
+
+    .editor-stage-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #a7c4b1;
+      text-align: center;
+    }
+
+    .editor-controls {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    @media (max-width: 760px) {
+      .editor-controls { border-left: none; border-top: 1px solid var(--border); }
+    }
+
+    .ctrl-section {
+      border-bottom: 1px solid #edf2ef;
+      padding-bottom: 12px;
+    }
+    .ctrl-section:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .ctrl-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .chip:hover { border-color: var(--green); }
+    .chip.active {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .slider-row {
+      margin-bottom: 8px;
+    }
+    .slider-row:last-child { margin-bottom: 0; }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+    }
+
+    .editor-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      flex-wrap: wrap;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-card {
+      max-width: 92vw;
+      max-height: 92vh;
+      background: #101913;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
       font-weight: 700;
+    }
+
+    .lightbox-img-wrap {
+      overflow: auto;
+      max-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0a100c;
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+    }
+
+    /* Merged Adjustment Bar & Mini Controls */
+    .merged-adjust-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .adjust-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-select {
+      width: auto !important;
+      padding: 4px 8px !important;
+      font-size: 11.5px !important;
+      font-weight: 600;
+      border-radius: 7px !important;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .head-right-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn-link {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 2px 4px;
+    }
+    .btn-link:hover { color: var(--danger); }
+
+    .cam-grid-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
+    }
+
+    .cam-zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #d1fae5;
+    }
+
+    .cam-zoom-row input[type="range"] {
+      width: 96px;
+      accent-color: #22c55e;
     }
 
     [hidden] { display: none !important; }
@@ -415,107 +1312,422 @@
 <body>
   <div class="container">
     <header>
-      <div class="brand-badge">Green Valley Recyclers</div>
-      <h1>Account Opening</h1>
-      <p class="subtitle">Upload or capture documents below. Files are automatically aligned and compressed.</p>
+      <div class="brand-row">
+        <span class="brand-badge">Green Valley Recyclers</span>
+        <span class="portal-tag">Advanced KYC &amp; Card Suite</span>
+      </div>
+      <h1>Account Opening Application</h1>
+      <p class="subtitle">Fill applicant details and capture or upload documents. Use the built-in Card Studio to flatten angled cards, crop, enhance text, merge sides, and compress to exact JPEG limits.</p>
     </header>
+
+    <!-- Sticky Readiness Tracker -->
+    <div class="progress-bar-card" id="progressCard">
+      <div class="progress-top">
+        <div class="progress-label">
+          <span>Application Readiness</span>
+          <span class="progress-count" id="readyCountBadge">0 / 5 Ready</span>
+        </div>
+        <div class="head-right-group">
+          <span style="font-size: 11.5px; color: var(--muted);" id="totalSizeBadge">Total payload: 0.0 KB</span>
+          <span style="font-size: 11px; color: var(--green); font-weight: 600;" id="draftSavedBadge" hidden>Draft saved</span>
+          <button type="button" class="btn-link" id="clearDraftBtn" title="Clear typed text fields">Reset Text</button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="step-pills">
+        <button type="button" class="step-pill" data-jump="secDetails" id="pillDetails"><span class="step-dot"></span>Holder Name</button>
+        <button type="button" class="step-pill" data-jump="secCitizenship" id="pillCitizenship"><span class="step-dot"></span>Citizenship</button>
+        <button type="button" class="step-pill" data-jump="secNid" id="pillNid"><span class="step-dot"></span>National ID</button>
+        <button type="button" class="step-pill" data-jump="secPhoto" id="pillPhoto"><span class="step-dot"></span>Photo</button>
+        <button type="button" class="step-pill" data-jump="secSignature" id="pillSignature"><span class="step-dot"></span>Signature</button>
+      </div>
+    </div>
 
     <form id="accountForm" action="https://formsubmit.co/greenvalleyrecyclers@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="_subject" id="emailSubject" value="" />
       <input type="hidden" name="_captcha" value="false" />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_next" id="nextUrl" value="" />
+      <input type="hidden" name="Account_Type" id="accountTypeField" value="Individual Savings" />
       <input type="hidden" name="NID_Option" id="nidOptionField" value="NID Card (Front & Back)" />
       <input type="file" class="sr-file" name="citizenship" id="outCitizenship" tabindex="-1" aria-hidden="true" />
       <input type="file" class="sr-file" name="nid" id="outNid" tabindex="-1" aria-hidden="true" />
       <input type="file" class="sr-file" name="photo" id="outPhoto" tabindex="-1" aria-hidden="true" />
       <input type="file" class="sr-file" name="signature" id="outSignature" tabindex="-1" aria-hidden="true" />
 
-      <!-- 1. Account Holder Name -->
-      <section class="card">
+      <!-- 1. Account & Holder Information -->
+      <section class="card" id="secDetails">
         <div class="card-head">
-          <span class="card-title">1. Name of Account Holder</span>
+          <div class="card-title-wrap">
+            <span class="step-num">1</span>
+            <div>
+              <div class="card-title">Account &amp; Applicant Details</div>
+              <div class="card-desc">Core account holder information sent with your documents</div>
+            </div>
+          </div>
+          <span class="limit-tag" id="detailsStatus">Required: Name</span>
         </div>
-        <label class="field-label" for="holderName">Full Name</label>
-        <input type="text" id="holderName" name="Account_Holder_Name" placeholder="Enter account holder's full name" autocomplete="name" required />
+
+        <div class="fields-grid">
+          <div class="field-full">
+            <label class="field-label">
+              <span>Account Type</span>
+              <span class="opt-badge">Select one</span>
+            </label>
+            <div class="pill-select" id="accountTypePills">
+              <button type="button" class="pill-opt active" data-acct="Individual Savings">Individual Savings</button>
+              <button type="button" class="pill-opt" data-acct="Current / Business">Current / Business</button>
+              <button type="button" class="pill-opt" data-acct="Fixed Deposit">Fixed Deposit</button>
+              <button type="button" class="pill-opt" data-acct="Share / Member">Share / Member</button>
+            </div>
+          </div>
+
+          <div class="field-full">
+            <label class="field-label" for="holderName">
+              <span>Full Name (as per Citizenship)</span>
+              <span class="req-badge">Required</span>
+            </label>
+            <input type="text" id="holderName" name="Account_Holder_Name" placeholder="Enter account holder's full name" autocomplete="name" required />
+          </div>
+
+          <div>
+            <label class="field-label" for="mobileNumber">
+              <span>Mobile Number</span>
+              <span class="opt-badge">Optional</span>
+            </label>
+            <input type="tel" id="mobileNumber" name="Mobile_Number" placeholder="e.g. 98XXXXXXXX" autocomplete="tel" />
+          </div>
+
+          <div>
+            <label class="field-label" for="emailAddress">
+              <span>Email Address</span>
+              <span class="opt-badge">Optional</span>
+            </label>
+            <input type="email" id="emailAddress" name="Email_Address" placeholder="applicant@example.com" autocomplete="email" />
+          </div>
+
+          <div>
+            <label class="field-label" for="dobField">
+              <span>Date of Birth (BS or AD)</span>
+              <span class="opt-badge">Optional</span>
+            </label>
+            <input type="text" id="dobField" name="Date_of_Birth" placeholder="e.g. 2055-04-12 BS / 1998-07-27" />
+          </div>
+
+          <div>
+            <label class="field-label" for="genderField">
+              <span>Gender</span>
+              <span class="opt-badge">Optional</span>
+            </label>
+            <select id="genderField" name="Gender">
+              <option value="">— Select —</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
       </section>
 
-      <!-- 2. Citizenship -->
-      <section class="card">
+      <!-- 2. Extended KYC, ID Numbers & Address -->
+      <section class="card" id="secKyc">
         <div class="card-head">
-          <span class="card-title">2. Citizenship (Front &amp; Back)</span>
+          <div class="card-title-wrap">
+            <span class="step-num">2</span>
+            <div>
+              <div class="card-title">KYC, ID Numbers &amp; Family Details</div>
+              <div class="card-desc">Helpful for faster account verification &amp; form filling</div>
+            </div>
+          </div>
+          <button type="button" class="collapse-btn" id="toggleKycBtn" aria-expanded="true">Hide Details</button>
+        </div>
+
+        <div id="kycFieldsWrap">
+          <div class="fields-grid">
+            <div>
+              <label class="field-label" for="citNumber">
+                <span>Citizenship Number</span>
+                <span class="opt-badge">Optional</span>
+              </label>
+              <input type="text" id="citNumber" name="Citizenship_Number" placeholder="e.g. 27-01-75-12345" />
+            </div>
+
+            <div>
+              <label class="field-label" for="citDistrict">
+                <span>Citizenship Issue District</span>
+                <span class="opt-badge">Optional</span>
+              </label>
+              <input type="text" id="citDistrict" name="Citizenship_Issue_District" placeholder="e.g. Kathmandu" />
+            </div>
+
+            <div>
+              <label class="field-label" for="citIssueDate">
+                <span>Citizenship Issue Date</span>
+                <span class="opt-badge">Optional</span>
+              </label>
+              <input type="text" id="citIssueDate" name="Citizenship_Issue_Date" placeholder="e.g. 2075-02-15 BS" />
+            </div>
+
+            <div>
+              <label class="field-label" for="nidNumber">
+                <span>National ID (NID) Number</span>
+                <span class="opt-badge">Optional</span>
+              </label>
+              <input type="text" id="nidNumber" name="NID_Number" placeholder="e.g. 123-456-789-0" />
+            </div>
+
+            <div>
+              <label class="field-label" for="fatherName">
+                <span>Father's / Spouse's Name</span>
+                <span class="opt-badge">Optional</span>
+              </label>
+              <input type="text" id="fatherName" name="Father_Spouse_Name" placeholder="Full name" />
+            </div>
+
+            <div>
+              <label class="field-label" for="grandfatherName">
+                <span>Grandfather's Name</span>
+                <span class="opt-badge">Optional</span>
+              </label>
+              <input type="text" id="grandfatherName" name="Grandfather_Name" placeholder="Full name" />
+            </div>
+
+            <div>
+              <label class="field-label" for="permAddress">
+                <span>Permanent Address</span>
+                <span class="opt-badge">Optional</span>
+              </label>
+              <input type="text" id="permAddress" name="Permanent_Address" placeholder="Municipality, Ward, District" />
+            </div>
+
+            <div>
+              <label class="field-label" for="currAddress">
+                <span>Current Address</span>
+                <span class="opt-badge">Optional</span>
+              </label>
+              <input type="text" id="currAddress" name="Current_Address" placeholder="Current residence" />
+              <label class="inline-check">
+                <input type="checkbox" id="sameAddressCheck" />
+                <span>Same as permanent address</span>
+              </label>
+            </div>
+
+            <div>
+              <label class="field-label" for="occupationField">
+                <span>Occupation / Source of Income</span>
+                <span class="opt-badge">Optional</span>
+              </label>
+              <input type="text" id="occupationField" name="Occupation_Source_of_Income" placeholder="e.g. Business, Service, Agriculture" />
+            </div>
+
+            <div>
+              <label class="field-label" for="nomineeField">
+                <span>Nominee Name &amp; Relation</span>
+                <span class="opt-badge">Optional</span>
+              </label>
+              <input type="text" id="nomineeField" name="Nominee_Details" placeholder="e.g. Sita Sharma (Spouse)" />
+            </div>
+
+            <div class="field-full">
+              <label class="field-label" for="notesField">
+                <span>Remarks / Additional Instructions</span>
+                <span class="opt-badge">Optional</span>
+              </label>
+              <textarea id="notesField" name="Additional_Notes" placeholder="Any extra notes for the account opening team..."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Citizenship -->
+      <section class="card" id="secCitizenship">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="step-num">3</span>
+            <div>
+              <div class="card-title">Citizenship Card (Front &amp; Back)</div>
+              <div class="card-desc">Drag &amp; drop, paste, browse, or capture with card frame guide</div>
+            </div>
+          </div>
           <span class="limit-tag" id="citStatus">JPEG &lt; 100 KB</span>
         </div>
+
+        <div class="tip-strip" style="justify-content: space-between; align-items: center; flex-wrap: wrap;">
+          <span><strong>Tip:</strong> Place card on a flat surface. Auto Card Detector isolates &amp; flattens Citizenship cards automatically.</span>
+          <label class="inline-check" style="margin-top:0; color:#166534;">
+            <input type="checkbox" id="citAutoDetectCheck" checked />
+            <span>Auto-detect card</span>
+          </label>
+        </div>
+
         <div class="slots-grid">
           <div class="slot" data-slot="citFront">
             <div class="slot-head">
               <span>Front Side (Top)</span>
-              <button type="button" class="btn btn-icon" data-rotate="citFront" hidden>Rotate 90°</button>
+              <span class="slot-meta" id="meta-citFront">Empty</span>
             </div>
-            <div class="slot-preview" id="prev-citFront">No image selected</div>
+            <div class="slot-preview" id="prev-citFront" title="Click to inspect or drop image here">
+              <span>Drop image or use buttons below</span>
+              <span class="slot-empty-hint">Supports JPG, PNG, WebP, HEIC &amp; Clipboard Paste</span>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn" data-browse="citFront">Browse</button>
               <button type="button" class="btn" data-camera="citFront">Camera</button>
+              <button type="button" class="btn btn-compact" data-paste="citFront" title="Paste image from clipboard">Paste</button>
+            </div>
+            <div class="btn-row" id="tools-citFront" hidden>
+              <button type="button" class="btn btn-primary-soft" data-edit="citFront">Edit / Crop Card</button>
+              <button type="button" class="btn btn-compact" data-rotate="citFront">Rotate 90°</button>
+              <button type="button" class="btn btn-danger-soft" data-clear="citFront" title="Remove image">Clear</button>
             </div>
           </div>
 
           <div class="slot" data-slot="citBack">
             <div class="slot-head">
               <span>Back Side (Bottom)</span>
-              <button type="button" class="btn btn-icon" data-rotate="citBack" hidden>Rotate 90°</button>
+              <span class="slot-meta" id="meta-citBack">Empty</span>
             </div>
-            <div class="slot-preview" id="prev-citBack">No image selected</div>
+            <div class="slot-preview" id="prev-citBack" title="Click to inspect or drop image here">
+              <span>Drop image or use buttons below</span>
+              <span class="slot-empty-hint">Supports JPG, PNG, WebP, HEIC &amp; Clipboard Paste</span>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn" data-browse="citBack">Browse</button>
               <button type="button" class="btn" data-camera="citBack">Camera</button>
+              <button type="button" class="btn btn-compact" data-paste="citBack" title="Paste image from clipboard">Paste</button>
+            </div>
+            <div class="btn-row" id="tools-citBack" hidden>
+              <button type="button" class="btn btn-primary-soft" data-edit="citBack">Edit / Crop Card</button>
+              <button type="button" class="btn btn-compact" data-rotate="citBack">Rotate 90°</button>
+              <button type="button" class="btn btn-danger-soft" data-clear="citBack" title="Remove image">Clear</button>
             </div>
           </div>
         </div>
+
         <div class="merged-box" id="citMergedBox" hidden>
-          <div class="merged-label">
-            <span>Combined JPEG Preview (Front top, Back bottom)</span>
-            <span id="citMergedSize"></span>
+          <div class="merged-top">
+            <div>
+              <div class="merged-label">Combined Citizenship Output</div>
+              <div class="merged-submeta" id="citMergedMeta">Ready</div>
+            </div>
+            <div class="layout-pills" data-layout-group="cit">
+              <button type="button" class="active" data-layout="stack">Stacked</button>
+              <button type="button" data-layout="labeled">Labeled</button>
+              <button type="button" data-layout="side">Side-by-Side</button>
+            </div>
           </div>
-          <div class="merged-preview">
+          <div class="merged-preview" id="citMergedPreviewBtn" title="Click to inspect full-size compressed JPEG">
             <img id="citMergedImg" alt="Combined citizenship preview" />
           </div>
+          <div class="size-meter">
+            <div class="meter-bar-wrap">
+            <div class="meter-text">
+              <span id="citMergedSize">0 KB</span>
+              <span id="citLimitText">Limit: 100.0 KB</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="citMeterFill"></div></div>
+          </div>
+          <div class="btn-row" style="flex: 0 0 auto;">
+            <button type="button" class="btn btn-compact" data-inspect="citizenship">Inspect Zoom</button>
+            <button type="button" class="btn btn-compact btn-primary-soft" data-download="citizenship">Download JPEG</button>
+          </div>
         </div>
+        <div class="merged-adjust-bar">
+          <div class="adjust-group">
+            <button type="button" class="chip" data-swap="cit">Swap Front &amp; Back</button>
+            <label class="inline-check" style="margin-top:0;">
+              <input type="checkbox" id="citBorderCheck" />
+              <span>Card Border</span>
+            </label>
+          </div>
+          <div class="adjust-group">
+            <span>Gap:</span>
+            <select class="mini-select" id="citGapSelect" aria-label="Citizenship card spacing">
+              <option value="tight">Tight</option>
+              <option value="normal" selected>Normal</option>
+              <option value="wide">Wide</option>
+            </select>
+            <span>Max Size:</span>
+            <select class="mini-select" id="citLimitSelect" aria-label="Citizenship max file size">
+              <option value="50">50 KB</option>
+              <option value="100" selected>100 KB (Default)</option>
+              <option value="150">150 KB</option>
+              <option value="200">200 KB</option>
+              <option value="300">300 KB</option>
+            </select>
+          </div>
+        </div>
+      </div>
       </section>
 
-      <!-- 3. NID -->
-      <section class="card">
+      <!-- 4. National ID (NID) -->
+      <section class="card" id="secNid">
         <div class="card-head">
-          <span class="card-title">3. National ID (NID)</span>
+          <div class="card-title-wrap">
+            <span class="step-num">4</span>
+            <div>
+              <div class="card-title">National ID (NID)</div>
+              <div class="card-desc">Choose Physical NID Card (Front &amp; Back) or Single-Page Application</div>
+            </div>
+          </div>
           <span class="limit-tag" id="nidStatus">JPEG &lt; 100 KB</span>
         </div>
 
         <div class="segmented" role="tablist" aria-label="NID Type">
-          <button type="button" id="tabNidCard" class="active" role="tab" aria-selected="true">NID Card</button>
-          <button type="button" id="tabNidApp" role="tab" aria-selected="false">NID Application</button>
+          <button type="button" id="tabNidCard" class="active" role="tab" aria-selected="true">NID Card (Front &amp; Back)</button>
+          <button type="button" id="tabNidApp" role="tab" aria-selected="false">NID Application (Single Page)</button>
+        </div>
+
+        <div class="tip-strip" id="nidCardTipStrip" style="justify-content: space-between; align-items: center; flex-wrap: wrap;">
+          <span><strong>Auto Card Detector:</strong> Automatically finds &amp; crops physical NID Card edges from photos (disabled for Application slips).</span>
+          <label class="inline-check" style="margin-top:0; color:#166534;">
+            <input type="checkbox" id="nidAutoDetectCheck" checked />
+            <span>Auto-detect NID card</span>
+          </label>
         </div>
 
         <div class="slots-grid" id="nidCardSlots">
           <div class="slot" data-slot="nidFront">
             <div class="slot-head">
               <span>Front Side (Top)</span>
-              <button type="button" class="btn btn-icon" data-rotate="nidFront" hidden>Rotate 90°</button>
+              <span class="slot-meta" id="meta-nidFront">Empty</span>
             </div>
-            <div class="slot-preview" id="prev-nidFront">No image selected</div>
+            <div class="slot-preview" id="prev-nidFront" title="Click to inspect or drop image here">
+              <span>Drop image or use buttons below</span>
+              <span class="slot-empty-hint">CR80 ID Card aspect guide supported</span>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn" data-browse="nidFront">Browse</button>
               <button type="button" class="btn" data-camera="nidFront">Camera</button>
+              <button type="button" class="btn btn-compact" data-paste="nidFront">Paste</button>
+            </div>
+            <div class="btn-row" id="tools-nidFront" hidden>
+              <button type="button" class="btn btn-primary-soft" data-edit="nidFront">Edit / Crop Card</button>
+              <button type="button" class="btn btn-compact" data-rotate="nidFront">Rotate 90°</button>
+              <button type="button" class="btn btn-danger-soft" data-clear="nidFront">Clear</button>
             </div>
           </div>
 
           <div class="slot" data-slot="nidBack">
             <div class="slot-head">
               <span>Back Side (Bottom)</span>
-              <button type="button" class="btn btn-icon" data-rotate="nidBack" hidden>Rotate 90°</button>
+              <span class="slot-meta" id="meta-nidBack">Empty</span>
             </div>
-            <div class="slot-preview" id="prev-nidBack">No image selected</div>
+            <div class="slot-preview" id="prev-nidBack" title="Click to inspect or drop image here">
+              <span>Drop image or use buttons below</span>
+              <span class="slot-empty-hint">CR80 ID Card aspect guide supported</span>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn" data-browse="nidBack">Browse</button>
               <button type="button" class="btn" data-camera="nidBack">Camera</button>
+              <button type="button" class="btn btn-compact" data-paste="nidBack">Paste</button>
+            </div>
+            <div class="btn-row" id="tools-nidBack" hidden>
+              <button type="button" class="btn btn-primary-soft" data-edit="nidBack">Edit / Crop Card</button>
+              <button type="button" class="btn btn-compact" data-rotate="nidBack">Rotate 90°</button>
+              <button type="button" class="btn btn-danger-soft" data-clear="nidBack">Clear</button>
             </div>
           </div>
         </div>
@@ -523,73 +1735,226 @@
         <div class="slots-grid single" id="nidAppSlots" hidden>
           <div class="slot" data-slot="nidApp">
             <div class="slot-head">
-              <span>NID Application (Single Page)</span>
-              <button type="button" class="btn btn-icon" data-rotate="nidApp" hidden>Rotate 90°</button>
+              <span>NID Application / Slip (Single Page)</span>
+              <span class="slot-meta" id="meta-nidApp">Empty</span>
             </div>
-            <div class="slot-preview" id="prev-nidApp">No image selected</div>
+            <div class="slot-preview" id="prev-nidApp" title="Click to inspect or drop image here">
+              <span>Drop image or use buttons below</span>
+              <span class="slot-empty-hint">Use Crisp Text / Scan B&amp;W in Edit Studio for sharp readability</span>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn" data-browse="nidApp">Browse</button>
               <button type="button" class="btn" data-camera="nidApp">Camera</button>
+              <button type="button" class="btn btn-compact" data-paste="nidApp">Paste</button>
+            </div>
+            <div class="btn-row" id="tools-nidApp" hidden>
+              <button type="button" class="btn btn-primary-soft" data-edit="nidApp">Edit / Enhance Document</button>
+              <button type="button" class="btn btn-compact" data-rotate="nidApp">Rotate 90°</button>
+              <button type="button" class="btn btn-danger-soft" data-clear="nidApp">Clear</button>
             </div>
           </div>
         </div>
 
         <div class="merged-box" id="nidMergedBox" hidden>
-          <div class="merged-label">
-            <span id="nidMergedLabel">Combined JPEG Preview (Front top, Back bottom)</span>
-            <span id="nidMergedSize"></span>
+          <div class="merged-top">
+            <div>
+              <div class="merged-label" id="nidMergedLabel">Combined NID Card Output</div>
+              <div class="merged-submeta" id="nidMergedMeta">Ready</div>
+            </div>
+            <div class="layout-pills" id="nidLayoutPills" data-layout-group="nid">
+              <button type="button" class="active" data-layout="stack">Stacked</button>
+              <button type="button" data-layout="labeled">Labeled</button>
+              <button type="button" data-layout="side">Side-by-Side</button>
+            </div>
           </div>
-          <div class="merged-preview">
+          <div class="merged-preview" id="nidMergedPreviewBtn" title="Click to inspect full-size compressed JPEG">
             <img id="nidMergedImg" alt="Compressed NID preview" />
+          </div>
+          <div class="size-meter">
+            <div class="meter-bar-wrap">
+              <div class="meter-text">
+                <span id="nidMergedSize">0 KB</span>
+                <span id="nidLimitText">Limit: 100.0 KB</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="nidMeterFill"></div></div>
+            </div>
+            <div class="btn-row" style="flex: 0 0 auto;">
+              <button type="button" class="btn btn-compact" data-inspect="nid">Inspect Zoom</button>
+              <button type="button" class="btn btn-compact btn-primary-soft" data-download="nid">Download JPEG</button>
+            </div>
+          </div>
+          <div class="merged-adjust-bar">
+            <div class="adjust-group" id="nidCardAdjustControls">
+              <button type="button" class="chip" data-swap="nid">Swap Front &amp; Back</button>
+              <label class="inline-check" style="margin-top:0;">
+                <input type="checkbox" id="nidBorderCheck" />
+                <span>Card Border</span>
+              </label>
+              <span>Gap:</span>
+              <select class="mini-select" id="nidGapSelect" aria-label="NID card spacing">
+                <option value="tight">Tight</option>
+                <option value="normal" selected>Normal</option>
+                <option value="wide">Wide</option>
+              </select>
+            </div>
+            <div class="adjust-group">
+              <span>Max Size:</span>
+              <select class="mini-select" id="nidLimitSelect" aria-label="NID max file size">
+                <option value="50">50 KB</option>
+                <option value="100" selected>100 KB (Default)</option>
+                <option value="150">150 KB</option>
+                <option value="200">200 KB</option>
+                <option value="300">300 KB</option>
+              </select>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 4. Photo -->
-      <section class="card">
+      <!-- 5. Account Holder Photo -->
+      <section class="card" id="secPhoto">
         <div class="card-head">
-          <span class="card-title">4. Account Holder Photo</span>
-          <span class="limit-tag" id="photoStatus">JPEG &lt; 50 KB</span>
+          <div class="card-title-wrap">
+            <span class="step-num">5</span>
+            <div>
+              <div class="card-title">Account Holder Photo</div>
+              <div class="card-desc">Passport-style portrait compressed automatically under 50 KB</div>
+            </div>
+          </div>
+          <div class="head-right-group">
+            <select class="mini-select" id="photoLimitSelect" aria-label="Photo max file size">
+              <option value="25">Max 25 KB</option>
+              <option value="50" selected>Max 50 KB</option>
+              <option value="100">Max 100 KB</option>
+              <option value="150">Max 150 KB</option>
+            </select>
+            <span class="limit-tag" id="photoStatus">JPEG &lt; 50 KB</span>
+          </div>
         </div>
+
         <div class="slots-grid single">
           <div class="slot" data-slot="photo">
             <div class="slot-head">
               <span>Passport / Account Holder Photo</span>
-              <button type="button" class="btn btn-icon" data-rotate="photo" hidden>Rotate 90°</button>
+              <span class="slot-meta" id="meta-photo">Empty</span>
             </div>
-            <div class="slot-preview" id="prev-photo">No photo selected</div>
+            <div class="slot-preview" id="prev-photo" title="Click to inspect or drop photo here">
+              <span>Drop photo or use buttons below</span>
+              <span class="slot-empty-hint">Use Edit / Crop to frame 35:45 passport portrait</span>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn" data-browse="photo">Browse</button>
               <button type="button" class="btn" data-camera="photo">Camera</button>
+              <button type="button" class="btn btn-compact" data-paste="photo">Paste</button>
+            </div>
+            <div class="btn-row" id="tools-photo" hidden>
+              <button type="button" class="btn btn-primary-soft" data-edit="photo">Edit / Crop Portrait</button>
+              <button type="button" class="btn btn-compact" data-rotate="photo">Rotate 90°</button>
+              <button type="button" class="btn btn-compact" data-inspect="photo">Inspect</button>
+              <button type="button" class="btn btn-compact" data-download="photo">Save JPEG</button>
+              <button type="button" class="btn btn-danger-soft" data-clear="photo">Clear</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 5. Signature -->
-      <section class="card">
+      <!-- 6. Signature -->
+      <section class="card" id="secSignature">
         <div class="card-head">
-          <span class="card-title">5. Signature</span>
-          <span class="limit-tag" id="sigStatus">JPEG &lt; 50 KB</span>
+          <div class="card-title-wrap">
+            <span class="step-num">6</span>
+            <div>
+              <div class="card-title">Account Holder Signature</div>
+              <div class="card-desc">Sign on plain white paper with dark ink; use Scan B&amp;W to clean shadows</div>
+            </div>
+          </div>
+          <div class="head-right-group">
+            <select class="mini-select" id="sigLimitSelect" aria-label="Signature max file size">
+              <option value="25">Max 25 KB</option>
+              <option value="50" selected>Max 50 KB</option>
+              <option value="100">Max 100 KB</option>
+              <option value="150">Max 150 KB</option>
+            </select>
+            <span class="limit-tag" id="sigStatus">JPEG &lt; 50 KB</span>
+          </div>
         </div>
+
         <div class="slots-grid single">
           <div class="slot" data-slot="signature">
             <div class="slot-head">
-              <span>Account Holder Signature</span>
-              <button type="button" class="btn btn-icon" data-rotate="signature" hidden>Rotate 90°</button>
+              <span>Signature Specimen</span>
+              <span class="slot-meta" id="meta-signature">Empty</span>
             </div>
-            <div class="slot-preview" id="prev-signature">No signature selected</div>
+            <div class="slot-preview" id="prev-signature" title="Click to inspect or drop signature here">
+              <span>Drop signature image or use buttons below</span>
+              <span class="slot-empty-hint">Tip: Open Edit Studio &amp; click "Scan B&amp;W" for crisp white background</span>
+            </div>
             <div class="btn-row">
               <button type="button" class="btn" data-browse="signature">Browse</button>
               <button type="button" class="btn" data-camera="signature">Camera</button>
+              <button type="button" class="btn btn-compact" data-paste="signature">Paste</button>
+            </div>
+            <div class="btn-row" id="tools-signature" hidden>
+              <button type="button" class="btn btn-primary-soft" data-edit="signature">Edit / Clean Scan</button>
+              <button type="button" class="btn btn-compact" data-rotate="signature">Rotate 90°</button>
+              <button type="button" class="btn btn-compact" data-inspect="signature">Inspect</button>
+              <button type="button" class="btn btn-compact" data-download="signature">Save JPEG</button>
+              <button type="button" class="btn btn-danger-soft" data-clear="signature">Clear</button>
             </div>
           </div>
         </div>
       </section>
 
-      <button type="submit" class="submit-btn" id="submitBtn">Send Application</button>
+      <!-- 7. Review & Submit -->
+      <section class="card" id="secReview">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="step-num">7</span>
+            <div>
+              <div class="card-title">Attachment Review &amp; Submission</div>
+              <div class="card-desc">Verify all 4 compressed JPEGs before sending to Green Valley</div>
+            </div>
+          </div>
+          <button type="button" class="collapse-btn" id="downloadAllBtn">Download All Ready</button>
+        </div>
 
-      <div class="status-box" id="statusBox" role="status" aria-live="polite"></div>
+        <div class="review-grid">
+          <div class="review-item" id="rev-citizenship">
+            <div class="review-thumb" id="revThumb-citizenship">Pending</div>
+            <div class="review-name">citizenship.jpg</div>
+            <div class="review-stat" id="revStat-citizenship">Waiting for Front &amp; Back</div>
+          </div>
+          <div class="review-item" id="rev-nid">
+            <div class="review-thumb" id="revThumb-nid">Pending</div>
+            <div class="review-name" id="revFile-nid">nid-card.jpg</div>
+            <div class="review-stat" id="revStat-nid">Waiting for NID</div>
+          </div>
+          <div class="review-item" id="rev-photo">
+            <div class="review-thumb" id="revThumb-photo">Pending</div>
+            <div class="review-name">photo.jpg</div>
+            <div class="review-stat" id="revStat-photo">Waiting for Photo</div>
+          </div>
+          <div class="review-item" id="rev-signature">
+            <div class="review-thumb" id="revThumb-signature">Pending</div>
+            <div class="review-name">signature.jpg</div>
+            <div class="review-stat" id="revStat-signature">Waiting for Signature</div>
+          </div>
+        </div>
+
+        <div class="review-actions-bar">
+          <span><strong>Recipient:</strong> greenvalleyrecyclers@gmail.com</span>
+          <span id="reviewSummaryText">0 of 4 attachments generated</span>
+        </div>
+
+        <label class="declaration-box">
+          <input type="checkbox" id="confirmCheck" />
+          <span>I confirm that the account holder details and attached document previews are accurate, legible, and ready for submission.</span>
+        </label>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Send Application</button>
+
+        <div class="status-box" id="statusBox" role="status" aria-live="polite"></div>
+      </section>
     </form>
   </div>
 
@@ -598,18 +1963,178 @@
   <input type="file" id="nativeCamPicker" accept="image/*" capture="environment" hidden />
 
   <!-- Live Camera Modal -->
-  <div class="cam-modal" id="camModal" aria-hidden="true">
+  <div class="modal-backdrop" id="camModal" aria-hidden="true">
     <div class="cam-card">
       <div class="cam-top">
-        <span id="camTitle">Take Photo</span>
+        <span id="camTitle">Capture Document</span>
         <button type="button" class="cam-btn" id="camCloseBtn">Close</button>
       </div>
       <div class="cam-video-wrap">
         <video id="camVideo" autoplay playsinline muted></video>
+        <div class="cam-overlay">
+          <div class="cam-guide guide-card" id="camGuide">
+            <div class="cam-grid-lines" id="camGridLines" hidden></div>
+            <span class="cam-guide-hint" id="camGuideHint">Align card inside frame</span>
+          </div>
+        </div>
+      </div>
+      <div class="cam-options-bar">
+        <label class="cam-check">
+          <input type="checkbox" id="camAutoCropCheck" checked />
+          <span>Auto-crop to guide</span>
+        </label>
+        <label class="cam-check">
+          <input type="checkbox" id="camOpenEditorCheck" />
+          <span>Edit after capture</span>
+        </label>
+        <div class="cam-zoom-row">
+          <span>Zoom: <strong id="camZoomVal">1.0×</strong></span>
+          <input type="range" id="camZoomRange" min="1" max="3" step="0.1" value="1" />
+        </div>
       </div>
       <div class="cam-controls">
-        <button type="button" class="cam-btn" id="camSwitchBtn">Switch Camera</button>
+        <button type="button" class="cam-btn" id="camSwitchBtn">Switch Cam</button>
+        <button type="button" class="cam-btn" id="camGridBtn">Grid</button>
+        <button type="button" class="cam-btn" id="camTimerBtn">Timer: Off</button>
+        <button type="button" class="cam-btn" id="camTorchBtn" hidden>Flash: Off</button>
+        <button type="button" class="cam-btn" id="camMirrorBtn" hidden>Mirror</button>
         <button type="button" class="cam-btn capture" id="camCaptureBtn">Capture</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advanced Card & Document Studio Modal -->
+  <div class="modal-backdrop" id="editorModal" aria-hidden="true">
+    <div class="editor-card">
+      <div class="editor-head">
+        <span class="editor-title" id="editorTitle">Card &amp; Document Studio</span>
+        <div class="btn-row" style="flex: 0 0 auto;">
+          <button type="button" class="btn btn-compact" id="edUndoBtn" disabled>Undo</button>
+          <button type="button" class="btn btn-compact" id="edRedoBtn" disabled>Redo</button>
+          <button type="button" class="btn btn-compact" id="editorCloseBtn">Cancel</button>
+        </div>
+      </div>
+      <div class="editor-body">
+        <div class="editor-stage">
+          <div class="editor-canvas-wrap">
+            <canvas id="editorCanvas"></canvas>
+          </div>
+          <div class="editor-stage-hint" id="editorHint">Drag corners or edges to crop precisely.</div>
+        </div>
+        <div class="editor-controls">
+          <div class="ctrl-section">
+            <div class="ctrl-label">
+              <span>Tool Mode</span>
+              <button type="button" class="chip" id="edTogglePreviewBtn">Preview Result</button>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="chip active" data-ed-mode="crop">Crop &amp; Straighten</button>
+              <button type="button" class="chip" data-ed-mode="perspective">4-Corner Card Flatten</button>
+              <button type="button" class="chip" id="edAutoDetectBtn" style="border-color:#86efac; background:#f0fdf4; color:#166534;">Auto-Detect Card</button>
+            </div>
+          </div>
+
+          <div class="ctrl-section" id="edAspectSection">
+            <div class="ctrl-label"><span>Aspect Ratio Preset</span></div>
+            <div class="chip-row">
+              <button type="button" class="chip" data-ed-aspect="free">Free</button>
+              <button type="button" class="chip" data-ed-aspect="card">ID Card (1.59:1)</button>
+              <button type="button" class="chip" data-ed-aspect="passport">Passport (35:45)</button>
+              <button type="button" class="chip" data-ed-aspect="signature">Signature (3:1)</button>
+              <button type="button" class="chip" data-ed-aspect="a4">Doc A4</button>
+            </div>
+          </div>
+
+          <div class="ctrl-section">
+            <div class="ctrl-label">
+              <span>Orientation</span>
+              <button type="button" class="btn-link" id="edFitFullBtn" style="text-decoration:none; color:var(--green);">Fit Full</button>
+            </div>
+            <div class="chip-row" style="margin-bottom: 10px;">
+              <button type="button" class="chip" id="edRotateLeftBtn">Rotate -90°</button>
+              <button type="button" class="chip" id="edRotateRightBtn">Rotate +90°</button>
+              <button type="button" class="chip" id="edFlipHBtn">Flip H</button>
+              <button type="button" class="chip" id="edFlipVBtn">Flip V</button>
+            </div>
+            <div class="slider-row" id="edStraightenRow">
+              <div class="slider-head">
+                <span>Fine Straighten</span>
+                <span id="edStraightenVal">0°</span>
+              </div>
+              <input type="range" id="edStraighten" min="-15" max="15" step="0.5" value="0" />
+            </div>
+          </div>
+
+          <div class="ctrl-section">
+            <div class="ctrl-label"><span>Enhancement Presets</span></div>
+            <div class="chip-row">
+              <button type="button" class="chip active" data-ed-preset="original">Original</button>
+              <button type="button" class="chip" data-ed-preset="auto">Auto Card</button>
+              <button type="button" class="chip" data-ed-preset="crisp">Crisp Text</button>
+              <button type="button" class="chip" data-ed-preset="scan">Scan B&amp;W</button>
+            </div>
+          </div>
+
+          <div class="ctrl-section">
+            <div class="ctrl-label">
+              <span>Fine Adjustments</span>
+              <button type="button" class="btn-link" id="edResetFiltersBtn" style="text-decoration:none; color:var(--green);">Reset Filters</button>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Brightness</span><span id="edBrightVal">0</span></div>
+              <input type="range" id="edBright" min="-40" max="40" step="1" value="0" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Contrast</span><span id="edContrastVal">0</span></div>
+              <input type="range" id="edContrast" min="-40" max="60" step="1" value="0" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Shadows / Exposure</span><span id="edGammaVal">0</span></div>
+              <input type="range" id="edGamma" min="-40" max="40" step="1" value="0" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Color Saturation</span><span id="edSatVal">0</span></div>
+              <input type="range" id="edSat" min="-100" max="60" step="2" value="0" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Sharpness</span><span id="edSharpVal">0%</span></div>
+              <input type="range" id="edSharp" min="0" max="100" step="5" value="0" />
+            </div>
+            <div class="slider-row" style="margin-top:6px;">
+              <label class="inline-check" style="margin-top:0;">
+                <input type="checkbox" id="edWhiteBoostCheck" />
+                <span>Clean White Paper Background</span>
+              </label>
+            </div>
+            <div class="slider-row" id="edWhiteCutoffRow" hidden>
+              <div class="slider-head"><span>Paper White Cutoff</span><span id="edWhiteCutoffVal">182</span></div>
+              <input type="range" id="edWhiteCutoff" min="140" max="225" step="2" value="182" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="editor-foot">
+        <button type="button" class="btn btn-compact" id="editorResetBtn">Reset Edits</button>
+        <div class="btn-row" style="flex: 0 0 auto;">
+          <button type="button" class="btn btn-compact" id="editorCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-primary-soft" id="editorApplyBtn" style="min-width: 140px;">Apply &amp; Compress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Inspect Modal -->
+  <div class="modal-backdrop" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <span id="lightboxTitle">Compressed Output Preview</span>
+        <div class="btn-row" style="flex: 0 0 auto;">
+          <button type="button" class="cam-btn" id="lightboxDownloadBtn">Download JPEG</button>
+          <button type="button" class="cam-btn" id="lightboxCloseBtn">Close</button>
+        </div>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" alt="Inspected compressed JPEG" />
       </div>
     </div>
   </div>
@@ -617,6 +2142,41 @@
   <script>
     (function () {
       const TARGET_EMAIL = 'greenvalleyrecyclers@gmail.com';
+
+      const ASPECT_RATIOS = {
+        free: null,
+        card: 1.586,
+        passport: 35 / 45,
+        signature: 3.0,
+        a4: 1 / 1.4142
+      };
+
+      const DEFAULT_ASPECT_FOR_SLOT = {
+        citFront: 'card',
+        citBack: 'card',
+        nidFront: 'card',
+        nidBack: 'card',
+        nidApp: 'a4',
+        photo: 'passport',
+        signature: 'signature'
+      };
+
+      const SLOT_LABELS = {
+        citFront: 'Citizenship Front',
+        citBack: 'Citizenship Back',
+        nidFront: 'NID Card Front',
+        nidBack: 'NID Card Back',
+        nidApp: 'NID Application',
+        photo: 'Account Holder Photo',
+        signature: 'Signature'
+      };
+
+      const PRESET_CONFIGS = {
+        original: { brightness: 0, contrast: 0, gamma: 0, saturation: 0, sharpness: 0, grayscale: false, whiteBgBoost: false, whiteCutoff: 182 },
+        auto:     { brightness: 4, contrast: 18, gamma: 6, saturation: 6, sharpness: 25, grayscale: false, whiteBgBoost: false, whiteCutoff: 182 },
+        crisp:    { brightness: 6, contrast: 32, gamma: 8, saturation: -12, sharpness: 45, grayscale: false, whiteBgBoost: false, whiteCutoff: 182 },
+        scan:     { brightness: 8, contrast: 46, gamma: 4, saturation: -100, sharpness: 40, grayscale: true,  whiteBgBoost: true,  whiteCutoff: 182 }
+      };
 
       const slots = {
         citFront: null,
@@ -635,11 +2195,37 @@
         signature: null
       };
 
+      const outputMeta = {
+        citizenship: null,
+        nid: null,
+        photo: null,
+        signature: null
+      };
+
+      const mergeOptions = {
+        cit: { layout: 'stack', gap: 'normal', border: false },
+        nid: { layout: 'stack', gap: 'normal', border: false }
+      };
+
+      const targetLimits = {
+        citizenship: 98 * 1024,
+        nid: 98 * 1024,
+        photo: 49 * 1024,
+        signature: 49 * 1024
+      };
+
       const previewUrls = {};
-      let nidMode = 'card'; // 'card' | 'application'
+      let nidMode = 'card';
       let activeSlot = null;
       let camStream = null;
       let camFacing = 'environment';
+      let camTorchOn = false;
+      let camMirrored = false;
+      let camZoom = 1.0;
+      let camGridOn = false;
+      let camTimerSec = 0;
+      let camTimerActive = false;
+      let currentLightboxKey = null;
 
       const $ = (id) => document.getElementById(id);
 
@@ -648,6 +2234,7 @@
       const emailSubjectInput = $('emailSubject');
       const nextUrlInput = $('nextUrl');
       const nidOptionField = $('nidOptionField');
+      const accountTypeField = $('accountTypeField');
       const filePicker = $('filePicker');
       const nativeCamPicker = $('nativeCamPicker');
       const statusBox = $('statusBox');
@@ -670,20 +2257,6 @@
         }
       }
 
-      const camModal = $('camModal');
-      const camVideo = $('camVideo');
-      const camTitle = $('camTitle');
-
-      const slotLabels = {
-        citFront: 'Citizenship Front',
-        citBack: 'Citizenship Back',
-        nidFront: 'NID Front',
-        nidBack: 'NID Back',
-        nidApp: 'NID Application',
-        photo: 'Account Holder Photo',
-        signature: 'Signature'
-      };
-
       function formatKB(bytes) {
         return (bytes / 1024).toFixed(1) + ' KB';
       }
@@ -698,12 +2271,482 @@
         statusBox.innerHTML = '';
       }
 
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function cloneEditState(st) {
+        return JSON.parse(JSON.stringify(st));
+      }
+
+      function defaultEditState(slotName) {
+        return {
+          rotation: 0,
+          flipH: false,
+          flipV: false,
+          straighten: 0,
+          mode: 'crop',
+          aspect: DEFAULT_ASPECT_FOR_SLOT[slotName] || 'free',
+          crop: { x: 0, y: 0, w: 1, h: 1 },
+          quad: [
+            { x: 0.04, y: 0.04 },
+            { x: 0.96, y: 0.04 },
+            { x: 0.96, y: 0.96 },
+            { x: 0.04, y: 0.96 }
+          ],
+          filter: { ...PRESET_CONFIGS.original, preset: 'original' }
+        };
+      }
+
+      function isEntryEdited(edit) {
+        if (!edit) return false;
+        const c = edit.crop;
+        const cropChanged = Math.abs(c.x) > 0.005 || Math.abs(c.y) > 0.005 || Math.abs(c.w - 1) > 0.005 || Math.abs(c.h - 1) > 0.005;
+        return edit.rotation !== 0 ||
+          edit.flipH ||
+          edit.flipV ||
+          Math.abs(edit.straighten) > 0.1 ||
+          edit.mode === 'perspective' ||
+          cropChanged ||
+          edit.filter.preset !== 'original' ||
+          edit.filter.brightness !== 0 ||
+          edit.filter.contrast !== 0 ||
+          (edit.filter.gamma || 0) !== 0 ||
+          (edit.filter.saturation || 0) !== 0 ||
+          edit.filter.sharpness !== 0 ||
+          edit.filter.grayscale ||
+          edit.filter.whiteBgBoost;
+      }
+
+      const CARD_SLOTS = new Set(['citFront', 'citBack', 'nidFront', 'nidBack']);
+
+      /* ---------- Pure-JS Auto Card Detector (Citizenship & NID Cards) ---------- */
+      function medianOfSorted(arr) {
+        if (!arr.length) return 0;
+        const mid = Math.floor(arr.length / 2);
+        return arr.length % 2 ? arr[mid] : (arr[mid - 1] + arr[mid]) * 0.5;
+      }
+
+      function convexHull2D(points) {
+        if (points.length <= 3) return points.slice();
+        const pts = points.slice().sort((a, b) => a.x === b.x ? a.y - b.y : a.x - b.x);
+        const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+        const lower = [];
+        for (const p of pts) {
+          while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) {
+            lower.pop();
+          }
+          lower.push(p);
+        }
+        const upper = [];
+        for (let i = pts.length - 1; i >= 0; i--) {
+          const p = pts[i];
+          while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) {
+            upper.pop();
+          }
+          upper.push(p);
+        }
+        lower.pop();
+        upper.pop();
+        return lower.concat(upper);
+      }
+
+      function orderQuadCorners(pts) {
+        // Order as [Top-Left, Top-Right, Bottom-Right, Bottom-Left]
+        let cx = 0, cy = 0;
+        for (const p of pts) { cx += p.x; cy += p.y; }
+        cx /= 4; cy /= 4;
+        const sorted = pts.slice().sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx));
+        let tlIdx = 0;
+        let minSum = Infinity;
+        for (let i = 0; i < 4; i++) {
+          const s = sorted[i].x + sorted[i].y;
+          if (s < minSum) { minSum = s; tlIdx = i; }
+        }
+        const out = [];
+        for (let i = 0; i < 4; i++) out.push(sorted[(tlIdx + i) % 4]);
+        return out;
+      }
+
+      function validateCardQuad(quad) {
+        if (!quad || quad.length !== 4) return null;
+        for (const p of quad) {
+          if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) return null;
+          if (p.x < -0.06 || p.x > 1.06 || p.y < -0.06 || p.y > 1.06) return null;
+        }
+        const ordered = orderQuadCorners(quad).map((p) => ({
+          x: clamp(p.x, 0, 1),
+          y: clamp(p.y, 0, 1)
+        }));
+
+        // Check convexity
+        let sign = 0;
+        for (let i = 0; i < 4; i++) {
+          const a = ordered[i];
+          const b = ordered[(i + 1) % 4];
+          const c = ordered[(i + 2) % 4];
+          const cross = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x);
+          if (Math.abs(cross) < 1e-5) return null;
+          const s = cross > 0 ? 1 : -1;
+          if (sign === 0) sign = s;
+          else if (sign !== s) return null;
+        }
+
+        // Shoelace area
+        let area = 0;
+        for (let i = 0; i < 4; i++) {
+          const j = (i + 1) % 4;
+          area += ordered[i].x * ordered[j].y - ordered[j].x * ordered[i].y;
+        }
+        area = Math.abs(area) * 0.5;
+        if (area < 0.14 || area > 0.93) return null;
+
+        const wTop = Math.hypot(ordered[1].x - ordered[0].x, ordered[1].y - ordered[0].y);
+        const wBot = Math.hypot(ordered[2].x - ordered[3].x, ordered[2].y - ordered[3].y);
+        const hLft = Math.hypot(ordered[3].x - ordered[0].x, ordered[3].y - ordered[0].y);
+        const hRgt = Math.hypot(ordered[2].x - ordered[1].x, ordered[2].y - ordered[1].y);
+        const minSide = Math.min(wTop, wBot, hLft, hRgt);
+        if (minSide < 0.18) return null;
+
+        // Add subtle 1.2% outward safety margin from centroid so card borders stay intact
+        let cx = 0, cy = 0;
+        for (const p of ordered) { cx += p.x; cy += p.y; }
+        cx /= 4; cy /= 4;
+        const padded = ordered.map((p) => ({
+          x: clamp(cx + (p.x - cx) * 1.018, 0, 1),
+          y: clamp(cy + (p.y - cy) * 1.018, 0, 1)
+        }));
+
+        // Check if axis-aligned rectangle vs tilted/perspective quad
+        const minX = Math.min(...padded.map((p) => p.x));
+        const maxX = Math.max(...padded.map((p) => p.x));
+        const minY = Math.min(...padded.map((p) => p.y));
+        const maxY = Math.max(...padded.map((p) => p.y));
+        const rectArea = (maxX - minX) * (maxY - minY);
+        const isRect = Math.abs(rectArea - area) / Math.max(0.01, rectArea) < 0.045;
+
+        return {
+          found: true,
+          kind: isRect ? 'rect' : 'quad',
+          quad: padded,
+          crop: {
+            x: minX,
+            y: minY,
+            w: clamp(maxX - minX, 0.1, 1 - minX),
+            h: clamp(maxY - minY, 0.1, 1 - minY)
+          },
+          areaRatio: area
+        };
+      }
+
+      function detectCardQuadFromCanvas(srcCanvas) {
+        const maxSide = 280;
+        const scale = Math.min(1, maxSide / Math.max(srcCanvas.width, srcCanvas.height));
+        const W = Math.max(48, Math.round(srcCanvas.width * scale));
+        const H = Math.max(48, Math.round(srcCanvas.height * scale));
+
+        const work = document.createElement('canvas');
+        work.width = W;
+        work.height = H;
+        const wctx = work.getContext('2d');
+        wctx.drawImage(srcCanvas, 0, 0, W, H);
+        const img = wctx.getImageData(0, 0, W, H).data;
+        const N = W * H;
+
+        // Smooth luminance + RGB (keep border pixels equal to lum so no fake edge ring appears)
+        const lum = new Float32Array(N);
+        for (let i = 0; i < N; i++) {
+          lum[i] = 0.299 * img[i * 4] + 0.587 * img[i * 4 + 1] + 0.114 * img[i * 4 + 2];
+        }
+        const smooth = new Float32Array(lum);
+        for (let y = 1; y < H - 1; y++) {
+          for (let x = 1; x < W - 1; x++) {
+            const idx = y * W + x;
+            smooth[idx] = (
+              lum[idx - W - 1] + lum[idx - W] + lum[idx - W + 1] +
+              lum[idx - 1] + lum[idx] * 2 + lum[idx + 1] +
+              lum[idx + W - 1] + lum[idx + W] + lum[idx + W + 1]
+            ) / 10;
+          }
+        }
+
+        // Border background statistics (outer 4% ring)
+        const bxMargin = Math.max(2, Math.round(W * 0.04));
+        const byMargin = Math.max(2, Math.round(H * 0.04));
+        const brs = [], bgs = [], bbs = [], bls = [];
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            if (x < bxMargin || x >= W - bxMargin || y < byMargin || y >= H - byMargin) {
+              const i = y * W + x;
+              brs.push(img[i * 4]);
+              bgs.push(img[i * 4 + 1]);
+              bbs.push(img[i * 4 + 2]);
+              bls.push(lum[i]);
+            }
+          }
+        }
+        brs.sort((a, b) => a - b);
+        bgs.sort((a, b) => a - b);
+        bbs.sort((a, b) => a - b);
+        bls.sort((a, b) => a - b);
+        const bgR = medianOfSorted(brs);
+        const bgG = medianOfSorted(bgs);
+        const bgB = medianOfSorted(bbs);
+        const bgL = medianOfSorted(bls);
+
+        const bgDevs = bls.map((v) => Math.abs(v - bgL)).sort((a, b) => a - b);
+        const bgMad = medianOfSorted(bgDevs);
+
+        // Sobel gradient + color distance mask (skip outer 2px border)
+        const grad = new Float32Array(N);
+        const gxArr = new Float32Array(N);
+        const gyArr = new Float32Array(N);
+        let gradSum = 0;
+        for (let y = 2; y < H - 2; y++) {
+          for (let x = 2; x < W - 2; x++) {
+            const i = y * W + x;
+            const gx = -smooth[i - W - 1] + smooth[i - W + 1] - 2 * smooth[i - 1] + 2 * smooth[i + 1] - smooth[i + W - 1] + smooth[i + W + 1];
+            const gy = -smooth[i - W - 1] - 2 * smooth[i - W] - smooth[i - W + 1] + smooth[i + W - 1] + 2 * smooth[i + W] + smooth[i + W + 1];
+            const g = Math.hypot(gx, gy) * 0.25;
+            gxArr[i] = Math.abs(gx) * 0.25;
+            gyArr[i] = Math.abs(gy) * 0.25;
+            grad[i] = g;
+            gradSum += g;
+          }
+        }
+        const meanGrad = gradSum / N;
+
+        const fgThresh = Math.max(20, bgMad * 2.5 + 14);
+        const gradThresh = Math.max(22, meanGrad * 2.2);
+        const mask = new Uint8Array(N);
+        for (let i = 0; i < N; i++) {
+          const dr = img[i * 4] - bgR;
+          const dg = img[i * 4 + 1] - bgG;
+          const db = img[i * 4 + 2] - bgB;
+          const colorDist = Math.hypot(dr, dg, db) * 0.65 + Math.abs(lum[i] - bgL) * 0.35;
+          if (colorDist > fgThresh || grad[i] > gradThresh) {
+            mask[i] = 1;
+          }
+        }
+
+        // Morphological 3x3 dilation to close thin edge gaps
+        const dil = new Uint8Array(N);
+        for (let y = 1; y < H - 1; y++) {
+          for (let x = 1; x < W - 1; x++) {
+            const i = y * W + x;
+            if (mask[i] || mask[i - 1] || mask[i + 1] || mask[i - W] || mask[i + W] ||
+                mask[i - W - 1] || mask[i - W + 1] || mask[i + W - 1] || mask[i + W + 1]) {
+              dil[i] = 1;
+            }
+          }
+        }
+
+        // Flood-fill outer background (0s) from border so card interior holes fill solid
+        const bgVis = new Uint8Array(N);
+        const queue = new Int32Array(N);
+        let qHead = 0, qTail = 0;
+        for (let x = 0; x < W; x++) {
+          if (!dil[x]) { bgVis[x] = 1; queue[qTail++] = x; }
+          const bi = (H - 1) * W + x;
+          if (!dil[bi] && !bgVis[bi]) { bgVis[bi] = 1; queue[qTail++] = bi; }
+        }
+        for (let y = 1; y < H - 1; y++) {
+          const li = y * W;
+          if (!dil[li] && !bgVis[li]) { bgVis[li] = 1; queue[qTail++] = li; }
+          const ri = y * W + W - 1;
+          if (!dil[ri] && !bgVis[ri]) { bgVis[ri] = 1; queue[qTail++] = ri; }
+        }
+        while (qHead < qTail) {
+          const cur = queue[qHead++];
+          const cx = cur % W;
+          const cy = (cur - cx) / W;
+          if (cx > 0 && !dil[cur - 1] && !bgVis[cur - 1]) { bgVis[cur - 1] = 1; queue[qTail++] = cur - 1; }
+          if (cx < W - 1 && !dil[cur + 1] && !bgVis[cur + 1]) { bgVis[cur + 1] = 1; queue[qTail++] = cur + 1; }
+          if (cy > 0 && !dil[cur - W] && !bgVis[cur - W]) { bgVis[cur - W] = 1; queue[qTail++] = cur - W; }
+          if (cy < H - 1 && !dil[cur + W] && !bgVis[cur + W]) { bgVis[cur + W] = 1; queue[qTail++] = cur + W; }
+        }
+
+        // Solid = !bgVis, then 1 pass erosion to restore original card boundary
+        const solid = new Uint8Array(N);
+        for (let y = 1; y < H - 1; y++) {
+          for (let x = 1; x < W - 1; x++) {
+            const i = y * W + x;
+            if (!bgVis[i] && !bgVis[i - 1] && !bgVis[i + 1] && !bgVis[i - W] && !bgVis[i + W]) {
+              solid[i] = 1;
+            }
+          }
+        }
+
+        // Largest connected foreground component
+        const compVis = new Uint8Array(N);
+        let bestBoundary = null;
+        let bestArea = 0;
+
+        for (let i = 0; i < N; i++) {
+          if (!solid[i] || compVis[i]) continue;
+          let head = 0, tail = 0;
+          compVis[i] = 1;
+          queue[tail++] = i;
+          let minX = W, maxX = 0, minY = H, maxY = 0;
+          const boundary = [];
+
+          while (head < tail) {
+            const cur = queue[head++];
+            const x = cur % W;
+            const y = (cur - x) / W;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+
+            let isEdge = (x === 0 || x === W - 1 || y === 0 || y === H - 1);
+            const nbs = [
+              x > 0 ? cur - 1 : -1,
+              x < W - 1 ? cur + 1 : -1,
+              y > 0 ? cur - W : -1,
+              y < H - 1 ? cur + W : -1
+            ];
+            for (const nb of nbs) {
+              if (nb < 0) continue;
+              if (!solid[nb]) {
+                isEdge = true;
+              } else if (!compVis[nb]) {
+                compVis[nb] = 1;
+                queue[tail++] = nb;
+              }
+            }
+            if (isEdge) boundary.push({ x, y });
+          }
+
+          const areaRatio = tail / N;
+          const bboxArea = Math.max(1, (maxX - minX + 1) * (maxY - minY + 1));
+          const solidity = tail / bboxArea;
+          if (areaRatio >= 0.14 && areaRatio <= 0.92 && solidity >= 0.52 && tail > bestArea) {
+            bestArea = tail;
+            bestBoundary = boundary;
+          }
+        }
+
+        if (bestBoundary && bestBoundary.length >= 12) {
+          const hull = convexHull2D(bestBoundary);
+          if (hull.length >= 4) {
+            // Iteratively drop the least-significant hull vertex (smallest triangle area) until 4 corners remain
+            const workHull = hull.slice();
+            while (workHull.length > 4) {
+              let minArea = Infinity;
+              let dropIdx = 0;
+              const n = workHull.length;
+              for (let i = 0; i < n; i++) {
+                const a = workHull[(i - 1 + n) % n];
+                const b = workHull[i];
+                const c = workHull[(i + 1) % n];
+                const triArea = Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+                if (triArea < minArea) {
+                  minArea = triArea;
+                  dropIdx = i;
+                }
+              }
+              workHull.splice(dropIdx, 1);
+            }
+
+            const normQuad = workHull.map((p) => ({ x: p.x / W, y: p.y / H }));
+            const validated = validateCardQuad(normQuad);
+            if (validated) return validated;
+          }
+        }
+
+        // Fallback: Edge-projection rectangle detector (useful when card & table share color)
+        const rowEdge = new Float32Array(H);
+        const colEdge = new Float32Array(W);
+        for (let y = 2; y < H - 2; y++) {
+          let sum = 0;
+          for (let x = Math.round(W * 0.12); x < Math.round(W * 0.88); x++) {
+            sum += gyArr[y * W + x];
+          }
+          rowEdge[y] = sum / (W * 0.76);
+        }
+        for (let x = 2; x < W - 2; x++) {
+          let sum = 0;
+          for (let y = Math.round(H * 0.12); y < Math.round(H * 0.88); y++) {
+            sum += gxArr[y * W + x];
+          }
+          colEdge[x] = sum / (H * 0.76);
+        }
+
+        const findPeak = (arr, start, end) => {
+          let bestIdx = -1, bestVal = 0, sum = 0, count = 0;
+          for (let i = start; i <= end; i++) {
+            sum += arr[i]; count++;
+            if (arr[i] > bestVal) { bestVal = arr[i]; bestIdx = i; }
+          }
+          const avg = count ? sum / count : 0;
+          return (bestIdx >= 0 && bestVal > Math.max(8, avg * 1.9)) ? bestIdx : -1;
+        };
+
+        const yTop = findPeak(rowEdge, 2, Math.floor(H * 0.42));
+        const yBot = findPeak(rowEdge, Math.ceil(H * 0.58), H - 3);
+        const xLft = findPeak(colEdge, 2, Math.floor(W * 0.42));
+        const xRgt = findPeak(colEdge, Math.ceil(W * 0.58), W - 3);
+
+        if (yTop >= 0 && yBot > yTop && xLft >= 0 && xRgt > xLft) {
+          // Verify all 4 sides have continuous edge support (rejects broken text lines inside pre-cropped cards)
+          const edgeHitThresh = Math.max(10, meanGrad * 1.4);
+          let topHits = 0, botHits = 0, lftHits = 0, rgtHits = 0;
+          const spanX = Math.max(1, xRgt - xLft + 1);
+          const spanY = Math.max(1, yBot - yTop + 1);
+
+          for (let x = xLft; x <= xRgt; x++) {
+            if (gyArr[yTop * W + x] > edgeHitThresh || gyArr[(yTop - 1) * W + x] > edgeHitThresh || gyArr[(yTop + 1) * W + x] > edgeHitThresh) topHits++;
+            if (gyArr[yBot * W + x] > edgeHitThresh || gyArr[(yBot - 1) * W + x] > edgeHitThresh || gyArr[(yBot + 1) * W + x] > edgeHitThresh) botHits++;
+          }
+          for (let y = yTop; y <= yBot; y++) {
+            if (gxArr[y * W + xLft] > edgeHitThresh || gxArr[y * W + xLft - 1] > edgeHitThresh || gxArr[y * W + xLft + 1] > edgeHitThresh) lftHits++;
+            if (gxArr[y * W + xRgt] > edgeHitThresh || gxArr[y * W + xRgt - 1] > edgeHitThresh || gxArr[y * W + xRgt + 1] > edgeHitThresh) rgtHits++;
+          }
+
+          if (topHits / spanX >= 0.55 && botHits / spanX >= 0.55 && lftHits / spanY >= 0.55 && rgtHits / spanY >= 0.55) {
+            const fallbackQuad = [
+              { x: xLft / W, y: yTop / H },
+              { x: xRgt / W, y: yTop / H },
+              { x: xRgt / W, y: yBot / H },
+              { x: xLft / W, y: yBot / H }
+            ];
+            const validated = validateCardQuad(fallbackQuad);
+            if (validated) return validated;
+          }
+        }
+
+        return { found: false };
+      }
+
+      function shouldAutoDetectSlot(slotName) {
+        if (slotName === 'citFront' || slotName === 'citBack') {
+          return $('citAutoDetectCheck') && $('citAutoDetectCheck').checked;
+        }
+        if (slotName === 'nidFront' || slotName === 'nidBack') {
+          return nidMode === 'card' && $('nidAutoDetectCheck') && $('nidAutoDetectCheck').checked;
+        }
+        return false;
+      }
+
+      function applyCardDetectionToEdit(edit, detection) {
+        if (!detection || !detection.found) return false;
+        edit.quad = detection.quad;
+        edit.crop = detection.crop;
+        if (detection.kind === 'quad') {
+          edit.mode = 'perspective';
+        } else {
+          edit.mode = 'crop';
+          edit.aspect = 'free';
+        }
+        return true;
+      }
       async function loadBitmap(source) {
         if (typeof createImageBitmap === 'function') {
           try {
             return await createImageBitmap(source);
           } catch (_) {
-            // Fall through to Image element fallback
+            // Fall through to Image fallback
           }
         }
         return await new Promise((resolve, reject) => {
@@ -721,13 +2764,13 @@
         });
       }
 
-      function drawRotatedCanvas(bitmap, rotation, maxDim) {
+      function drawBaseOrientedCanvas(bitmap, edit, maxDim) {
         const srcW = bitmap.width;
         const srcH = bitmap.height;
         const scale = Math.min(1, maxDim / Math.max(srcW, srcH));
         const w = Math.max(1, Math.round(srcW * scale));
         const h = Math.max(1, Math.round(srcH * scale));
-        const swap = rotation === 90 || rotation === 270;
+        const swap = edit.rotation === 90 || edit.rotation === 270;
 
         const canvas = document.createElement('canvas');
         canvas.width = swap ? h : w;
@@ -739,12 +2782,227 @@
 
         ctx.save();
         ctx.translate(canvas.width / 2, canvas.height / 2);
-        ctx.rotate((rotation * Math.PI) / 180);
+        if (edit.flipH || edit.flipV) {
+          ctx.scale(edit.flipH ? -1 : 1, edit.flipV ? -1 : 1);
+        }
+        ctx.rotate((edit.rotation * Math.PI) / 180);
+        if (edit.mode === 'crop' && Math.abs(edit.straighten) > 0.05) {
+          const rad = (edit.straighten * Math.PI) / 180;
+          const zoom = 1 + Math.abs(Math.sin(rad)) * 0.42;
+          ctx.scale(zoom, zoom);
+          ctx.rotate(rad);
+        }
         ctx.drawImage(bitmap, -w / 2, -h / 2, w, h);
         ctx.restore();
         return canvas;
       }
 
+      // Closed-form projective warp from 4 source quad corners -> clean rectangle
+      function warpPerspectiveCanvas(srcCanvas, quad, maxDim) {
+        const sw = srcCanvas.width;
+        const sh = srcCanvas.height;
+        const pts = quad.map((p) => ({ x: p.x * sw, y: p.y * sh }));
+        const [p0, p1, p2, p3] = pts;
+
+        const wTop = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+        const wBot = Math.hypot(p2.x - p3.x, p2.y - p3.y);
+        const hLeft = Math.hypot(p3.x - p0.x, p3.y - p0.y);
+        const hRight = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+
+        let outW = Math.max(32, Math.round(Math.max(wTop, wBot)));
+        let outH = Math.max(32, Math.round(Math.max(hLeft, hRight)));
+        const outScale = Math.min(1, maxDim / Math.max(outW, outH));
+        outW = Math.max(32, Math.round(outW * outScale));
+        outH = Math.max(32, Math.round(outH * outScale));
+
+        const x0 = p0.x, y0 = p0.y;
+        const x1 = p1.x, y1 = p1.y;
+        const x2 = p2.x, y2 = p2.y;
+        const x3 = p3.x, y3 = p3.y;
+
+        const dx1 = x1 - x2;
+        const dx2 = x3 - x2;
+        const sx = x0 - x1 + x2 - x3;
+        const dy1 = y1 - y2;
+        const dy2 = y3 - y2;
+        const sy = y0 - y1 + y2 - y3;
+
+        let a, b, c, d, e, f, g, h;
+        if (Math.abs(sx) < 1e-5 && Math.abs(sy) < 1e-5) {
+          a = x1 - x0; b = x3 - x0; c = x0;
+          d = y1 - y0; e = y3 - y0; f = y0;
+          g = 0; h = 0;
+        } else {
+          const det = dx1 * dy2 - dx2 * dy1;
+          if (Math.abs(det) < 1e-6) {
+            return srcCanvas;
+          }
+          g = (sx * dy2 - dx2 * sy) / det;
+          h = (dx1 * sy - sx * dy1) / det;
+          a = x1 - x0 + g * x1;
+          b = x3 - x0 + h * x3;
+          c = x0;
+          d = y1 - y0 + g * y1;
+          e = y3 - y0 + h * y3;
+          f = y0;
+        }
+
+        const srcData = srcCanvas.getContext('2d').getImageData(0, 0, sw, sh).data;
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = outW;
+        outCanvas.height = outH;
+        const outCtx = outCanvas.getContext('2d');
+        const outImg = outCtx.createImageData(outW, outH);
+        const dst = outImg.data;
+
+        for (let py = 0; py < outH; py++) {
+          const v = (py + 0.5) / outH;
+          for (let px = 0; px < outW; px++) {
+            const u = (px + 0.5) / outW;
+            const denom = g * u + h * v + 1;
+            const sxPos = (a * u + b * v + c) / denom;
+            const syPos = (d * u + e * v + f) / denom;
+
+            const ix = clamp(Math.floor(sxPos), 0, sw - 1);
+            const iy = clamp(Math.floor(syPos), 0, sh - 1);
+            const ix1 = Math.min(ix + 1, sw - 1);
+            const iy1 = Math.min(iy + 1, sh - 1);
+            const fx = clamp(sxPos - ix, 0, 1);
+            const fy = clamp(syPos - iy, 0, 1);
+
+            const i00 = (iy * sw + ix) * 4;
+            const i10 = (iy * sw + ix1) * 4;
+            const i01 = (iy1 * sw + ix) * 4;
+            const i11 = (iy1 * sw + ix1) * 4;
+
+            const w00 = (1 - fx) * (1 - fy);
+            const w10 = fx * (1 - fy);
+            const w01 = (1 - fx) * fy;
+            const w11 = fx * fy;
+
+            const di = (py * outW + px) * 4;
+            dst[di]     = srcData[i00] * w00 + srcData[i10] * w10 + srcData[i01] * w01 + srcData[i11] * w11;
+            dst[di + 1] = srcData[i00 + 1] * w00 + srcData[i10 + 1] * w10 + srcData[i01 + 1] * w01 + srcData[i11 + 1] * w11;
+            dst[di + 2] = srcData[i00 + 2] * w00 + srcData[i10 + 2] * w10 + srcData[i01 + 2] * w01 + srcData[i11 + 2] * w11;
+            dst[di + 3] = 255;
+          }
+        }
+        outCtx.putImageData(outImg, 0, 0);
+        return outCanvas;
+      }
+
+      function applyImageFilters(canvas, filter) {
+        if (!filter) return canvas;
+        const gamma = filter.gamma || 0;
+        const saturation = filter.saturation || 0;
+        const whiteCutoff = filter.whiteCutoff || 182;
+        const needLevels = filter.brightness !== 0 || filter.contrast !== 0 || gamma !== 0 || saturation !== 0 || filter.grayscale || filter.whiteBgBoost;
+        const needSharp = filter.sharpness > 0;
+        if (!needLevels && !needSharp) return canvas;
+
+        const w = canvas.width;
+        const h = canvas.height;
+        const ctx = canvas.getContext('2d');
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        if (needLevels) {
+          const brightShift = filter.brightness * 2.55;
+          const cVal = clamp(filter.contrast * 2.2, -200, 220);
+          const factor = (259 * (cVal + 255)) / (255 * (259 - cVal));
+          const gammaExp = gamma === 0 ? 1 : Math.pow(2, -gamma / 45);
+          const satMult = filter.grayscale ? 0 : Math.max(0, 1 + saturation / 100);
+
+          // Precompute gamma LUT for speed
+          const gammaLut = new Uint8Array(256);
+          for (let v = 0; v < 256; v++) {
+            gammaLut[v] = gammaExp === 1 ? v : clamp(Math.round(Math.pow(v / 255, gammaExp) * 255), 0, 255);
+          }
+
+          for (let i = 0; i < data.length; i += 4) {
+            let r = gammaLut[data[i]];
+            let g = gammaLut[data[i + 1]];
+            let b = gammaLut[data[i + 2]];
+
+            if (satMult !== 1) {
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              r = lum + (r - lum) * satMult;
+              g = lum + (g - lum) * satMult;
+              b = lum + (b - lum) * satMult;
+            }
+
+            r = factor * (r + brightShift - 128) + 128;
+            g = factor * (g + brightShift - 128) + 128;
+            b = factor * (b + brightShift - 128) + 128;
+
+            if (filter.whiteBgBoost) {
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              if (lum > whiteCutoff) {
+                r = g = b = 255;
+              } else if (lum < whiteCutoff * 0.55) {
+                const dark = Math.max(0, lum * 0.72);
+                r = g = b = dark;
+              }
+            }
+
+            data[i] = clamp(r, 0, 255);
+            data[i + 1] = clamp(g, 0, 255);
+            data[i + 2] = clamp(b, 0, 255);
+          }
+        }
+
+        if (needSharp && w > 2 && h > 2) {
+          const amount = (filter.sharpness / 100) * 0.85;
+          const copy = new Uint8ClampedArray(data);
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const idx = (y * w + x) * 4;
+              const up = ((y - 1) * w + x) * 4;
+              const dn = ((y + 1) * w + x) * 4;
+              const lf = (y * w + (x - 1)) * 4;
+              const rt = (y * w + (x + 1)) * 4;
+              for (let c = 0; c < 3; c++) {
+                const center = copy[idx + c];
+                const blur = (copy[up + c] + copy[dn + c] + copy[lf + c] + copy[rt + c]) * 0.25;
+                data[idx + c] = clamp(center + (center - blur) * amount * 2.2, 0, 255);
+              }
+            }
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        return canvas;
+      }
+
+      function drawSlotProcessedCanvas(entry, maxDim) {
+        const base = drawBaseOrientedCanvas(entry.bitmap, entry.edit, maxDim);
+        let result;
+        if (entry.edit.mode === 'perspective') {
+          result = warpPerspectiveCanvas(base, entry.edit.quad, maxDim);
+        } else {
+          const c = entry.edit.crop;
+          const sx = Math.round(c.x * base.width);
+          const sy = Math.round(c.y * base.height);
+          const sw = Math.max(8, Math.round(c.w * base.width));
+          const sh = Math.max(8, Math.round(c.h * base.height));
+
+          if (sx === 0 && sy === 0 && sw >= base.width - 1 && sh >= base.height - 1) {
+            result = base;
+          } else {
+            const out = document.createElement('canvas');
+            out.width = sw;
+            out.height = sh;
+            const octx = out.getContext('2d');
+            octx.fillStyle = '#ffffff';
+            octx.fillRect(0, 0, sw, sh);
+            octx.drawImage(base, sx, sy, sw, sh, 0, 0, sw, sh);
+            result = out;
+          }
+        }
+        return applyImageFilters(result, entry.edit.filter);
+      }
+
+      /* ---------- Merging & Compression ---------- */
       function canvasToBlob(canvas, quality) {
         return new Promise((resolve) => {
           canvas.toBlob((blob) => resolve(blob), 'image/jpeg', quality);
@@ -764,55 +3022,119 @@
         return c;
       }
 
-      function mergeVertically(topCanvas, bottomCanvas, targetWidth) {
+      function drawCardWithOptionalBorder(ctx, canvas, x, y, w, h, addBorder) {
+        ctx.drawImage(canvas, x, y, w, h);
+        if (addBorder) {
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = Math.max(2, Math.round(w * 0.0025));
+          ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+        }
+      }
+
+      function mergeCanvases(topCanvas, bottomCanvas, targetWidth, opts) {
+        const layoutMode = opts.layout || 'stack';
+        const gapFactor = opts.gap === 'tight' ? 0.006 : opts.gap === 'wide' ? 0.032 : 0.016;
+        const addBorder = !!opts.border;
+
+        if (layoutMode === 'side') {
+          const gap = Math.max(6, Math.round(targetWidth * gapFactor));
+          const colW = Math.max(60, Math.round((targetWidth - gap) / 2));
+          const h1 = Math.max(1, Math.round(topCanvas.height * (colW / topCanvas.width)));
+          const h2 = Math.max(1, Math.round(bottomCanvas.height * (colW / bottomCanvas.width)));
+          const outH = Math.max(h1, h2);
+
+          const out = document.createElement('canvas');
+          out.width = colW * 2 + gap;
+          out.height = outH;
+          const ctx = out.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, out.width, out.height);
+          drawCardWithOptionalBorder(ctx, topCanvas, 0, Math.round((outH - h1) / 2), colW, h1, addBorder);
+          drawCardWithOptionalBorder(ctx, bottomCanvas, colW + gap, Math.round((outH - h2) / 2), colW, h2, addBorder);
+          return out;
+        }
+
         const w = Math.min(targetWidth, Math.max(topCanvas.width, bottomCanvas.width));
         const h1 = Math.max(1, Math.round(topCanvas.height * (w / topCanvas.width)));
         const h2 = Math.max(1, Math.round(bottomCanvas.height * (w / bottomCanvas.width)));
-        const gap = Math.max(8, Math.round(w * 0.015));
+        const labelH = layoutMode === 'labeled' ? Math.max(20, Math.round(w * 0.028)) : 0;
+        const gap = Math.max(4, Math.round(w * gapFactor));
 
         const out = document.createElement('canvas');
         out.width = w;
-        out.height = h1 + gap + h2;
+        out.height = labelH + h1 + gap + labelH + h2;
 
         const ctx = out.getContext('2d');
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, out.width, out.height);
-        ctx.drawImage(topCanvas, 0, 0, w, h1);
-        ctx.drawImage(bottomCanvas, 0, h1 + gap, w, h2);
+
+        if (layoutMode === 'labeled') {
+          const fontSize = Math.max(11, Math.round(labelH * 0.62));
+          ctx.font = 'bold ' + fontSize + 'px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.fillStyle = '#166534';
+          ctx.fillText('FRONT SIDE', 4, labelH - Math.round(labelH * 0.28));
+          drawCardWithOptionalBorder(ctx, topCanvas, 0, labelH, w, h1, addBorder);
+
+          const y2 = labelH + h1 + gap;
+          ctx.fillStyle = '#166534';
+          ctx.fillText('BACK SIDE', 4, y2 + labelH - Math.round(labelH * 0.28));
+          drawCardWithOptionalBorder(ctx, bottomCanvas, 0, y2 + labelH, w, h2, addBorder);
+        } else {
+          drawCardWithOptionalBorder(ctx, topCanvas, 0, 0, w, h1, addBorder);
+          drawCardWithOptionalBorder(ctx, bottomCanvas, 0, h1 + gap, w, h2, addBorder);
+        }
         return out;
       }
 
       async function compressUnderLimit(buildCanvasFn, maxBytes, startWidth) {
         let width = startWidth;
         let lastBlob = null;
+        let finalCanvas = null;
+        let usedQuality = 0.85;
 
         for (let step = 0; step < 10; step++) {
           const canvas = buildCanvasFn(width);
-          let low = 0.25;
+          let low = 0.28;
           let high = 0.92;
           let bestForWidth = null;
+          let bestQ = low;
 
-          // Binary search quality for highest readable JPEG under maxBytes
           for (let iter = 0; iter < 6; iter++) {
             const mid = (low + high) / 2;
             const blob = await canvasToBlob(canvas, mid);
             lastBlob = blob;
+            finalCanvas = canvas;
+            usedQuality = mid;
             if (blob && blob.size <= maxBytes) {
               bestForWidth = blob;
+              bestQ = mid;
               low = mid;
             } else {
               high = mid;
             }
           }
 
-          if (bestForWidth) return bestForWidth;
+          if (bestForWidth) {
+            return {
+              blob: bestForWidth,
+              width: canvas.width,
+              height: canvas.height,
+              quality: bestQ
+            };
+          }
           width = Math.max(160, Math.round(width * 0.75));
         }
 
-        return lastBlob;
+        return {
+          blob: lastBlob,
+          width: finalCanvas ? finalCanvas.width : width,
+          height: finalCanvas ? finalCanvas.height : width,
+          quality: usedQuality
+        };
       }
 
-      function setPreviewImage(containerEl, blobOrCanvas, key) {
+      /* ---------- Slot & Output Rendering ---------- */
+      function setPreviewImage(containerEl, blobOrCanvas, key, badgeText) {
         if (previewUrls[key]) {
           URL.revokeObjectURL(previewUrls[key]);
           delete previewUrls[key];
@@ -824,9 +3146,15 @@
           previewUrls[key] = url;
           img.src = url;
         } else {
-          img.src = blobOrCanvas.toDataURL('image/jpeg', 0.8);
+          img.src = blobOrCanvas.toDataURL('image/jpeg', 0.82);
         }
         containerEl.appendChild(img);
+        if (badgeText) {
+          const badge = document.createElement('span');
+          badge.className = 'slot-badge-edited';
+          badge.textContent = typeof badgeText === 'string' ? badgeText : 'Edited';
+          containerEl.appendChild(badge);
+        }
       }
 
       async function storeSlotImage(slotName, fileOrBlob) {
@@ -835,23 +3163,59 @@
           prev.bitmap.close();
         }
         const bitmap = await loadBitmap(fileOrBlob);
-        slots[slotName] = { bitmap, rotation: 0 };
+        const edit = defaultEditState(slotName);
+        let autoDetected = false;
+
+        if (CARD_SLOTS.has(slotName) && shouldAutoDetectSlot(slotName)) {
+          const base = drawBaseOrientedCanvas(bitmap, edit, 600);
+          const det = detectCardQuadFromCanvas(base);
+          if (det.found) {
+            autoDetected = applyCardDetectionToEdit(edit, det);
+          }
+        }
+
+        slots[slotName] = {
+          bitmap,
+          edit,
+          autoDetected
+        };
         renderSlotPreview(slotName);
         await rebuildGroupForSlot(slotName);
+      }
+
+      function clearSlotImage(slotName) {
+        const prev = slots[slotName];
+        if (prev && prev.bitmap && typeof prev.bitmap.close === 'function') {
+          prev.bitmap.close();
+        }
+        slots[slotName] = null;
+        renderSlotPreview(slotName);
+        rebuildGroupForSlot(slotName);
       }
 
       function renderSlotPreview(slotName) {
         const entry = slots[slotName];
         const prevEl = $('prev-' + slotName);
-        const rotBtn = document.querySelector('[data-rotate="' + slotName + '"]');
+        const toolsEl = $('tools-' + slotName);
+        const metaEl = $('meta-' + slotName);
+        const slotCard = document.querySelector('.slot[data-slot="' + slotName + '"]');
+
         if (!entry) {
-          prevEl.textContent = 'No image selected';
-          if (rotBtn) rotBtn.hidden = true;
+          prevEl.innerHTML = '<span>Drop image or use buttons below</span><span class="slot-empty-hint">Supports JPG, PNG, WebP, HEIC &amp; Clipboard Paste</span>';
+          if (toolsEl) toolsEl.hidden = true;
+          if (metaEl) metaEl.textContent = 'Empty';
+          if (slotCard) slotCard.classList.remove('has-image');
           return;
         }
-        if (rotBtn) rotBtn.hidden = false;
-        const previewCanvas = drawRotatedCanvas(entry.bitmap, entry.rotation, 600);
-        setPreviewImage(prevEl, previewCanvas, 'slot_' + slotName);
+
+        if (toolsEl) toolsEl.hidden = false;
+        if (slotCard) slotCard.classList.add('has-image');
+        const processed = drawSlotProcessedCanvas(entry, 640);
+        if (metaEl) {
+          metaEl.textContent = entry.bitmap.width + '×' + entry.bitmap.height + ' px' + (entry.autoDetected ? ' • Auto Card' : '');
+        }
+        const badgeText = entry.autoDetected ? 'Auto Card' : (isEntryEdited(entry.edit) ? 'Edited' : '');
+        setPreviewImage(prevEl, processed, 'slot_' + slotName, badgeText);
       }
 
       async function rebuildGroupForSlot(slotName) {
@@ -860,114 +3224,252 @@
         } else if (slotName === 'nidFront' || slotName === 'nidBack' || slotName === 'nidApp') {
           await rebuildNid();
         } else if (slotName === 'photo') {
-          await rebuildSingle('photo', 'photoStatus', 49 * 1024, 700, 'photo.jpg', 'JPEG < 50 KB');
+          await rebuildSingle('photo', 'photoStatus', targetLimits.photo, 800, 'photo.jpg');
         } else if (slotName === 'signature') {
-          await rebuildSingle('signature', 'sigStatus', 49 * 1024, 700, 'signature.jpg', 'JPEG < 50 KB');
+          await rebuildSingle('signature', 'sigStatus', targetLimits.signature, 800, 'signature.jpg');
         }
+        updateDashboard();
       }
 
       async function rebuildCitizenship() {
         const statusEl = $('citStatus');
         const box = $('citMergedBox');
+        const maxBytes = targetLimits.citizenship;
+        const limitKB = Math.round((maxBytes / 1024) + 2);
+        $('citLimitText').textContent = 'Limit: ' + limitKB.toFixed(1) + ' KB';
+
         if (!slots.citFront || !slots.citBack) {
           outputs.citizenship = null;
+          outputMeta.citizenship = null;
           box.hidden = true;
           statusEl.classList.remove('ready');
-          statusEl.textContent = 'JPEG < 100 KB';
+          statusEl.textContent = 'JPEG < ' + limitKB + ' KB';
           return;
         }
 
-        const top = drawRotatedCanvas(slots.citFront.bitmap, slots.citFront.rotation, 1400);
-        const bottom = drawRotatedCanvas(slots.citBack.bitmap, slots.citBack.rotation, 1400);
-        const blob = await compressUnderLimit(
-          (w) => mergeVertically(top, bottom, w),
-          98 * 1024,
-          1200
+        const top = drawSlotProcessedCanvas(slots.citFront, 1500);
+        const bottom = drawSlotProcessedCanvas(slots.citBack, 1500);
+        const res = await compressUnderLimit(
+          (w) => mergeCanvases(top, bottom, w, mergeOptions.cit),
+          maxBytes,
+          maxBytes > 150 * 1024 ? 1500 : 1200
         );
 
-        outputs.citizenship = new File([blob], 'citizenship.jpg', { type: 'image/jpeg' });
+        outputs.citizenship = new File([res.blob], 'citizenship.jpg', { type: 'image/jpeg' });
+        outputMeta.citizenship = { ...res, maxBytes: limitKB * 1024, filename: 'citizenship.jpg' };
+
         if (previewUrls.citMerged) URL.revokeObjectURL(previewUrls.citMerged);
-        previewUrls.citMerged = URL.createObjectURL(blob);
+        previewUrls.citMerged = URL.createObjectURL(res.blob);
         $('citMergedImg').src = previewUrls.citMerged;
-        $('citMergedSize').textContent = formatKB(blob.size);
+        $('citMergedSize').textContent = formatKB(res.blob.size);
+        $('citMergedMeta').textContent = res.width + '×' + res.height + ' px • Quality ' + Math.round(res.quality * 100) + '%';
+        $('citMeterFill').style.width = Math.min(100, Math.round((res.blob.size / (limitKB * 1024)) * 100)) + '%';
+
         box.hidden = false;
         statusEl.classList.add('ready');
-        statusEl.textContent = formatKB(blob.size) + ' • Ready';
+        statusEl.textContent = formatKB(res.blob.size) + ' • Ready';
       }
 
       async function rebuildNid() {
         const statusEl = $('nidStatus');
         const box = $('nidMergedBox');
+        const layoutPills = $('nidLayoutPills');
+        const cardAdjust = $('nidCardAdjustControls');
+        const maxBytes = targetLimits.nid;
+        const limitKB = Math.round((maxBytes / 1024) + 2);
+        $('nidLimitText').textContent = 'Limit: ' + limitKB.toFixed(1) + ' KB';
 
         if (nidMode === 'card') {
+          layoutPills.hidden = false;
+          cardAdjust.hidden = false;
           if (!slots.nidFront || !slots.nidBack) {
             outputs.nid = null;
+            outputMeta.nid = null;
             box.hidden = true;
             statusEl.classList.remove('ready');
-            statusEl.textContent = 'JPEG < 100 KB';
+            statusEl.textContent = 'JPEG < ' + limitKB + ' KB';
             return;
           }
-          const top = drawRotatedCanvas(slots.nidFront.bitmap, slots.nidFront.rotation, 1400);
-          const bottom = drawRotatedCanvas(slots.nidBack.bitmap, slots.nidBack.rotation, 1400);
-          const blob = await compressUnderLimit(
-            (w) => mergeVertically(top, bottom, w),
-            98 * 1024,
-            1200
+          const top = drawSlotProcessedCanvas(slots.nidFront, 1500);
+          const bottom = drawSlotProcessedCanvas(slots.nidBack, 1500);
+          const res = await compressUnderLimit(
+            (w) => mergeCanvases(top, bottom, w, mergeOptions.nid),
+            maxBytes,
+            maxBytes > 150 * 1024 ? 1500 : 1200
           );
-          outputs.nid = new File([blob], 'nid-card.jpg', { type: 'image/jpeg' });
-          $('nidMergedLabel').textContent = 'Combined JPEG Preview (Front top, Back bottom)';
+          outputs.nid = new File([res.blob], 'nid-card.jpg', { type: 'image/jpeg' });
+          outputMeta.nid = { ...res, maxBytes: limitKB * 1024, filename: 'nid-card.jpg' };
+
+          $('nidMergedLabel').textContent = 'Combined NID Card Output';
           if (previewUrls.nidMerged) URL.revokeObjectURL(previewUrls.nidMerged);
-          previewUrls.nidMerged = URL.createObjectURL(blob);
+          previewUrls.nidMerged = URL.createObjectURL(res.blob);
           $('nidMergedImg').src = previewUrls.nidMerged;
-          $('nidMergedSize').textContent = formatKB(blob.size);
+          $('nidMergedSize').textContent = formatKB(res.blob.size);
+          $('nidMergedMeta').textContent = res.width + '×' + res.height + ' px • Quality ' + Math.round(res.quality * 100) + '%';
+          $('nidMeterFill').style.width = Math.min(100, Math.round((res.blob.size / (limitKB * 1024)) * 100)) + '%';
+
           box.hidden = false;
           statusEl.classList.add('ready');
-          statusEl.textContent = formatKB(blob.size) + ' • Ready';
+          statusEl.textContent = formatKB(res.blob.size) + ' • Ready';
         } else {
+          layoutPills.hidden = true;
+          cardAdjust.hidden = true;
           if (!slots.nidApp) {
             outputs.nid = null;
+            outputMeta.nid = null;
             box.hidden = true;
             statusEl.classList.remove('ready');
-            statusEl.textContent = 'JPEG < 100 KB';
+            statusEl.textContent = 'JPEG < ' + limitKB + ' KB';
             return;
           }
-          const base = drawRotatedCanvas(slots.nidApp.bitmap, slots.nidApp.rotation, 1400);
-          const blob = await compressUnderLimit(
+          const base = drawSlotProcessedCanvas(slots.nidApp, 1500);
+          const res = await compressUnderLimit(
             (w) => resizeCanvas(base, w),
-            98 * 1024,
-            1200
+            maxBytes,
+            maxBytes > 150 * 1024 ? 1500 : 1200
           );
-          outputs.nid = new File([blob], 'nid-application.jpg', { type: 'image/jpeg' });
-          $('nidMergedLabel').textContent = 'Compressed NID Application Preview';
+          outputs.nid = new File([res.blob], 'nid-application.jpg', { type: 'image/jpeg' });
+          outputMeta.nid = { ...res, maxBytes: limitKB * 1024, filename: 'nid-application.jpg' };
+
+          $('nidMergedLabel').textContent = 'Compressed NID Application Output';
           if (previewUrls.nidMerged) URL.revokeObjectURL(previewUrls.nidMerged);
-          previewUrls.nidMerged = URL.createObjectURL(blob);
+          previewUrls.nidMerged = URL.createObjectURL(res.blob);
           $('nidMergedImg').src = previewUrls.nidMerged;
-          $('nidMergedSize').textContent = formatKB(blob.size);
+          $('nidMergedSize').textContent = formatKB(res.blob.size);
+          $('nidMergedMeta').textContent = res.width + '×' + res.height + ' px • Quality ' + Math.round(res.quality * 100) + '%';
+          $('nidMeterFill').style.width = Math.min(100, Math.round((res.blob.size / (limitKB * 1024)) * 100)) + '%';
+
           box.hidden = false;
           statusEl.classList.add('ready');
-          statusEl.textContent = formatKB(blob.size) + ' • Ready';
+          statusEl.textContent = formatKB(res.blob.size) + ' • Ready';
         }
       }
 
-      async function rebuildSingle(key, statusId, maxBytes, startWidth, filename, defaultText) {
+      async function rebuildSingle(key, statusId, maxBytes, startWidth, filename) {
         const statusEl = $(statusId);
+        const limitKB = Math.round((maxBytes / 1024) + 1);
         if (!slots[key]) {
           outputs[key] = null;
+          outputMeta[key] = null;
           statusEl.classList.remove('ready');
-          statusEl.textContent = defaultText;
+          statusEl.textContent = 'JPEG < ' + limitKB + ' KB';
           return;
         }
-        const base = drawRotatedCanvas(slots[key].bitmap, slots[key].rotation, 1000);
-        const blob = await compressUnderLimit(
+        const base = drawSlotProcessedCanvas(slots[key], 1100);
+        const res = await compressUnderLimit(
           (w) => resizeCanvas(base, w),
           maxBytes,
-          startWidth
+          maxBytes > 80 * 1024 ? 950 : startWidth
         );
-        outputs[key] = new File([blob], filename, { type: 'image/jpeg' });
-        setPreviewImage($('prev-' + key), blob, 'out_' + key);
+        outputs[key] = new File([res.blob], filename, { type: 'image/jpeg' });
+        outputMeta[key] = { ...res, maxBytes: limitKB * 1024, filename };
+        setPreviewImage($('prev-' + key), res.blob, 'out_' + key, isEntryEdited(slots[key].edit));
+        $('meta-' + key).textContent = res.width + '×' + res.height + ' px • ' + formatKB(res.blob.size);
         statusEl.classList.add('ready');
-        statusEl.textContent = formatKB(blob.size) + ' • Ready';
+        statusEl.textContent = formatKB(res.blob.size) + ' • Ready';
       }
+
+      /* ---------- Dashboard & Review Sync ---------- */
+      function updateDashboard() {
+        const hasName = holderNameInput.value.trim().length > 0;
+        const detailsTag = $('detailsStatus');
+        if (hasName) {
+          detailsTag.classList.add('ready');
+          detailsTag.textContent = 'Name Ready';
+        } else {
+          detailsTag.classList.remove('ready');
+          detailsTag.textContent = 'Required: Name';
+        }
+
+        const checks = [
+          ['pillDetails', hasName],
+          ['pillCitizenship', !!outputs.citizenship],
+          ['pillNid', !!outputs.nid],
+          ['pillPhoto', !!outputs.photo],
+          ['pillSignature', !!outputs.signature]
+        ];
+
+        let readyCount = 0;
+        for (const [id, ok] of checks) {
+          $(id).classList.toggle('done', ok);
+          if (ok) readyCount++;
+        }
+
+        $('readyCountBadge').textContent = readyCount + ' / 5 Ready';
+        $('progressFill').style.width = (readyCount / 5) * 100 + '%';
+
+        const outKeys = ['citizenship', 'nid', 'photo', 'signature'];
+        let totalBytes = 0;
+        let readyAttachments = 0;
+
+        $('revFile-nid').textContent = nidMode === 'card' ? 'nid-card.jpg' : 'nid-application.jpg';
+
+        for (const k of outKeys) {
+          const item = $('rev-' + k);
+          const thumb = $('revThumb-' + k);
+          const stat = $('revStat-' + k);
+          const file = outputs[k];
+          const meta = outputMeta[k];
+
+          if (file && meta) {
+            readyAttachments++;
+            totalBytes += file.size;
+            item.classList.add('ready');
+            stat.textContent = formatKB(file.size) + ' • ' + meta.width + '×' + meta.height;
+            setPreviewImage(thumb, file, 'rev_' + k, false);
+          } else {
+            item.classList.remove('ready');
+            thumb.innerHTML = 'Pending';
+            stat.textContent = k === 'citizenship' ? 'Need Front & Back'
+              : k === 'nid' ? (nidMode === 'card' ? 'Need Front & Back' : 'Need Application')
+              : 'Not added';
+          }
+        }
+
+        $('totalSizeBadge').textContent = 'Total payload: ' + formatKB(totalBytes);
+        $('reviewSummaryText').textContent = readyAttachments + ' of 4 attachments generated (' + formatKB(totalBytes) + ')';
+      }
+
+      /* ---------- Form Interactions ---------- */
+      holderNameInput.addEventListener('input', updateDashboard);
+
+      // Sticky pill jump
+      document.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = $(btn.dataset.jump);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // Account type pills
+      $('accountTypePills').addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-acct]');
+        if (!pill) return;
+        document.querySelectorAll('#accountTypePills .pill-opt').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        accountTypeField.value = pill.dataset.acct;
+      });
+
+      // Collapse KYC drawer
+      $('toggleKycBtn').addEventListener('click', () => {
+        const wrap = $('kycFieldsWrap');
+        const isHidden = wrap.hidden;
+        wrap.hidden = !isHidden;
+        $('toggleKycBtn').textContent = isHidden ? 'Hide Details' : 'Show Details';
+        $('toggleKycBtn').setAttribute('aria-expanded', String(isHidden));
+      });
+
+      // Same as permanent address
+      $('sameAddressCheck').addEventListener('change', (e) => {
+        if (e.target.checked) {
+          $('currAddress').value = $('permAddress').value;
+        }
+      });
+      $('permAddress').addEventListener('input', () => {
+        if ($('sameAddressCheck').checked) {
+          $('currAddress').value = $('permAddress').value;
+        }
+      });
 
       // NID tabs
       $('tabNidCard').addEventListener('click', () => {
@@ -977,9 +3479,10 @@
         $('tabNidApp').classList.remove('active');
         $('tabNidApp').setAttribute('aria-selected', 'false');
         $('nidCardSlots').hidden = false;
+        $('nidCardTipStrip').hidden = false;
         $('nidAppSlots').hidden = true;
         nidOptionField.value = 'NID Card (Front & Back)';
-        rebuildNid();
+        rebuildNid().then(updateDashboard);
       });
 
       $('tabNidApp').addEventListener('click', () => {
@@ -989,12 +3492,258 @@
         $('tabNidCard').classList.remove('active');
         $('tabNidCard').setAttribute('aria-selected', 'false');
         $('nidCardSlots').hidden = true;
+        $('nidCardTipStrip').hidden = true;
         $('nidAppSlots').hidden = false;
         nidOptionField.value = 'NID Application (Single Page)';
-        rebuildNid();
+        rebuildNid().then(updateDashboard);
       });
 
-      // Browse, Camera, Rotate button handlers
+      // Merge layout & card adjustment listeners
+      document.querySelectorAll('.layout-pills').forEach((group) => {
+        group.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-layout]');
+          if (!btn) return;
+          const g = group.dataset.layoutGroup;
+          mergeOptions[g].layout = btn.dataset.layout;
+          group.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (g === 'cit') rebuildCitizenship().then(updateDashboard);
+          if (g === 'nid') rebuildNid().then(updateDashboard);
+        });
+      });
+
+      $('citGapSelect').addEventListener('change', (e) => {
+        mergeOptions.cit.gap = e.target.value;
+        rebuildCitizenship().then(updateDashboard);
+      });
+      $('citBorderCheck').addEventListener('change', (e) => {
+        mergeOptions.cit.border = e.target.checked;
+        rebuildCitizenship().then(updateDashboard);
+      });
+      $('citLimitSelect').addEventListener('change', (e) => {
+        targetLimits.citizenship = (parseInt(e.target.value, 10) - 2) * 1024;
+        rebuildCitizenship().then(updateDashboard);
+      });
+
+      $('nidGapSelect').addEventListener('change', (e) => {
+        mergeOptions.nid.gap = e.target.value;
+        rebuildNid().then(updateDashboard);
+      });
+      $('nidBorderCheck').addEventListener('change', (e) => {
+        mergeOptions.nid.border = e.target.checked;
+        rebuildNid().then(updateDashboard);
+      });
+      $('nidLimitSelect').addEventListener('change', (e) => {
+        targetLimits.nid = (parseInt(e.target.value, 10) - 2) * 1024;
+        rebuildNid().then(updateDashboard);
+      });
+
+      $('photoLimitSelect').addEventListener('change', (e) => {
+        targetLimits.photo = (parseInt(e.target.value, 10) - 1) * 1024;
+        rebuildGroupForSlot('photo');
+      });
+      $('sigLimitSelect').addEventListener('change', (e) => {
+        targetLimits.signature = (parseInt(e.target.value, 10) - 1) * 1024;
+        rebuildGroupForSlot('signature');
+      });
+
+      document.querySelectorAll('[data-swap]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const g = btn.dataset.swap;
+          const fKey = g === 'cit' ? 'citFront' : 'nidFront';
+          const bKey = g === 'cit' ? 'citBack' : 'nidBack';
+          const tmp = slots[fKey];
+          slots[fKey] = slots[bKey];
+          slots[bKey] = tmp;
+          renderSlotPreview(fKey);
+          renderSlotPreview(bKey);
+          await rebuildGroupForSlot(fKey);
+        });
+      });
+
+      /* ---------- Local Draft Auto-Save ---------- */
+      const DRAFT_KEY = 'gv_account_draft_v1';
+      const draftFieldIds = [
+        'holderName', 'mobileNumber', 'emailAddress', 'dobField', 'genderField',
+        'citNumber', 'citDistrict', 'citIssueDate', 'nidNumber', 'fatherName',
+        'grandfatherName', 'permAddress', 'currAddress', 'occupationField',
+        'nomineeField', 'notesField'
+      ];
+
+      function saveDraft() {
+        try {
+          const data = { accountType: accountTypeField.value, nidMode };
+          for (const id of draftFieldIds) {
+            data[id] = $(id).value;
+          }
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+          $('draftSavedBadge').hidden = false;
+        } catch (_) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(DRAFT_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          for (const id of draftFieldIds) {
+            if (typeof data[id] === 'string' && $(id)) {
+              $(id).value = data[id];
+            }
+          }
+          if (data.accountType) {
+            accountTypeField.value = data.accountType;
+            document.querySelectorAll('#accountTypePills .pill-opt').forEach((p) => {
+              p.classList.toggle('active', p.dataset.acct === data.accountType);
+            });
+          }
+          if (data.nidMode === 'application') {
+            $('tabNidApp').click();
+          }
+          $('draftSavedBadge').hidden = false;
+        } catch (_) {
+          // Ignore parse errors
+        }
+      }
+
+      for (const id of draftFieldIds) {
+        $(id).addEventListener('input', saveDraft);
+        $(id).addEventListener('change', saveDraft);
+      }
+      $('accountTypePills').addEventListener('click', saveDraft);
+
+      $('clearDraftBtn').addEventListener('click', () => {
+        for (const id of draftFieldIds) {
+          $(id).value = '';
+        }
+        $('sameAddressCheck').checked = false;
+        try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+        $('draftSavedBadge').hidden = true;
+        updateDashboard();
+      });
+
+      loadDraft();
+
+      /* ---------- Drag & Drop + Clipboard Paste ---------- */
+      document.querySelectorAll('.slot[data-slot]').forEach((slotEl) => {
+        const sName = slotEl.dataset.slot;
+        slotEl.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          slotEl.classList.add('drag-over');
+        });
+        slotEl.addEventListener('dragleave', () => {
+          slotEl.classList.remove('drag-over');
+        });
+        slotEl.addEventListener('drop', async (e) => {
+          e.preventDefault();
+          slotEl.classList.remove('drag-over');
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file && file.type.startsWith('image/')) {
+            clearStatus();
+            try {
+              await storeSlotImage(sName, file);
+            } catch (_) {
+              setStatus('error', 'Could not read dropped image.');
+            }
+          }
+        });
+      });
+
+      async function pasteIntoSlot(slotName) {
+        clearStatus();
+        if (!navigator.clipboard || !navigator.clipboard.read) {
+          setStatus('info', 'Your browser blocks the Paste button. Press <strong>Ctrl+V</strong> (or Cmd+V) directly after copying an image.');
+          activeSlot = slotName;
+          return;
+        }
+        try {
+          const items = await navigator.clipboard.read();
+          for (const item of items) {
+            const imgType = item.types.find((t) => t.startsWith('image/'));
+            if (imgType) {
+              const blob = await item.getType(imgType);
+              await storeSlotImage(slotName, blob);
+              return;
+            }
+          }
+          setStatus('info', 'No image found in clipboard. Copy an image first or use Browse / Camera.');
+        } catch (_) {
+          setStatus('info', 'Clipboard permission denied. Press <strong>Ctrl+V</strong> anywhere on the page to paste into the selected slot.');
+          activeSlot = slotName;
+        }
+      }
+
+      document.addEventListener('paste', async (e) => {
+        if (!activeSlot) return;
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type && item.type.startsWith('image/')) {
+            const file = item.getAsFile();
+            if (file) {
+              clearStatus();
+              await storeSlotImage(activeSlot, file);
+              return;
+            }
+          }
+        }
+      });
+
+      /* ---------- Download & Lightbox Inspect ---------- */
+      function downloadOutput(key) {
+        const file = outputs[key];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = file.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function openLightbox(key) {
+        const file = outputs[key];
+        const meta = outputMeta[key];
+        if (!file || !meta) return;
+        currentLightboxKey = key;
+        if (previewUrls.lightbox) URL.revokeObjectURL(previewUrls.lightbox);
+        previewUrls.lightbox = URL.createObjectURL(file);
+        $('lightboxImg').src = previewUrls.lightbox;
+        $('lightboxTitle').textContent = file.name + ' — ' + meta.width + '×' + meta.height + ' px (' + formatKB(file.size) + ')';
+        $('lightboxModal').classList.add('open');
+        $('lightboxModal').setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        $('lightboxModal').classList.remove('open');
+        $('lightboxModal').setAttribute('aria-hidden', 'true');
+      }
+
+      $('lightboxCloseBtn').addEventListener('click', closeLightbox);
+      $('lightboxDownloadBtn').addEventListener('click', () => {
+        if (currentLightboxKey) downloadOutput(currentLightboxKey);
+      });
+      $('citMergedPreviewBtn').addEventListener('click', () => openLightbox('citizenship'));
+      $('nidMergedPreviewBtn').addEventListener('click', () => openLightbox('nid'));
+
+      $('downloadAllBtn').addEventListener('click', () => {
+        let count = 0;
+        for (const k of ['citizenship', 'nid', 'photo', 'signature']) {
+          if (outputs[k]) {
+            downloadOutput(k);
+            count++;
+          }
+        }
+        if (count === 0) {
+          setStatus('info', 'No prepared documents yet. Add images above first.');
+        }
+      });
+
+      /* ---------- Global Slot Action Delegation ---------- */
       document.addEventListener('click', async (e) => {
         const browseBtn = e.target.closest('[data-browse]');
         if (browseBtn) {
@@ -1012,15 +3761,71 @@
           return;
         }
 
+        const pasteBtn = e.target.closest('[data-paste]');
+        if (pasteBtn) {
+          activeSlot = pasteBtn.dataset.paste;
+          await pasteIntoSlot(activeSlot);
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-edit]');
+        if (editBtn) {
+          openEditor(editBtn.dataset.edit);
+          return;
+        }
+
         const rotBtn = e.target.closest('[data-rotate]');
         if (rotBtn) {
           const s = rotBtn.dataset.rotate;
           if (!slots[s]) return;
-          slots[s].rotation = (slots[s].rotation + 90) % 360;
+          rotateSlot90(slots[s].edit, 1);
           renderSlotPreview(s);
           await rebuildGroupForSlot(s);
+          return;
+        }
+
+        const clearBtn = e.target.closest('[data-clear]');
+        if (clearBtn) {
+          clearSlotImage(clearBtn.dataset.clear);
+          return;
+        }
+
+        const inspectBtn = e.target.closest('[data-inspect]');
+        if (inspectBtn) {
+          openLightbox(inspectBtn.dataset.inspect);
+          return;
+        }
+
+        const dlBtn = e.target.closest('[data-download]');
+        if (dlBtn) {
+          downloadOutput(dlBtn.dataset.download);
+          return;
+        }
+
+        // Clicking a filled single slot preview opens editor directly
+        const slotPrev = e.target.closest('.slot-preview');
+        if (slotPrev) {
+          const slotEl = slotPrev.closest('[data-slot]');
+          if (slotEl && slots[slotEl.dataset.slot]) {
+            openEditor(slotEl.dataset.slot);
+          }
         }
       });
+
+      function rotateSlot90(edit, dir) {
+        // dir: +1 for 90° CW visually, -1 for 90° CCW visually
+        const reflected = Boolean(edit.flipH) !== Boolean(edit.flipV);
+        const effDir = reflected ? -dir : dir;
+        edit.rotation = (edit.rotation + (effDir > 0 ? 90 : 270)) % 360;
+        const c = edit.crop;
+        if (dir > 0) {
+          edit.crop = { x: 1 - (c.y + c.h), y: c.x, w: c.h, h: c.w };
+          edit.quad = edit.quad.map((p) => ({ x: 1 - p.y, y: p.x }));
+        } else {
+          edit.crop = { x: c.y, y: 1 - (c.x + c.w), w: c.h, h: c.w };
+          edit.quad = edit.quad.map((p) => ({ x: p.y, y: 1 - p.x }));
+        }
+      }
 
       async function handlePickedFile(input) {
         const file = input.files && input.files[0];
@@ -1028,7 +3833,7 @@
         clearStatus();
         try {
           await storeSlotImage(activeSlot, file);
-        } catch (err) {
+        } catch (_) {
           setStatus('error', 'Could not read that image. Please try another file.');
         }
       }
@@ -1036,21 +3841,75 @@
       filePicker.addEventListener('change', () => handlePickedFile(filePicker));
       nativeCamPicker.addEventListener('change', () => handlePickedFile(nativeCamPicker));
 
+      /* ---------- Advanced Live Camera with Guide Frame & Auto-Crop ---------- */
+      const camModal = $('camModal');
+      const camVideo = $('camVideo');
+      const camTitle = $('camTitle');
+      const camGuide = $('camGuide');
+      const camGuideHint = $('camGuideHint');
+      const camTorchBtn = $('camTorchBtn');
+      const camMirrorBtn = $('camMirrorBtn');
+
+      function configureCamGuide(slotName) {
+        camGuide.className = 'cam-guide';
+        if (slotName === 'photo') {
+          camGuide.classList.add('guide-photo');
+          camGuideHint.textContent = 'Center face & shoulders inside passport frame';
+        } else if (slotName === 'signature') {
+          camGuide.classList.add('guide-signature');
+          camGuideHint.textContent = 'Center signature inside box on white paper';
+        } else if (slotName === 'nidApp') {
+          camGuide.classList.add('guide-a4');
+          camGuideHint.textContent = 'Fit full NID Application page inside frame';
+        } else {
+          camGuide.classList.add('guide-card');
+          camGuideHint.textContent = 'Align ' + (SLOT_LABELS[slotName] || 'card') + ' corners inside frame';
+        }
+      }
+
       function stopCamera() {
         if (camStream) {
           camStream.getTracks().forEach((t) => t.stop());
           camStream = null;
         }
         camVideo.srcObject = null;
+        camTorchOn = false;
+        camTimerActive = false;
+        $('camCaptureBtn').disabled = false;
+        $('camCaptureBtn').textContent = 'Capture';
+        camTorchBtn.hidden = true;
+        camTorchBtn.textContent = 'Flash: Off';
+        camTorchBtn.classList.remove('active');
+      }
+
+      function applyCameraPreviewTransform() {
+        const scale = camZoom > 1 ? 'scale(' + camZoom.toFixed(1) + ')' : '';
+        const mirror = camMirrored ? 'scaleX(-1)' : '';
+        camVideo.style.transform = [mirror, scale].filter(Boolean).join(' ') || 'none';
       }
 
       async function startStream() {
         stopCamera();
         camStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: camFacing }, width: { ideal: 1600 }, height: { ideal: 1200 } },
+          video: { facingMode: { ideal: camFacing }, width: { ideal: 1920 }, height: { ideal: 1440 } },
           audio: false
         });
         camVideo.srcObject = camStream;
+        camMirrored = camFacing === 'user';
+        camZoom = 1.0;
+        $('camZoomRange').value = '1';
+        $('camZoomVal').textContent = '1.0×';
+        applyCameraPreviewTransform();
+        camMirrorBtn.hidden = false;
+        camMirrorBtn.classList.toggle('active', camMirrored);
+
+        const track = camStream.getVideoTracks()[0];
+        if (track && typeof track.getCapabilities === 'function') {
+          const caps = track.getCapabilities();
+          if (caps && caps.torch) {
+            camTorchBtn.hidden = false;
+          }
+        }
       }
 
       async function openCamera(slotName) {
@@ -1061,7 +3920,8 @@
           return;
         }
 
-        camTitle.textContent = 'Capture: ' + (slotLabels[slotName] || 'Document');
+        camTitle.textContent = 'Capture: ' + (SLOT_LABELS[slotName] || 'Document');
+        configureCamGuide(slotName);
         camModal.classList.add('open');
         camModal.setAttribute('aria-hidden', 'false');
 
@@ -1088,25 +3948,806 @@
         try {
           await startStream();
         } catch (_) {
-          // Keep existing stream if device only has one camera
+          // Device may have single camera
         }
       });
 
-      $('camCaptureBtn').addEventListener('click', async () => {
+      $('camMirrorBtn').addEventListener('click', () => {
+        camMirrored = !camMirrored;
+        applyCameraPreviewTransform();
+        camMirrorBtn.classList.toggle('active', camMirrored);
+      });
+
+      $('camGridBtn').addEventListener('click', () => {
+        camGridOn = !camGridOn;
+        $('camGridLines').hidden = !camGridOn;
+        $('camGridBtn').classList.toggle('active', camGridOn);
+      });
+
+      $('camTimerBtn').addEventListener('click', () => {
+        camTimerSec = camTimerSec === 0 ? 3 : 0;
+        $('camTimerBtn').textContent = camTimerSec ? 'Timer: 3s' : 'Timer: Off';
+        $('camTimerBtn').classList.toggle('active', camTimerSec > 0);
+      });
+
+      $('camZoomRange').addEventListener('input', (e) => {
+        camZoom = parseFloat(e.target.value);
+        $('camZoomVal').textContent = camZoom.toFixed(1) + '×';
+        applyCameraPreviewTransform();
+      });
+
+      camTorchBtn.addEventListener('click', async () => {
+        if (!camStream) return;
+        const track = camStream.getVideoTracks()[0];
+        if (!track) return;
+        try {
+          camTorchOn = !camTorchOn;
+          await track.applyConstraints({ advanced: [{ torch: camTorchOn }] });
+          camTorchBtn.textContent = camTorchOn ? 'Flash: On' : 'Flash: Off';
+          camTorchBtn.classList.toggle('active', camTorchOn);
+        } catch (_) {
+          camTorchOn = false;
+        }
+      });
+
+      async function performCameraSnap() {
         if (!camVideo.videoWidth || !activeSlot) return;
-        const c = document.createElement('canvas');
-        c.width = camVideo.videoWidth;
-        c.height = camVideo.videoHeight;
-        c.getContext('2d').drawImage(camVideo, 0, 0, c.width, c.height);
+
+        const vw = camVideo.videoWidth;
+        const vh = camVideo.videoHeight;
+        const fullCanvas = document.createElement('canvas');
+        fullCanvas.width = vw;
+        fullCanvas.height = vh;
+        const fctx = fullCanvas.getContext('2d');
+        if (camMirrored) {
+          fctx.translate(vw, 0);
+          fctx.scale(-1, 1);
+        }
+        fctx.drawImage(camVideo, 0, 0, vw, vh);
+
+        let outCanvas = fullCanvas;
+
+        // Crop precisely to the visible guide frame (accounting for object-fit: cover & digital zoom)
+        if ($('camAutoCropCheck').checked || camZoom > 1.01) {
+          const vRect = camVideo.getBoundingClientRect();
+          const gRect = $('camAutoCropCheck').checked ? camGuide.getBoundingClientRect() : vRect;
+          if (vRect.width > 0 && vRect.height > 0 && gRect.width > 0 && gRect.height > 0) {
+            const coverScale = Math.max(vRect.width / vw, vRect.height / vh);
+            const zoomScale = coverScale * camZoom;
+            const unzoomedCenterX = vRect.left + vRect.width / 2;
+            const unzoomedCenterY = vRect.top + vRect.height / 2;
+
+            // Map guide box coords back into unscaled video pixel coords
+            const sx = clamp(Math.round(vw / 2 + (gRect.left - unzoomedCenterX) / zoomScale), 0, vw - 20);
+            const sy = clamp(Math.round(vh / 2 + (gRect.top - unzoomedCenterY) / zoomScale), 0, vh - 20);
+            const sw = clamp(Math.round(gRect.width / zoomScale), 20, vw - sx);
+            const sh = clamp(Math.round(gRect.height / zoomScale), 20, vh - sy);
+
+            const cropped = document.createElement('canvas');
+            cropped.width = sw;
+            cropped.height = sh;
+            cropped.getContext('2d').drawImage(fullCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            outCanvas = cropped;
+          }
+        }
+
         const targetSlot = activeSlot;
+        const shouldEdit = $('camOpenEditorCheck').checked;
         closeCamera();
-        const blob = await canvasToBlob(c, 0.92);
+
+        const blob = await canvasToBlob(outCanvas, 0.94);
         if (blob) {
           clearStatus();
           await storeSlotImage(targetSlot, blob);
+          if (shouldEdit) openEditor(targetSlot);
+        }
+      }
+
+      $('camCaptureBtn').addEventListener('click', async () => {
+        if (!camVideo.videoWidth || !activeSlot || camTimerActive) return;
+        if (camTimerSec <= 0) {
+          await performCameraSnap();
+          return;
+        }
+        camTimerActive = true;
+        $('camCaptureBtn').disabled = true;
+        let left = camTimerSec;
+        $('camCaptureBtn').textContent = 'Capturing in ' + left + '...';
+        const iv = setInterval(async () => {
+          if (!camModal.classList.contains('open')) {
+            clearInterval(iv);
+            camTimerActive = false;
+            return;
+          }
+          left--;
+          if (left > 0) {
+            $('camCaptureBtn').textContent = 'Capturing in ' + left + '...';
+          } else {
+            clearInterval(iv);
+            camTimerActive = false;
+            $('camCaptureBtn').disabled = false;
+            $('camCaptureBtn').textContent = 'Capture';
+            await performCameraSnap();
+          }
+        }, 1000);
+      });
+
+      /* ---------- Advanced Card & Document Studio ---------- */
+      const editorModal = $('editorModal');
+      const editorCanvas = $('editorCanvas');
+      const edCtx = editorCanvas.getContext('2d');
+
+      let edSlot = null;
+      let edDraft = null;
+      let edBaseCanvas = null; // cached base oriented canvas (filtered) for stage rendering
+      let edPreviewResult = false;
+      let edDrag = null; // { type: 'move' | 'handle' | 'quad', ... }
+      let edDragPt = null; // normalized pointer location while dragging for loupe
+      let edUndoStack = [];
+      let edRedoStack = [];
+
+      function pushEditorUndo() {
+        if (!edDraft) return;
+        edUndoStack.push(cloneEditState(edDraft));
+        if (edUndoStack.length > 25) edUndoStack.shift();
+        edRedoStack = [];
+        syncUndoRedoButtons();
+      }
+
+      function syncUndoRedoButtons() {
+        $('edUndoBtn').disabled = edUndoStack.length === 0;
+        $('edRedoBtn').disabled = edRedoStack.length === 0;
+      }
+
+      function openEditor(slotName) {
+        const entry = slots[slotName];
+        if (!entry) return;
+        edSlot = slotName;
+        edDraft = cloneEditState(entry.edit);
+        edPreviewResult = false;
+        edUndoStack = [];
+        edRedoStack = [];
+        edDragPt = null;
+
+        $('editorTitle').textContent = 'Card Studio — ' + (SLOT_LABELS[slotName] || slotName);
+        $('edAutoDetectBtn').hidden = !CARD_SLOTS.has(slotName);
+        $('edTogglePreviewBtn').textContent = 'Preview Result';
+        $('edTogglePreviewBtn').classList.remove('active');
+
+        syncUndoRedoButtons();
+        syncEditorControlsUI();
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+
+        editorModal.classList.add('open');
+        editorModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeEditor() {
+        editorModal.classList.remove('open');
+        editorModal.setAttribute('aria-hidden', 'true');
+        edSlot = null;
+        edDraft = null;
+        edBaseCanvas = null;
+        edDrag = null;
+        edDragPt = null;
+        edUndoStack = [];
+        edRedoStack = [];
+      }
+
+      function syncEditorControlsUI() {
+        if (!edDraft) return;
+        document.querySelectorAll('[data-ed-mode]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.edMode === edDraft.mode);
+        });
+        document.querySelectorAll('[data-ed-aspect]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.edAspect === edDraft.aspect);
+        });
+        document.querySelectorAll('[data-ed-preset]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.edPreset === edDraft.filter.preset);
+        });
+
+        $('edAspectSection').hidden = edDraft.mode !== 'crop';
+        $('edStraightenRow').hidden = edDraft.mode !== 'crop';
+        $('editorHint').textContent = edPreviewResult
+          ? 'Showing final cropped & enhanced preview. Click "Preview Result" again to keep editing.'
+          : edDraft.mode === 'perspective'
+            ? 'Drag the 4 corner pins onto the card corners — magnifier shows exact alignment.'
+            : 'Drag any corner, edge bar, or inside box to crop precisely.';
+
+        $('edStraighten').value = edDraft.straighten;
+        $('edStraightenVal').textContent = edDraft.straighten + '°';
+        $('edBright').value = edDraft.filter.brightness;
+        $('edBrightVal').textContent = edDraft.filter.brightness;
+        $('edContrast').value = edDraft.filter.contrast;
+        $('edContrastVal').textContent = edDraft.filter.contrast;
+        $('edGamma').value = edDraft.filter.gamma || 0;
+        $('edGammaVal').textContent = edDraft.filter.gamma || 0;
+        $('edSat').value = edDraft.filter.saturation || 0;
+        $('edSatVal').textContent = edDraft.filter.saturation || 0;
+        $('edSharp').value = edDraft.filter.sharpness;
+        $('edSharpVal').textContent = edDraft.filter.sharpness + '%';
+        $('edWhiteBoostCheck').checked = !!edDraft.filter.whiteBgBoost;
+        $('edWhiteCutoffRow').hidden = !edDraft.filter.whiteBgBoost;
+        $('edWhiteCutoff').value = edDraft.filter.whiteCutoff || 182;
+        $('edWhiteCutoffVal').textContent = edDraft.filter.whiteCutoff || 182;
+      }
+
+      function rebuildEditorBaseCanvas() {
+        if (!edSlot || !slots[edSlot]) return;
+        const entry = slots[edSlot];
+        if (edPreviewResult) {
+          edBaseCanvas = drawSlotProcessedCanvas({ bitmap: entry.bitmap, edit: edDraft }, 900);
+        } else {
+          const base = drawBaseOrientedCanvas(entry.bitmap, edDraft, 900);
+          edBaseCanvas = applyImageFilters(base, edDraft.filter);
+        }
+      }
+
+      function drawMagnifierLoupe(ptNorm, w, h) {
+        const radius = Math.max(42, Math.min(64, Math.round(Math.min(w, h) * 0.13)));
+        const pad = 12;
+        const lx = ptNorm.x < 0.45 ? w - radius - pad : radius + pad;
+        const ly = radius + pad;
+        const zoom = 2.4;
+        const sx = ptNorm.x * w;
+        const sy = ptNorm.y * h;
+        const srcR = radius / zoom;
+
+        edCtx.save();
+        edCtx.beginPath();
+        edCtx.arc(lx, ly, radius, 0, Math.PI * 2);
+        edCtx.clip();
+
+        edCtx.fillStyle = '#0c120e';
+        edCtx.fillRect(lx - radius, ly - radius, radius * 2, radius * 2);
+        edCtx.drawImage(
+          edBaseCanvas,
+          sx - srcR, sy - srcR, srcR * 2, srcR * 2,
+          lx - radius, ly - radius, radius * 2, radius * 2
+        );
+
+        edCtx.strokeStyle = 'rgba(74, 222, 128, 0.9)';
+        edCtx.lineWidth = 1.5;
+        edCtx.beginPath();
+        edCtx.moveTo(lx - 10, ly); edCtx.lineTo(lx + 10, ly);
+        edCtx.moveTo(lx, ly - 10); edCtx.lineTo(lx, ly + 10);
+        edCtx.stroke();
+        edCtx.restore();
+
+        edCtx.save();
+        edCtx.beginPath();
+        edCtx.arc(lx, ly, radius, 0, Math.PI * 2);
+        edCtx.strokeStyle = '#ffffff';
+        edCtx.lineWidth = 3;
+        edCtx.stroke();
+        edCtx.restore();
+      }
+
+      function drawEditorStage() {
+        if (!edBaseCanvas || !edDraft) return;
+        const w = edBaseCanvas.width;
+        const h = edBaseCanvas.height;
+        editorCanvas.width = w;
+        editorCanvas.height = h;
+        edCtx.clearRect(0, 0, w, h);
+        edCtx.drawImage(edBaseCanvas, 0, 0, w, h);
+
+        if (edPreviewResult) return;
+
+        if (edDraft.mode === 'crop') {
+          const c = edDraft.crop;
+          const rx = c.x * w;
+          const ry = c.y * h;
+          const rw = c.w * w;
+          const rh = c.h * h;
+
+          edCtx.fillStyle = 'rgba(0, 0, 0, 0.52)';
+          edCtx.fillRect(0, 0, w, ry);
+          edCtx.fillRect(0, ry + rh, w, h - (ry + rh));
+          edCtx.fillRect(0, ry, rx, rh);
+          edCtx.fillRect(rx + rw, ry, w - (rx + rw), rh);
+
+          edCtx.strokeStyle = '#4ade80';
+          edCtx.lineWidth = Math.max(2, w * 0.003);
+          edCtx.strokeRect(rx, ry, rw, rh);
+
+          // Rule-of-thirds alignment grid
+          edCtx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+          edCtx.lineWidth = 1;
+          for (let i = 1; i <= 2; i++) {
+            edCtx.beginPath();
+            edCtx.moveTo(rx + (rw * i) / 3, ry);
+            edCtx.lineTo(rx + (rw * i) / 3, ry + rh);
+            edCtx.moveTo(rx, ry + (rh * i) / 3);
+            edCtx.lineTo(rx + rw, ry + (rh * i) / 3);
+            edCtx.stroke();
+          }
+
+          // Edge midpoint pill handles
+          const barLen = Math.max(16, Math.min(28, rw * 0.16));
+          const barThk = 5;
+          edCtx.fillStyle = '#4ade80';
+          edCtx.fillRect(rx + rw / 2 - barLen / 2, ry - barThk / 2, barLen, barThk);
+          edCtx.fillRect(rx + rw / 2 - barLen / 2, ry + rh - barThk / 2, barLen, barThk);
+          edCtx.fillRect(rx - barThk / 2, ry + rh / 2 - barLen / 2, barThk, barLen);
+          edCtx.fillRect(rx + rw - barThk / 2, ry + rh / 2 - barLen / 2, barThk, barLen);
+
+          // Corner handles
+          const hr = Math.max(8, Math.min(13, w * 0.017));
+          const handles = [
+            [rx, ry], [rx + rw, ry], [rx + rw, ry + rh], [rx, ry + rh]
+          ];
+          for (const [hx, hy] of handles) {
+            edCtx.fillStyle = '#22c55e';
+            edCtx.strokeStyle = '#ffffff';
+            edCtx.lineWidth = 2;
+            edCtx.beginPath();
+            edCtx.arc(hx, hy, hr, 0, Math.PI * 2);
+            edCtx.fill();
+            edCtx.stroke();
+          }
+        } else {
+          const pts = edDraft.quad.map((p) => ({ x: p.x * w, y: p.y * h }));
+          edCtx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+          edCtx.beginPath();
+          edCtx.rect(0, 0, w, h);
+          edCtx.moveTo(pts[0].x, pts[0].y);
+          edCtx.lineTo(pts[3].x, pts[3].y);
+          edCtx.lineTo(pts[2].x, pts[2].y);
+          edCtx.lineTo(pts[1].x, pts[1].y);
+          edCtx.closePath();
+          edCtx.fill('evenodd');
+
+          edCtx.strokeStyle = '#4ade80';
+          edCtx.lineWidth = Math.max(2.5, w * 0.004);
+          edCtx.beginPath();
+          edCtx.moveTo(pts[0].x, pts[0].y);
+          edCtx.lineTo(pts[1].x, pts[1].y);
+          edCtx.lineTo(pts[2].x, pts[2].y);
+          edCtx.lineTo(pts[3].x, pts[3].y);
+          edCtx.closePath();
+          edCtx.stroke();
+
+          const hr = Math.max(10, Math.min(15, w * 0.019));
+          pts.forEach((p, idx) => {
+            edCtx.fillStyle = '#22c55e';
+            edCtx.strokeStyle = '#ffffff';
+            edCtx.lineWidth = 2.5;
+            edCtx.beginPath();
+            edCtx.arc(p.x, p.y, hr, 0, Math.PI * 2);
+            edCtx.fill();
+            edCtx.stroke();
+
+            edCtx.fillStyle = '#052e16';
+            edCtx.font = 'bold ' + Math.round(hr * 1.1) + 'px sans-serif';
+            edCtx.textAlign = 'center';
+            edCtx.textBaseline = 'middle';
+            edCtx.fillText(String(idx + 1), p.x, p.y);
+          });
+        }
+
+        if (edDrag && edDrag.type !== 'move' && edDragPt) {
+          drawMagnifierLoupe(edDragPt, w, h);
+        }
+      }
+
+      function applyAspectToCrop(aspectKey) {
+        if (!edDraft || !edBaseCanvas) return;
+        const ratio = ASPECT_RATIOS[aspectKey];
+        if (!ratio) return;
+        const canvasRatio = edBaseCanvas.width / edBaseCanvas.height;
+        const targetNormRatio = ratio / canvasRatio;
+
+        const c = edDraft.crop;
+        const cx = c.x + c.w / 2;
+        const cy = c.y + c.h / 2;
+        let nw = c.w;
+        let nh = nw / targetNormRatio;
+        if (nh > 0.96) {
+          nh = 0.96;
+          nw = nh * targetNormRatio;
+        }
+        if (nw > 0.96) {
+          nw = 0.96;
+          nh = nw / targetNormRatio;
+        }
+        edDraft.crop = {
+          x: clamp(cx - nw / 2, 0, 1 - nw),
+          y: clamp(cy - nh / 2, 0, 1 - nh),
+          w: nw,
+          h: nh
+        };
+      }
+
+      function getCanvasPointerNorm(e) {
+        const rect = editorCanvas.getBoundingClientRect();
+        return {
+          x: clamp((e.clientX - rect.left) / rect.width, 0, 1),
+          y: clamp((e.clientY - rect.top) / rect.height, 0, 1)
+        };
+      }
+
+      editorCanvas.addEventListener('pointerdown', (e) => {
+        if (!edDraft || edPreviewResult) return;
+        const pt = getCanvasPointerNorm(e);
+        const hitThresh = 0.065;
+
+        if (edDraft.mode === 'perspective') {
+          let bestIdx = -1;
+          let bestDist = hitThresh;
+          edDraft.quad.forEach((q, idx) => {
+            const d = Math.hypot(pt.x - q.x, pt.y - q.y);
+            if (d < bestDist) {
+              bestDist = d;
+              bestIdx = idx;
+            }
+          });
+          if (bestIdx >= 0) {
+            pushEditorUndo();
+            edDrag = { type: 'quad', index: bestIdx };
+            edDragPt = edDraft.quad[bestIdx];
+            editorCanvas.setPointerCapture(e.pointerId);
+            drawEditorStage();
+          }
+          return;
+        }
+
+        const c = edDraft.crop;
+        const handleList = [
+          { name: 'tl', x: c.x, y: c.y },
+          { name: 'tr', x: c.x + c.w, y: c.y },
+          { name: 'br', x: c.x + c.w, y: c.y + c.h },
+          { name: 'bl', x: c.x, y: c.y + c.h },
+          { name: 't',  x: c.x + c.w / 2, y: c.y },
+          { name: 'r',  x: c.x + c.w, y: c.y + c.h / 2 },
+          { name: 'b',  x: c.x + c.w / 2, y: c.y + c.h },
+          { name: 'l',  x: c.x, y: c.y + c.h / 2 }
+        ];
+        for (const hnd of handleList) {
+          if (Math.hypot(pt.x - hnd.x, pt.y - hnd.y) < hitThresh) {
+            pushEditorUndo();
+            edDrag = { type: 'handle', corner: hnd.name, startPt: pt, startCrop: { ...c } };
+            edDragPt = pt;
+            editorCanvas.setPointerCapture(e.pointerId);
+            drawEditorStage();
+            return;
+          }
+        }
+        if (pt.x >= c.x && pt.x <= c.x + c.w && pt.y >= c.y && pt.y <= c.y + c.h) {
+          pushEditorUndo();
+          edDrag = { type: 'move', startPt: pt, startCrop: { ...c } };
+          editorCanvas.setPointerCapture(e.pointerId);
         }
       });
 
+      editorCanvas.addEventListener('pointermove', (e) => {
+        if (!edDrag || !edDraft) return;
+        const pt = getCanvasPointerNorm(e);
+
+        if (edDrag.type === 'quad') {
+          edDraft.quad[edDrag.index] = { x: pt.x, y: pt.y };
+          edDragPt = pt;
+          drawEditorStage();
+          return;
+        }
+
+        if (edDrag.type === 'move') {
+          const dx = pt.x - edDrag.startPt.x;
+          const dy = pt.y - edDrag.startPt.y;
+          const sc = edDrag.startCrop;
+          edDraft.crop.x = clamp(sc.x + dx, 0, 1 - sc.w);
+          edDraft.crop.y = clamp(sc.y + dy, 0, 1 - sc.h);
+          drawEditorStage();
+          return;
+        }
+
+        if (edDrag.type === 'handle') {
+          const sc = edDrag.startCrop;
+          const minSize = 0.08;
+          let left = sc.x;
+          let top = sc.y;
+          let right = sc.x + sc.w;
+          let bottom = sc.y + sc.h;
+          const hnd = edDrag.corner;
+
+          if (hnd === 'tl') {
+            left = clamp(pt.x, 0, right - minSize);
+            top = clamp(pt.y, 0, bottom - minSize);
+          } else if (hnd === 'tr') {
+            right = clamp(pt.x, left + minSize, 1);
+            top = clamp(pt.y, 0, bottom - minSize);
+          } else if (hnd === 'br') {
+            right = clamp(pt.x, left + minSize, 1);
+            bottom = clamp(pt.y, top + minSize, 1);
+          } else if (hnd === 'bl') {
+            left = clamp(pt.x, 0, right - minSize);
+            bottom = clamp(pt.y, top + minSize, 1);
+          } else if (hnd === 't') {
+            top = clamp(pt.y, 0, bottom - minSize);
+          } else if (hnd === 'b') {
+            bottom = clamp(pt.y, top + minSize, 1);
+          } else if (hnd === 'l') {
+            left = clamp(pt.x, 0, right - minSize);
+          } else if (hnd === 'r') {
+            right = clamp(pt.x, left + minSize, 1);
+          }
+
+          let w = right - left;
+          let h = bottom - top;
+          const ratio = ASPECT_RATIOS[edDraft.aspect];
+          if (ratio && edBaseCanvas) {
+            const normRatio = ratio / (edBaseCanvas.width / edBaseCanvas.height);
+            if (hnd === 't' || hnd === 'b') {
+              const cx = (left + right) / 2;
+              w = clamp(h * normRatio, minSize, 1);
+              left = clamp(cx - w / 2, 0, 1 - w);
+              h = w / normRatio;
+            } else {
+              h = w / normRatio;
+              if (hnd === 'tl' || hnd === 'tr') {
+                top = bottom - h;
+                if (top < 0) {
+                  top = 0;
+                  h = bottom;
+                  w = h * normRatio;
+                  if (hnd === 'tl') left = right - w;
+                }
+              } else {
+                if (top + h > 1) {
+                  h = 1 - top;
+                  w = h * normRatio;
+                  if (hnd === 'bl' || hnd === 'l') left = right - w;
+                }
+              }
+            }
+          }
+
+          edDraft.crop = {
+            x: clamp(left, 0, 1 - minSize),
+            y: clamp(top, 0, 1 - minSize),
+            w: clamp(w, minSize, 1),
+            h: clamp(h, minSize, 1)
+          };
+          edDragPt = pt;
+          drawEditorStage();
+        }
+      });
+
+      editorCanvas.addEventListener('pointerup', () => { edDrag = null; edDragPt = null; drawEditorStage(); });
+      editorCanvas.addEventListener('pointercancel', () => { edDrag = null; edDragPt = null; drawEditorStage(); });
+
+      // Undo / Redo
+      $('edUndoBtn').addEventListener('click', () => {
+        if (!edDraft || edUndoStack.length === 0) return;
+        edRedoStack.push(cloneEditState(edDraft));
+        edDraft = edUndoStack.pop();
+        syncUndoRedoButtons();
+        syncEditorControlsUI();
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+      });
+
+      $('edRedoBtn').addEventListener('click', () => {
+        if (!edDraft || edRedoStack.length === 0) return;
+        edUndoStack.push(cloneEditState(edDraft));
+        edDraft = edRedoStack.pop();
+        syncUndoRedoButtons();
+        syncEditorControlsUI();
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+      });
+
+      // Editor Control Listeners
+      document.querySelectorAll('[data-ed-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!edDraft) return;
+          pushEditorUndo();
+          edDraft.mode = btn.dataset.edMode;
+          edPreviewResult = false;
+          $('edTogglePreviewBtn').classList.remove('active');
+          $('edTogglePreviewBtn').textContent = 'Preview Result';
+          syncEditorControlsUI();
+          rebuildEditorBaseCanvas();
+          drawEditorStage();
+        });
+      });
+
+      document.querySelectorAll('[data-ed-aspect]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!edDraft) return;
+          pushEditorUndo();
+          edDraft.aspect = btn.dataset.edAspect;
+          applyAspectToCrop(edDraft.aspect);
+          syncEditorControlsUI();
+          drawEditorStage();
+        });
+      });
+
+      document.querySelectorAll('[data-ed-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!edDraft) return;
+          pushEditorUndo();
+          const p = btn.dataset.edPreset;
+          edDraft.filter = { ...PRESET_CONFIGS[p], preset: p };
+          syncEditorControlsUI();
+          rebuildEditorBaseCanvas();
+          drawEditorStage();
+        });
+      });
+
+      $('edRotateLeftBtn').addEventListener('click', () => {
+        if (!edDraft) return;
+        pushEditorUndo();
+        rotateSlot90(edDraft, -1);
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+      });
+
+      $('edRotateRightBtn').addEventListener('click', () => {
+        if (!edDraft) return;
+        pushEditorUndo();
+        rotateSlot90(edDraft, 1);
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+      });
+
+      $('edFlipHBtn').addEventListener('click', () => {
+        if (!edDraft) return;
+        pushEditorUndo();
+        edDraft.flipH = !edDraft.flipH;
+        edDraft.crop.x = 1 - (edDraft.crop.x + edDraft.crop.w);
+        edDraft.quad = edDraft.quad.map((p) => ({ x: 1 - p.x, y: p.y }));
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+      });
+
+      $('edFlipVBtn').addEventListener('click', () => {
+        if (!edDraft) return;
+        pushEditorUndo();
+        edDraft.flipV = !edDraft.flipV;
+        edDraft.crop.y = 1 - (edDraft.crop.y + edDraft.crop.h);
+        edDraft.quad = edDraft.quad.map((p) => ({ x: p.x, y: 1 - p.y }));
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+      });
+
+      $('edFitFullBtn').addEventListener('click', () => {
+        if (!edDraft) return;
+        pushEditorUndo();
+        edDraft.crop = { x: 0, y: 0, w: 1, h: 1 };
+        edDraft.aspect = 'free';
+        edDraft.straighten = 0;
+        edDraft.quad = [
+          { x: 0.04, y: 0.04 },
+          { x: 0.96, y: 0.04 },
+          { x: 0.96, y: 0.96 },
+          { x: 0.04, y: 0.96 }
+        ];
+        syncEditorControlsUI();
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+      });
+
+      $('edStraighten').addEventListener('change', () => pushEditorUndo());
+      $('edStraighten').addEventListener('input', (e) => {
+        if (!edDraft) return;
+        edDraft.straighten = parseFloat(e.target.value);
+        $('edStraightenVal').textContent = edDraft.straighten + '°';
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+      });
+
+      function updateManualFilter() {
+        if (!edDraft) return;
+        edDraft.filter.preset = 'custom';
+        edDraft.filter.brightness = parseInt($('edBright').value, 10);
+        edDraft.filter.contrast = parseInt($('edContrast').value, 10);
+        edDraft.filter.gamma = parseInt($('edGamma').value, 10);
+        edDraft.filter.saturation = parseInt($('edSat').value, 10);
+        edDraft.filter.sharpness = parseInt($('edSharp').value, 10);
+        edDraft.filter.whiteBgBoost = $('edWhiteBoostCheck').checked;
+        edDraft.filter.whiteCutoff = parseInt($('edWhiteCutoff').value, 10);
+        edDraft.filter.grayscale = edDraft.filter.saturation <= -100;
+
+        $('edBrightVal').textContent = edDraft.filter.brightness;
+        $('edContrastVal').textContent = edDraft.filter.contrast;
+        $('edGammaVal').textContent = edDraft.filter.gamma;
+        $('edSatVal').textContent = edDraft.filter.saturation;
+        $('edSharpVal').textContent = edDraft.filter.sharpness + '%';
+        $('edWhiteCutoffRow').hidden = !edDraft.filter.whiteBgBoost;
+        $('edWhiteCutoffVal').textContent = edDraft.filter.whiteCutoff;
+        document.querySelectorAll('[data-ed-preset]').forEach((b) => b.classList.remove('active'));
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+      }
+
+      ['edBright', 'edContrast', 'edGamma', 'edSat', 'edSharp', 'edWhiteCutoff'].forEach((id) => {
+        $(id).addEventListener('change', () => pushEditorUndo());
+        $(id).addEventListener('input', updateManualFilter);
+      });
+      $('edWhiteBoostCheck').addEventListener('change', () => {
+        pushEditorUndo();
+        updateManualFilter();
+      });
+
+      $('edResetFiltersBtn').addEventListener('click', () => {
+        if (!edDraft) return;
+        pushEditorUndo();
+        edDraft.filter = { ...PRESET_CONFIGS.original, preset: 'original' };
+        syncEditorControlsUI();
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+      });
+
+      $('edTogglePreviewBtn').addEventListener('click', () => {
+        if (!edDraft) return;
+        edPreviewResult = !edPreviewResult;
+        $('edTogglePreviewBtn').classList.toggle('active', edPreviewResult);
+        $('edTogglePreviewBtn').textContent = edPreviewResult ? 'Back to Edit' : 'Preview Result';
+        syncEditorControlsUI();
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+      });
+
+      $('edAutoDetectBtn').addEventListener('click', () => {
+        if (!edSlot || !slots[edSlot] || !edDraft) return;
+        const entry = slots[edSlot];
+        const base = drawBaseOrientedCanvas(entry.bitmap, { ...edDraft, straighten: 0 }, 600);
+        const det = detectCardQuadFromCanvas(base);
+        if (!det.found) {
+          $('editorHint').textContent = 'No distinct outer card boundary found — drag corners manually or use Crop.';
+          return;
+        }
+        pushEditorUndo();
+        edDraft.straighten = 0;
+        edDraft.quad = det.quad;
+        edDraft.crop = det.crop;
+        edDraft.mode = 'perspective';
+        edPreviewResult = false;
+        $('edTogglePreviewBtn').classList.remove('active');
+        $('edTogglePreviewBtn').textContent = 'Preview Result';
+        syncEditorControlsUI();
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+        $('editorHint').textContent = 'Card detected! Adjust any corner pin if needed, or click Apply & Compress.';
+      });
+
+      $('editorResetBtn').addEventListener('click', () => {
+        if (!edSlot) return;
+        pushEditorUndo();
+        edDraft = defaultEditState(edSlot);
+        edPreviewResult = false;
+        $('edTogglePreviewBtn').classList.remove('active');
+        $('edTogglePreviewBtn').textContent = 'Preview Result';
+        syncEditorControlsUI();
+        rebuildEditorBaseCanvas();
+        drawEditorStage();
+      });
+
+      $('editorCloseBtn').addEventListener('click', closeEditor);
+      $('editorCancelBtn').addEventListener('click', closeEditor);
+
+      $('editorApplyBtn').addEventListener('click', async () => {
+        if (!edSlot || !slots[edSlot] || !edDraft) return;
+        const target = edSlot;
+        slots[target].edit = cloneEditState(edDraft);
+        slots[target].autoDetected = false;
+        closeEditor();
+        renderSlotPreview(target);
+        await rebuildGroupForSlot(target);
+      });
+
+      // Escape key closes open modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (editorModal.classList.contains('open')) closeEditor();
+          if (camModal.classList.contains('open')) closeCamera();
+          if ($('lightboxModal').classList.contains('open')) closeLightbox();
+        }
+      });
+
+      /* ---------- Form Submit ---------- */
       function syncFilesToHiddenInputs() {
         const pairs = [
           ['outCitizenship', outputs.citizenship],
@@ -1132,30 +4773,39 @@
 
         const name = holderNameInput.value.trim();
         if (!name) {
-          setStatus('error', 'Please enter the Account Holder Name.');
+          setStatus('error', 'Please enter the Account Holder Full Name.');
           holderNameInput.focus();
           return;
         }
         if (!outputs.citizenship) {
           setStatus('error', 'Please add both Front and Back sides of Citizenship.');
+          $('secCitizenship').scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         }
         if (!outputs.nid) {
           setStatus('error', nidMode === 'card'
             ? 'Please add both Front and Back sides of the NID Card.'
             : 'Please add the NID Application page.');
+          $('secNid').scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         }
         if (!outputs.photo) {
           setStatus('error', 'Please add the Account Holder Photo.');
+          $('secPhoto').scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         }
         if (!outputs.signature) {
           setStatus('error', 'Please add the Signature.');
+          $('secSignature').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        if (!$('confirmCheck').checked) {
+          setStatus('error', 'Please tick the confirmation checkbox above before sending.');
+          $('confirmCheck').focus();
           return;
         }
 
-        emailSubjectInput.value = name;
+        emailSubjectInput.value = 'Account Opening: ' + name + ' (' + accountTypeField.value + ')';
 
         let filesReady = false;
         try {
@@ -1170,9 +4820,11 @@
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
+        submitBtn.textContent = 'Sending Application...';
         form.submit();
       });
+
+      updateDashboard();
     })();
   </script>
 </body>
