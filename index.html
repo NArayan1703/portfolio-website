@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Narayan Adhikari — Full-Stack Developer</title>
+  <meta name="description" content="Narayan Adhikari — Software Engineer, Financial Technology enthusiast, and Business &amp; Financial Operations professional based in Pokhara, Nepal." />
+  <title>Narayan Adhikari — Software Engineer | Financial Technology | Business & Financial Operations</title>
+  <link rel="icon" type="image/x-icon" href="tester.ico" />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -893,9 +895,23 @@
       letter-spacing: 0.08em;
     }
 
-    .nav-links { gap: 2rem; }
-    .nav-links a { color: var(--muted); font-size: 0.7rem; }
+    .nav-links { gap: 1.5rem; }
+    .nav-links a { color: var(--muted); font-size: 0.7rem; white-space: nowrap; }
     .nav-links a:hover { color: var(--text); }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.85rem;
+      cursor: pointer;
+    }
 
     section {
       max-width: 1440px;
@@ -986,7 +1002,7 @@
     .hero-socials a { color: var(--muted); font-size: 0.62rem; }
     .hero-socials a:hover { color: var(--accent); }
 
-    #about, #skills, #projects, #experience, #blog, #contact {
+    #about, #skills, #projects, #experience, #finance-business, #writing, #contact {
       padding: 8rem 4rem;
       border-top: 0;
       border-bottom: 1px solid var(--border);
@@ -1060,23 +1076,102 @@
       font-weight: 500;
     }
 
-    .skills-header { margin-bottom: 4rem; }
-    .skills-grid { grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--border); }
-
-    .skill-card {
+    .skills-header {
+      margin-bottom: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .skills-legend {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .skills-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .skills-dot {
+      width: 6px;
+      height: 6px;
+      display: inline-block;
+      background: var(--accent);
+    }
+    .skills-dot.learning {
       background: transparent;
-      border: 0;
+      border: 1px solid var(--muted);
+    }
+
+    .skills-categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+    }
+    .skill-category {
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      border-radius: 0;
-      padding: 2rem 1.5rem;
+      padding: 2.5rem 2rem;
     }
-    .skill-card:nth-child(4n) { border-right: 0; }
-    .skill-card:hover { border-color: var(--border); transform: none; background: var(--surface2); }
-    .skill-icon, .skill-bar { display: none; }
-    .skill-name { font-size: 1.05rem; margin-bottom: 0.75rem; }
+    .skill-category:last-child { border-right: 0; }
+    .skill-category-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .skill-category-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+    .skill-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+    .skill-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .skill-level {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .skill-level.learning {
+      color: var(--muted);
+    }
 
-    .projects-grid { gap: 0; border-top: 1px solid var(--border); }
+    .projects-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .project-status-legend {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .projects-grid { gap: 0; border-top: 1px solid var(--border); margin-top: 3rem; }
     .project-card,
     .project-card.featured {
       background: transparent;
@@ -1086,30 +1181,64 @@
       padding: 3rem 0;
       grid-column: 1 / -1;
       display: grid;
-      grid-template-columns: 0.25fr 0.8fr 1.2fr;
+      grid-template-columns: 0.28fr 0.72fr 1.2fr;
       gap: 3rem;
       align-items: start;
     }
-    .project-card.featured > div:first-child { display: contents; }
-    .project-card.featured > div:last-child { display: none !important; }
     .project-card::before { display: none; }
     .project-card:hover { transform: none; border-color: var(--border); }
-    .project-num { grid-column: 1; color: var(--accent); margin: 0; }
-    .project-badge { display: none; }
-    .project-title { grid-column: 2; font-size: clamp(1.5rem, 2.5vw, 2.5rem); margin: 0; }
-    .project-desc, .project-tech, .project-links, .project-card > div[style] { grid-column: 3; }
-    .project-desc { margin-bottom: 1.25rem; }
+    .project-meta { grid-column: 1; display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+    .project-num { color: var(--accent); margin: 0; }
+    .project-badge {
+      display: inline-block;
+      margin: 0;
+      padding: 4px 10px;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+      border-radius: 0;
+    }
+    .project-badge.deployed {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .project-heading { grid-column: 2; }
+    .project-title { font-size: clamp(1.5rem, 2.5vw, 2.35rem); margin: 0 0 0.65rem 0; }
+    .project-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .project-body { grid-column: 3; }
+    .project-desc { margin-bottom: 1.5rem; }
+    .case-study-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      margin-bottom: 1.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .case-study-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+    .case-study-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
     .project-tech { margin-bottom: 1.5rem; }
     .project-link { color: var(--text); }
-    .project-card > div[style] > div:first-child { color: var(--muted) !important; }
-    .project-card > div[style] > div:last-child { gap: 1.25rem !important; }
-    .project-card > div[style] span {
-      padding: 0 !important;
-      border: 0 !important;
-      background: transparent !important;
-      color: var(--muted) !important;
-    }
-    .project-card > div[style] span span { display: none !important; }
 
     .timeline { padding-left: 0; }
     .timeline::before, .timeline-item::before { display: none; }
@@ -1117,16 +1246,115 @@
       display: grid;
       grid-template-columns: 0.3fr 0.7fr 1fr;
       gap: 2rem;
-      padding: 2.25rem 0;
+      padding: 2.5rem 0;
       border-top: 1px solid var(--border);
     }
+    .timeline-item:last-child { border-bottom: 1px solid var(--border); }
     .timeline-date { color: var(--accent); margin: 0; }
-    .timeline-role { margin: 0; }
-    .timeline-company { grid-column: 2; color: var(--muted); }
-    .timeline-desc { grid-column: 3; grid-row: 1 / span 2; }
+    .timeline-heading { grid-column: 2; }
+    .timeline-role { margin: 0 0 0.35rem 0; }
+    .timeline-company { color: var(--muted); margin: 0; }
+    .timeline-desc { grid-column: 3; max-width: none; }
+    .timeline-points {
+      list-style: none;
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem 1.5rem;
+    }
+    .timeline-points li {
+      font-size: 0.85rem;
+      color: var(--text);
+      padding-left: 1rem;
+      position: relative;
+      line-height: 1.55;
+    }
+    .timeline-points li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
 
-    #blog p { color: var(--muted) !important; }
-    #blog .btn-primary svg { display: none; }
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+    .domain-card {
+      padding: 2.5rem 2.25rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .domain-card:nth-child(2n) { border-right: 0; }
+    .domain-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    .domain-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+    .domain-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .writing-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .writing-intro p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .writing-themes {
+      border-top: 1px solid var(--border);
+    }
+    .writing-theme-row {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 1.25rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+    .writing-theme-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+    .writing-theme-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .writing-theme-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .writing-cta-note {
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
 
     .contact-inner { gap: 8rem; }
     .contact-link-icon {
@@ -1154,19 +1382,49 @@
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--accent); }
 
+    @media (max-width: 1080px) {
+      nav { padding: 1.1rem 2rem; }
+      .nav-toggle { display: inline-block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: rgba(242, 240, 234, 0.98);
+        border-bottom: 1px solid var(--border);
+        padding: 0.5rem 2rem 1.25rem;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        display: block;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links li:last-child a { border-bottom: 0; }
+      .skills-categories { grid-template-columns: 1fr; }
+      .skill-category { border-right: 0; }
+      .writing-layout { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
     @media (max-width: 900px) {
       nav { padding: 1rem 1.5rem; }
+      .nav-links { padding: 0.5rem 1.5rem 1.25rem; }
       #hero { min-height: 85vh; padding: 8rem 1.5rem 4rem; }
       .hero-content { width: 100%; min-width: 0; }
       .hero-name { font-size: clamp(3rem, 13.5vw, 4.5rem); }
-      #about, #skills, #projects, #experience, #blog, #contact { padding: 5rem 1.5rem; }
-      .skills-grid { grid-template-columns: repeat(2, 1fr); }
-      .skill-card:nth-child(4n) { border-right: 1px solid var(--border); }
-      .skill-card:nth-child(2n) { border-right: 0; }
-      .project-card, .project-card.featured { grid-template-columns: 1fr; gap: 1rem; padding: 2.5rem 0; }
-      .project-num, .project-title, .project-desc, .project-tech, .project-links, .project-card > div[style] { grid-column: 1; }
-      .timeline-item { grid-template-columns: 1fr; gap: 0.65rem; }
-      .timeline-company, .timeline-desc { grid-column: 1; grid-row: auto; }
+      #about, #skills, #projects, #experience, #finance-business, #writing, #contact { padding: 5rem 1.5rem; }
+      .project-card, .project-card.featured { grid-template-columns: 1fr; gap: 1.25rem; padding: 2.5rem 0; }
+      .project-meta, .project-heading, .project-body { grid-column: 1; }
+      .case-study-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.75rem; }
+      .timeline-heading, .timeline-desc { grid-column: 1; grid-row: auto; }
+      .timeline-points { grid-template-columns: 1fr; }
+      .domain-grid { grid-template-columns: 1fr; }
+      .domain-card { border-right: 0; padding: 2rem 0; }
+      .skill-category { padding: 2rem 0; }
       footer { padding: 2rem 1.5rem; }
     }
   </style>
@@ -1174,13 +1432,16 @@
 <body>
 
   <nav>
-    <div class="nav-logo">NA.</div>
-    <ul class="nav-links">
+    <a href="#hero" class="nav-logo" style="text-decoration:none;">NA.</a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#hero">Home</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#blog">Blog</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#finance-business">Finance &amp; Business</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -1188,43 +1449,45 @@
   <section id="hero">
     <div class="hero-bg-text">NARAYAN</div>
     <div class="hero-content">
-      <div class="hero-tag">Open to opportunities</div>
+      <div class="hero-tag">Pokhara, Nepal · Software, Finance &amp; Operations</div>
       <h1 class="hero-name">
         Narayan<br/>
         <span>Adhikari</span>
       </h1>
-      <p class="hero-role">Full-Stack Developer</p>
-      <p class="hero-desc">Building thoughtful web products with MongoDB, Express, React, and Node.js, with a deep interest in blockchain technology.</p>
+      <p class="hero-role">Software Engineer | Financial Technology | Business &amp; Financial Operations</p>
+      <p class="hero-desc">I am a Software Engineering student and technology professional with practical experience in software development, business administration and financial operations. My work and interests sit at the intersection of technology, finance and business, with a focus on building practical solutions to real-world problems.</p>
       <div class="hero-ctas">
-        <a href="#projects" class="btn-primary">View My Work</a>
-        <a href="#contact" class="btn-secondary">Let's Talk</a>
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#experience" class="btn-secondary">Experience</a>
+        <a href="#contact" class="btn-secondary">Get in Touch</a>
       </div>
     </div>
     <div class="hero-socials">
       <a href="https://github.com/NArayan1703" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/narayan1703/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://medium.com/@narayanadhikari970" target="_blank" rel="noopener">Medium</a>
       <a href="https://x.com/Narayan61384290" target="_blank" rel="noopener">Twitter</a>
     </div>
   </section>
 
   <section id="about">
     <div class="fade-up">
-      <div class="section-label">Profile</div>
-      <h2 class="section-title">Full-stack development<br/>meets blockchain<br/><em style="color:var(--accent);font-style:normal;">curiosity.</em></h2>
-      <p class="about-text">I'm Narayan Adhikari, a full-stack developer based in Nepal. I build reliable web applications across React, Node.js, Express, and MongoDB.</p>
-      <p class="about-text">I also love exploring blockchain technology and applying it to practical products, from NFT-based ticketing to transparent digital ownership.</p>
+      <div class="section-label">About</div>
+      <h2 class="section-title">Where engineering<br/>meets finance &amp;<br/><em style="color:var(--accent);font-style:normal;">operations.</em></h2>
+      <p class="about-text">Alongside my undergraduate studies in Software Engineering in Nepal, I have hands-on experience in both full-stack web development and financial institution management. Having worked directly in financial operations, deposit and lending workflows, liquidity planning, and core banking systems, I understand how software must perform under real operational constraints.</p>
+      <p class="about-text">My focus is on Financial Technology, accounting and operational systems, and business automation — building software informed by how organizations, records, and financial workflows actually operate on the ground.</p>
       <div class="about-stats">
         <div class="stat-card">
-          <div class="stat-num">3+</div>
-          <div class="stat-label">Projects Shipped</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">5+</div>
-          <div class="stat-label">Technologies</div>
+          <div class="stat-num">02</div>
+          <div class="stat-label">Core Domains: Tech &amp; Finance</div>
         </div>
         <div class="stat-card">
           <div class="stat-num">03</div>
-          <div class="stat-label">Focus Areas</div>
+          <div class="stat-label">Featured Software Systems</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">04</div>
+          <div class="stat-label">Focus Areas: SWE, FinTech, Ops</div>
         </div>
       </div>
     </div>
@@ -1232,16 +1495,217 @@
       <div class="about-card">
         <div class="about-card-avatar">NA</div>
         <h3>Narayan Adhikari</h3>
-        <p>Full-Stack Developer · Pokhara, Nepal</p>
+        <p>Software Engineering &amp; Financial Operations · Pokhara, Nepal</p>
         <div class="about-card-tags">
-          <span class="tag">React</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">Express</span>
-          <span class="tag">MongoDB</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Solana</span>
-          <span class="tag">Full Stack</span>
-          <span class="tag">Blockchain</span>
+          <span class="tag">Software Engineering</span>
+          <span class="tag">Financial Technology</span>
+          <span class="tag">Financial Operations</span>
+          <span class="tag">Financial Management</span>
+          <span class="tag">Full-Stack Web</span>
+          <span class="tag">Accounting Systems</span>
+          <span class="tag">Core Banking Systems</span>
+          <span class="tag">Business Operations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="fade-up">
+      <div class="section-label">Experience</div>
+      <h2 class="section-title">Leadership, Operations<br/>&amp; Engineering</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-up">
+        <div class="timeline-date">Pokhara, Nepal<br/>Management &amp; Finance</div>
+        <div class="timeline-heading">
+          <div class="timeline-role">General Manager</div>
+          <div class="timeline-company">Green Valley Multipurpose Co-operative Society Ltd.</div>
+        </div>
+        <div class="timeline-desc">
+          Led institutional management and day-to-day financial operations, balancing member services, liquidity planning, regulatory compliance, and financial systems administration.
+          <ul class="timeline-points">
+            <li>Institutional operations &amp; management</li>
+            <li>Deposit and lending operations</li>
+            <li>Financial planning &amp; liquidity management</li>
+            <li>Core Banking Software (CBS) &amp; financial information systems</li>
+            <li>Regulatory compliance &amp; governance</li>
+            <li>Staff coordination &amp; business administration</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-date">Pokhara, Nepal<br/>Software Engineering</div>
+        <div class="timeline-heading">
+          <div class="timeline-role">Full Stack Engineer Intern</div>
+          <div class="timeline-company">Aakhyejhyal Technologies</div>
+        </div>
+        <div class="timeline-desc">
+          Contributed to web application development across client interfaces, server-side logic, and data integration workflows in an engineering team environment.
+          <ul class="timeline-points">
+            <li>Full-stack web development</li>
+            <li>Frontend and backend development</li>
+            <li>Database and API integration</li>
+            <li>Software development, debugging &amp; problem-solving</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-date">2023 — Present<br/>Academic Foundation</div>
+        <div class="timeline-heading">
+          <div class="timeline-role">Bachelor's in Software Engineering</div>
+          <div class="timeline-company">Undergraduate Studies · Nepal</div>
+        </div>
+        <div class="timeline-desc">
+          Building a formal engineering foundation in software architecture, data structures, databases, and applied systems while bridging coursework with practical financial and operational work.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="projects-header fade-up">
+      <div>
+        <div class="section-label">Selected Work</div>
+        <h2 class="section-title">Practical systems<br/>&amp; engineering projects</h2>
+      </div>
+      <div class="project-status-legend">Status: Deployed · Completed · Development</div>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card featured fade-up">
+        <div class="project-meta">
+          <div class="project-num">01 — Featured</div>
+          <span class="project-badge deployed">Deployed · Customer Use</span>
+        </div>
+        <div class="project-heading">
+          <h3 class="project-title">Farm Accounting</h3>
+          <p class="project-subtitle">Case Study · Agricultural Financial Record-Keeping &amp; Accounting Software</p>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">An accounting software application built for agricultural operations and used by real customers to manage farm financial records cleanly outside ad-hoc spreadsheets or paper ledgers.</p>
+          <div class="case-study-grid">
+            <div>
+              <div class="case-study-label">Problem</div>
+              <p class="case-study-text">Farm operations frequently struggle with scattered manual records for transactions, expenses, and period-end financial tracking.</p>
+            </div>
+            <div>
+              <div class="case-study-label">Solution</div>
+              <p class="case-study-text">A focused farm accounting system structured around practical bookkeeping workflows, clear ledger entry, and accessible financial reporting.</p>
+            </div>
+            <div>
+              <div class="case-study-label">Practical Value</div>
+              <p class="case-study-text">Adopted in real-world customer workflows to bring consistency, traceability, and day-to-day operational clarity to farm accounts.</p>
+            </div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-tag">Accounting Systems</span>
+            <span class="tech-tag">Financial Workflows</span>
+            <span class="tech-tag">Production Software</span>
+            <span class="tech-tag">Case Study</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/NArayan1703/farm-accounting/" class="project-link" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub Repository →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-meta">
+          <div class="project-num">02</div>
+          <span class="project-badge">Completed · Academic Project</span>
+        </div>
+        <div class="project-heading">
+          <h3 class="project-title">MastiskhNet</h3>
+          <p class="project-subtitle">Medical Imaging Portal · Healthcare Workflow &amp; MRI Analysis</p>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">A medical imaging web portal developed as a Software Engineering team project at Pokhara University to support brain MRI analysis, multi-modal tumor segmentation (3D Attention U-Net trained on BraTS datasets), visualization, and structured clinical reporting workflows. Built as an academic and research prototype rather than a clinically deployed system.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Deep Learning</span>
+            <span class="tech-tag">Attention U-Net</span>
+            <span class="tech-tag">Medical Imaging</span>
+            <span class="tech-tag">Healthcare Portal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-meta">
+          <div class="project-num">03</div>
+          <span class="project-badge">Development Project</span>
+        </div>
+        <div class="project-heading">
+          <h3 class="project-title">ParkFlow</h3>
+          <p class="project-subtitle">Parking Management System · Operational Control &amp; Tracking</p>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">A parking management system development project designed to organize slot allocation, vehicle entry/exit tracking, and structured facility operations into a unified software workflow. Built as a software engineering development project to model real-world operational control.</p>
+          <div class="project-tech">
+            <span class="tech-tag">System Architecture</span>
+            <span class="tech-tag">Database Design</span>
+            <span class="tech-tag">Operations Workflow</span>
+            <span class="tech-tag">Development</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="finance-business">
+    <div class="fade-up">
+      <div class="section-label">Finance &amp; Business</div>
+      <h2 class="section-title">Financial operations,<br/>governance &amp; systems</h2>
+    </div>
+    <div class="domain-grid">
+      <div class="domain-card fade-up">
+        <div class="domain-num">01</div>
+        <h3 class="domain-title">Financial Operations &amp; Governance</h3>
+        <p class="domain-desc">Practical management experience overseeing financial administration, regulatory compliance, internal controls, staff coordination, and structured operational processes.</p>
+      </div>
+      <div class="domain-card fade-up">
+        <div class="domain-num">02</div>
+        <h3 class="domain-title">Deposit, Lending &amp; Liquidity Management</h3>
+        <p class="domain-desc">Hands-on exposure to deposit mobilization, credit and lending workflows, financial planning, and maintaining healthy institutional liquidity across day-to-day operations.</p>
+      </div>
+      <div class="domain-card fade-up">
+        <div class="domain-num">03</div>
+        <h3 class="domain-title">Core Banking &amp; Accounting Systems</h3>
+        <p class="domain-desc">Working directly with Core Banking Software (CBS), financial information systems, and accounting workflows to support accurate ledger tracking, reporting, and operational accountability.</p>
+      </div>
+      <div class="domain-card fade-up">
+        <div class="domain-num">04</div>
+        <h3 class="domain-title">FinTech &amp; Process Improvement</h3>
+        <p class="domain-desc">Applying software engineering thinking to financial workflows — identifying manual bottlenecks, improving data reliability, and connecting traditional business operations with digital tools.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing">
+    <div class="writing-layout">
+      <div class="writing-intro fade-up">
+        <div class="section-label">Writing &amp; Publications</div>
+        <h2 class="section-title">Writing &amp;<br/><em style="color:var(--accent);font-style:normal;">perspectives.</em></h2>
+        <p>My Medium profile is dedicated to writing on finance in Nepal, financial management and liquidity, digital banking and FinTech, accounting systems, software engineering, and economics.</p>
+        <a href="https://medium.com/@narayanadhikari970" target="_blank" rel="noopener" class="btn-primary">Visit Medium Profile →</a>
+        <p class="writing-cta-note">Profile: <a href="https://medium.com/@narayanadhikari970" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">medium.com/@narayanadhikari970</a> · No published articles listed here yet.</p>
+      </div>
+      <div class="fade-up" style="border:1px solid var(--border);padding:2.5rem;">
+        <div class="section-label" style="margin-bottom:1rem;">Areas of Focus</div>
+        <p style="color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem;">Topics I follow and write around as notes and articles are added to Medium:</p>
+        <div class="about-card-tags">
+          <span class="tag">Finance in Nepal</span>
+          <span class="tag">Financial Management &amp; Liquidity</span>
+          <span class="tag">Digital Banking &amp; FinTech</span>
+          <span class="tag">Software Engineering &amp; Technology</span>
+          <span class="tag">Accounting Systems &amp; Automation</span>
+          <span class="tag">Financial Markets &amp; Investment</span>
+          <span class="tag">Economics &amp; Entrepreneurship</span>
         </div>
       </div>
     </div>
@@ -1250,129 +1714,54 @@
   <section id="skills">
     <div class="skills-header fade-up">
       <div>
-        <div class="section-label">Capabilities</div>
-        <h2 class="section-title">Web technologies<br/>and beyond</h2>
+        <div class="section-label">Skills &amp; Expertise</div>
+        <h2 class="section-title">Technical stack &amp;<br/>operational capabilities</h2>
+      </div>
+      <div class="skills-legend">
+        <span class="skills-legend-item"><span class="skills-dot"></span> Applied in Practice</span>
+        <span class="skills-legend-item"><span class="skills-dot learning"></span> Actively Expanding</span>
       </div>
     </div>
-    <div class="skills-grid">
-      <div class="skill-card fade-up"><div class="skill-name">React.js</div></div>
-      <div class="skill-card fade-up"><div class="skill-name">Node.js</div></div>
-      <div class="skill-card fade-up"><div class="skill-name">Express.js</div></div>
-      <div class="skill-card fade-up"><div class="skill-name">MongoDB</div></div>
-      <div class="skill-card fade-up"><div class="skill-name">JavaScript</div></div>
-      <div class="skill-card fade-up"><div class="skill-name">Solana / Blockchain</div></div>
-      <div class="skill-card fade-up"><div class="skill-name">MySQL / Databases</div></div>
-      <div class="skill-card fade-up"><div class="skill-name">HTML / CSS</div></div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="fade-up">
-      <div class="section-label">Selected Work</div>
-      <h2 class="section-title">Projects with<br/>a clear purpose</h2>
-    </div>
-    <div class="projects-grid">
-
-      <div class="project-card featured fade-up">
-        <div>
-          <div class="project-num">01 — Featured</div>
-          <span class="project-badge">In Progress</span>
-          <h3 class="project-title">FairTicket: Refundable NFT-Based Event Ticketing</h3>
-          <p class="project-desc">A blockchain-based ticketing system built on Solana where event tickets are issued as NFTs. Users can burn their ticket to receive a 70% refund in USDC if they can't attend. Organizers can control resale using advanced token permissions — preventing scalping and ensuring fair pricing for everyone.</p>
-          <div class="project-tech">
-            <span class="tech-tag">Solana</span>
-            <span class="tech-tag">Rust</span>
-            <span class="tech-tag">NFT</span>
-            <span class="tech-tag">USDC</span>
-            <span class="tech-tag">Web3</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/NArayan1703" class="project-link" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              GitHub
-            </a>
-          </div>
-        </div>
-        <div style="background:var(--surface2);border-radius:12px;padding:2rem;border:1px solid var(--border);display:flex;flex-direction:column;gap:1.25rem;">
-          <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">How it works</div>
-          <div style="display:flex;flex-direction:column;gap:1rem;">
-            <div style="display:flex;gap:1rem;align-items:flex-start;">
-              <div style="min-width:28px;height:28px;background:var(--gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:800;color:#fff;">1</div>
-              <div style="font-size:0.85rem;color:rgba(240,237,232,0.6);line-height:1.6;">Organizer creates event &amp; sets ticket price on Solana</div>
-            </div>
-            <div style="display:flex;gap:1rem;align-items:flex-start;">
-              <div style="min-width:28px;height:28px;background:var(--gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:800;color:#fff;">2</div>
-              <div style="font-size:0.85rem;color:rgba(240,237,232,0.6);line-height:1.6;">User purchases ticket — minted as an NFT to their wallet</div>
-            </div>
-            <div style="display:flex;gap:1rem;align-items:flex-start;">
-              <div style="min-width:28px;height:28px;background:var(--gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:800;color:#fff;">3</div>
-              <div style="font-size:0.85rem;color:rgba(240,237,232,0.6);line-height:1.6;">Can't attend? Burn ticket → receive 70% refund in USDC instantly</div>
-            </div>
-          </div>
-        </div>
+    <div class="skills-categories">
+      <div class="skill-category fade-up">
+        <h3 class="skill-category-title">Software Engineering</h3>
+        <p class="skill-category-sub">Languages and application frameworks used across web, backend, and cross-platform development.</p>
+        <ul class="skill-list">
+          <li><span>JavaScript</span><span class="skill-level">Applied</span></li>
+          <li><span>React</span><span class="skill-level">Applied</span></li>
+          <li><span>Node.js</span><span class="skill-level">Applied</span></li>
+          <li><span>Express</span><span class="skill-level">Applied</span></li>
+          <li><span>Python</span><span class="skill-level">Applied</span></li>
+          <li><span>Java</span><span class="skill-level">Applied</span></li>
+          <li><span>Next.js</span><span class="skill-level learning">Expanding</span></li>
+          <li><span>Flutter &amp; Dart</span><span class="skill-level learning">Expanding</span></li>
+        </ul>
       </div>
-
-      <div class="project-card fade-up">
-        <div class="project-num">02</div>
-        <h3 class="project-title">FoodShare: Community Food Platform</h3>
-        <p class="project-desc">A web platform connecting food donors with NGOs and individuals in need to reduce food waste. Features user roles, donation listings, and real-time donation tracking for communities.</p>
-        <div class="project-tech">
-          <span class="tech-tag">HTML</span>
-          <span class="tech-tag">CSS</span>
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag">PHP</span>
-          <span class="tech-tag">MySQL</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/NArayan1703" class="project-link" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            GitHub
-          </a>
-        </div>
+      <div class="skill-category fade-up">
+        <h3 class="skill-category-title">Databases &amp; Tools</h3>
+        <p class="skill-category-sub">Data persistence, version control, and environment tooling supporting software delivery.</p>
+        <ul class="skill-list">
+          <li><span>MongoDB</span><span class="skill-level">Applied</span></li>
+          <li><span>Git &amp; GitHub</span><span class="skill-level">Applied</span></li>
+          <li><span>Linux</span><span class="skill-level">Applied</span></li>
+          <li><span>PostgreSQL</span><span class="skill-level learning">Expanding</span></li>
+          <li><span>Supabase</span><span class="skill-level learning">Expanding</span></li>
+        </ul>
       </div>
-
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="fade-up">
-      <div class="section-label">Background</div>
-      <h2 class="section-title">Experience &<br/>Education</h2>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item fade-up">
-        <div class="timeline-date">2023 — Present</div>
-        <div class="timeline-role">Software Engineering Student</div>
-        <div class="timeline-company">Bachelor's in Software Engineering · Nepal</div>
-        <div class="timeline-desc">Studying core software engineering principles, algorithms, data structures, and modern web development. Actively building real-world projects alongside coursework.</div>
+      <div class="skill-category fade-up">
+        <h3 class="skill-category-title">Finance &amp; Business</h3>
+        <p class="skill-category-sub">Real-world operational, financial management, and institutional systems experience.</p>
+        <ul class="skill-list">
+          <li><span>Financial &amp; business operations</span><span class="skill-level">Applied</span></li>
+          <li><span>Deposit &amp; lending operations</span><span class="skill-level">Applied</span></li>
+          <li><span>Liquidity management</span><span class="skill-level">Applied</span></li>
+          <li><span>Core Banking Software</span><span class="skill-level">Applied</span></li>
+          <li><span>Accounting systems</span><span class="skill-level">Applied</span></li>
+          <li><span>Financial analysis</span><span class="skill-level">Applied</span></li>
+          <li><span>Financial workflow automation</span><span class="skill-level">Applied</span></li>
+          <li><span>Business process improvement</span><span class="skill-level">Applied</span></li>
+        </ul>
       </div>
-      <div class="timeline-item fade-up">
-        <div class="timeline-date">2024</div>
-        <div class="timeline-role">Full Stack Developer — FoodShare</div>
-        <div class="timeline-company">Personal Project</div>
-        <div class="timeline-desc">Independently designed and built a community food-sharing platform connecting donors to those in need. Handled the full stack — database schema, REST-style PHP backend, and responsive frontend.</div>
-      </div>
-      <div class="timeline-item fade-up">
-        <div class="timeline-date">2025 — Ongoing</div>
-        <div class="timeline-role">Blockchain Developer — FairTicket</div>
-        <div class="timeline-company">Team Project · Solana · with Dipendra Thapa &amp; Sujan Subedi</div>
-        <div class="timeline-desc">Collaborating to build a fair, transparent NFT-based ticketing system on Solana with on-chain refund logic and scalping prevention via token transfer hooks.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BLOG — Medium CTA -->
-  <section id="blog">
-    <div class="fade-up" style="display:flex;flex-direction:column;align-items:flex-start;gap:2rem;">
-      <div>
-        <div class="section-label">Writing</div>
-        <h2 class="section-title">Notes from<br/>the work</h2>
-      </div>
-      <p style="color:rgba(240,237,232,0.6);font-size:1rem;line-height:1.8;font-weight:300;max-width:540px;">I write about my thoughts, things that interest me, and ideas that others might find useful or worth exploring. All my writing is published on Medium.</p>
-      <a href="https://medium.com/@narayanadhikari970" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex;align-items:center;gap:10px;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
-        Read on Medium
-      </a>
     </div>
   </section>
 
@@ -1380,8 +1769,8 @@
     <div class="contact-inner">
       <div class="fade-up">
         <div class="section-label">Contact</div>
-        <h2 class="section-title">Have a project<br/>or opportunity<br/><span style="color:var(--accent)">in mind?</span></h2>
-        <p class="contact-text">I'm currently open to freelance projects, collaborations, and full-time opportunities. If you have an idea or a role that fits, I'd love to hear from you.</p>
+        <h2 class="section-title">Open to software,<br/>FinTech &amp; operations<br/><span style="color:var(--accent)">conversations.</span></h2>
+        <p class="contact-text">Whether you are building financial software, modernizing business operations, or looking for someone who bridges software engineering and financial management, feel free to reach out.</p>
         <div class="contact-links">
           <a href="mailto:narayanadhikari970@gmail.com" class="contact-link-item">
             <div class="contact-link-icon">Mail</div>
@@ -1396,6 +1785,10 @@
           <a href="https://www.linkedin.com/in/narayan1703/" class="contact-link-item" target="_blank" rel="noopener">
             <div class="contact-link-icon">in</div>
             linkedin.com/in/narayan1703
+          </a>
+          <a href="https://medium.com/@narayanadhikari970" class="contact-link-item" target="_blank" rel="noopener">
+            <div class="contact-link-icon">M</div>
+            medium.com/@narayanadhikari970
           </a>
           <a href="https://x.com/Narayan61384290" class="contact-link-item" target="_blank" rel="noopener">
             <div class="contact-link-icon">𝕏</div>
@@ -1420,7 +1813,7 @@
           </div>
           <div class="form-group">
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project, role, or idea..." required></textarea>
           </div>
           <div class="form-status" id="form-status"></div>
           <button type="submit" class="btn-primary" id="submit-btn" style="margin-top:0.5rem;">Send Message →</button>
@@ -1434,36 +1827,39 @@
     <div class="footer-socials">
       <a href="https://github.com/NArayan1703" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/narayan1703/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://medium.com/@narayanadhikari970" target="_blank" rel="noopener">Medium</a>
       <a href="https://x.com/Narayan61384290" target="_blank" rel="noopener">Twitter</a>
       <a href="mailto:narayanadhikari970@gmail.com">Email</a>
     </div>
   </footer>
 
   <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinksContainer = document.getElementById('nav-links');
+    if (navToggle && navLinksContainer) {
+      navToggle.addEventListener('click', () => {
+        const isOpen = navLinksContainer.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        navToggle.textContent = isOpen ? 'Close' : 'Menu';
+      });
+      navLinksContainer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinksContainer.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.textContent = 'Menu';
+        });
+      });
+    }
+
     // Fade-up on scroll
     const fadeEls = document.querySelectorAll('.fade-up');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(el => {
         if (el.isIntersecting) el.target.classList.add('visible');
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     fadeEls.forEach(el => observer.observe(el));
-
-    // Animate skill bars
-    const skillBars = document.querySelectorAll('.skill-bar-fill');
-    const barObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.width = entry.target.getAttribute('data-width');
-        }
-      });
-    }, { threshold: 0.5 });
-    skillBars.forEach(bar => {
-      const target = bar.style.width;
-      bar.setAttribute('data-width', target);
-      bar.style.width = '0%';
-      setTimeout(() => barObserver.observe(bar), 200);
-    });
 
     // Nav active state
     const sections = document.querySelectorAll('section[id]');
@@ -1471,7 +1867,7 @@
     window.addEventListener('scroll', () => {
       let current = '';
       sections.forEach(s => {
-        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+        if (window.scrollY >= s.offsetTop - 140) current = s.id;
       });
       navLinks.forEach(a => {
         a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
