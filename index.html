@@ -328,7 +328,7 @@
     <section id="about">
       <div class="fade-up">
         <div class="section-label">About</div>
-        <h2 class="section-title">Where engineering<br/>meets finance &amp;<br/><em style="color:var(--accent);font-style:normal;">operations.</em></h2>
+        <h2 class="section-title">Where engineering<br/>meets finance &amp;<br/><em class="accent-em">operations.</em></h2>
         <p class="about-text">I am a software developer, final-year Software Engineering student at Pokhara University, and General Manager based in Pokhara, Nepal, with practical experience spanning full-stack web development and financial institution management. Having worked directly in deposit and lending workflows, liquidity planning, and core banking systems, I understand how software must perform under real operational constraints.</p>
         <p class="about-text">My focus is on custom software development, Financial Technology, accounting and operational systems, and business automation — building dependable software informed by how organizations, records, and financial workflows operate in practice.</p>
       </div>
@@ -414,7 +414,7 @@
         <div class="faq-item fade-up">
           <div class="faq-num">01 · Getting Started</div>
           <h3 class="faq-question">I want custom software built in Pokhara—how do we get started?</h3>
-          <p class="faq-answer">Send a short overview of what you want to build—your business goal, key workflows, and timeline—via the contact form below or email at <a href="mailto:narayanadhikari970@gmail.com" style="color:var(--accent);">narayanadhikari970@gmail.com</a>. I review the requirements and reply with a practical technical scope and next steps.</p>
+          <p class="faq-answer">Send a short overview of what you want to build—your business goal, key workflows, and timeline—via the contact form below or email at <a href="mailto:narayanadhikari970@gmail.com">narayanadhikari970@gmail.com</a>. I review the requirements and reply with a practical technical scope and next steps.</p>
         </div>
         <div class="faq-item fade-up">
           <div class="faq-num">02 · Capabilities</div>
@@ -438,7 +438,7 @@
       <div class="contact-inner">
         <div class="fade-up">
           <div class="section-label">Contact</div>
-          <h2 class="section-title">Open to software,<br/>FinTech &amp; operations<br/><span style="color:var(--accent)">conversations.</span></h2>
+          <h2 class="section-title">Open to software,<br/>FinTech &amp; operations<br/><span class="accent-em">conversations.</span></h2>
           <p class="contact-text">If you need a developer in Pokhara to build custom software, modernize business operations, or develop a web or accounting application, send a message with what you are looking to build.</p>
           <div class="contact-links">
             <a href="mailto:narayanadhikari970@gmail.com" class="contact-link-item">
@@ -477,7 +477,7 @@
               <textarea id="message" name="message" rows="5" placeholder="Tell me about the software you need, your workflow, or timeline..." required></textarea>
             </div>
             <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-            <button type="submit" class="btn-primary" id="submit-btn" style="margin-top:0.5rem;">Send Message →</button>
+            <button type="submit" class="btn-primary submit-btn" id="submit-btn">Send Message →</button>
           </form>
         </div>
       </div>
@@ -496,105 +496,6 @@
     </div>
   </footer>
 
-  <script>
-    // Mobile nav toggle
-    const navToggle = document.getElementById('nav-toggle');
-    const navLinksContainer = document.getElementById('nav-links');
-    if (navToggle && navLinksContainer) {
-      const closeMobileMenu = () => {
-        navLinksContainer.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.textContent = 'Menu';
-      };
-      navToggle.addEventListener('click', () => {
-        const isOpen = navLinksContainer.classList.toggle('open');
-        navToggle.setAttribute('aria-expanded', String(isOpen));
-        navToggle.textContent = isOpen ? 'Close' : 'Menu';
-      });
-      navLinksContainer.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', closeMobileMenu);
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeMobileMenu();
-      });
-      document.addEventListener('click', (e) => {
-        if (navLinksContainer.classList.contains('open') && !e.target.closest('nav')) {
-          closeMobileMenu();
-        }
-      });
-    }
-
-    // Progressive scroll reveal without hiding above-the-fold or crawler content
-    const fadeEls = document.querySelectorAll('.fade-up');
-    if ('IntersectionObserver' in window) {
-      document.documentElement.classList.add('js-anim');
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
-      fadeEls.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) {
-          el.classList.add('visible');
-        } else {
-          observer.observe(el);
-        }
-      });
-    }
-
-    // Nav active state
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(s => {
-        if (window.scrollY >= s.offsetTop - 140) current = s.id;
-      });
-      navLinks.forEach(a => {
-        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
-      });
-    }, { passive: true });
-
-    // Formspree AJAX submission
-    const form = document.getElementById('contact-form');
-    const statusEl = document.getElementById('form-status');
-    const submitBtn = document.getElementById('submit-btn');
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      submitBtn.textContent = 'Sending…';
-      submitBtn.disabled = true;
-      statusEl.className = 'form-status';
-      statusEl.textContent = '';
-
-      try {
-        const res = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
-        });
-
-        if (res.ok) {
-          statusEl.className = 'form-status success';
-          statusEl.textContent = '✓ Message sent! I\'ll get back to you soon.';
-          form.reset();
-          submitBtn.textContent = 'Send Message →';
-          submitBtn.disabled = false;
-        } else {
-          const data = await res.json();
-          throw new Error(data.errors ? data.errors.map(err => err.message).join(', ') : 'Submission failed.');
-        }
-      } catch (err) {
-        statusEl.className = 'form-status error';
-        statusEl.textContent = '✗ ' + (err.message || 'Something went wrong. Please try emailing me directly.');
-        submitBtn.textContent = 'Send Message →';
-        submitBtn.disabled = false;
-      }
-    });
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>
