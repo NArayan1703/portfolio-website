@@ -2,3 +2,5 @@ User-agent: *
 Disallow: /greenvalley/
 Disallow: /greenvalley
 Allow: /
+
+Sitemap: https://www.anarayan.com.np/sitemap.xml

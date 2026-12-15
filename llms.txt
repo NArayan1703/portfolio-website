@@ -1,0 +1,21 @@
+# Narayan Adhikari — Software Developer in Pokhara, Nepal
+
+> Official portfolio and custom software development services website for Narayan Adhikari (https://www.anarayan.com.np/).
+
+## Overview
+- **Name**: Narayan Adhikari
+- **Role**: Software Developer, FinTech Builder & General Manager
+- **Location**: Pokhara, Gandaki Province, Nepal
+- **Education**: Final-year Bachelor's in Software Engineering at Pokhara University
+- **Email**: narayanadhikari970@gmail.com
+- **GitHub**: https://github.com/NArayan1703
+- **LinkedIn**: https://www.linkedin.com/in/narayan1703/
+
+## Software Development Services
+- **Custom Web Applications**: Full-stack web portals, dashboards, and backend APIs using React, Next.js, Node.js, Express, Python, and Java.
+- **Accounting & Business Software**: Bookkeeping, ledger, reporting, and operational workflow software designed for reliability and financial control.
+- **Idea-to-MVP & Digitization**: Turning manual spreadsheet processes or product ideas into deployed, database-backed software (PostgreSQL, MongoDB, Supabase).
+
+## Featured Work
+- **Farm Accounting**: Deployed accounting software used by real customers for agricultural financial record-keeping and reporting.
+- **MastiskhNet**: Academic medical imaging portal focused on healthcare workflows.
